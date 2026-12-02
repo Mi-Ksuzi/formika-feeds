@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Вгадай молд · Formika</title>
-<meta name="description" content="4 нові молди Formika під інеєм. Вгадай, що з них виходить, і збери свою добірку.">
+<meta name="description" content="8 нових молдів Formika під інеєм. Вгадай, що з них виходить, і збери свою добірку.">
 <meta property="og:title" content="Вгадай молд · новинки Formika">
-<meta property="og:description" content="4 нові форми під інеєм. Вгадай, що з них виходить 👀">
+<meta property="og:description" content="8 нових форм під інеєм. Вгадай, що з них виходить 👀">
 <meta property="og:image" content="https://mi-ksuzi.github.io/formika-feeds/vgadai/img/teaser.jpg">
 <meta name="robots" content="noindex">
 <style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
@@ -41,7 +41,7 @@ h2{font-family:var(--display);font-weight:500;font-size:20px;line-height:1.25;ma
 p{margin:0}
 .muted{color:var(--muted)}
 .photo{position:relative;aspect-ratio:1/1;max-width:100%;border-radius:22px;overflow:hidden;background:var(--line)}
-.photo img{width:100%;height:100%;object-fit:cover;display:block;filter:blur(8px) saturate(.85);transform:scale(1.05);transition:filter 1s ease, transform 1s ease}
+.photo img{width:100%;height:100%;object-fit:cover;display:block;filter:blur(3px);transform:scale(1.02);transition:filter 1s ease, transform 1s ease}
 .photo.open img{filter:none;transform:scale(1)}
 .photo .q{position:absolute;inset:auto 0 0 0;padding:14px 16px;background:linear-gradient(transparent,rgba(0,0,0,.45));color:#fff;font-weight:700;font-size:15px}
 .photo.open .q{opacity:0;transition:opacity .4s}
@@ -80,7 +80,7 @@ p{margin:0}
 
 <script>
 (function(){
-var IMG={"NY-033": "img/NY-033.jpg", "NY-032": "img/NY-032.jpg", "NY-031": "img/NY-031.jpg", "NY-022": "img/NY-022.jpg"};
+var IMG={"NY-033": "img/NY-033.jpg", "NY-032": "img/NY-032.jpg", "NY-031": "img/NY-031.jpg", "NY-022": "img/NY-022.jpg", "NY-034": "img/NY-034.jpg", "NY-035": "img/NY-035.jpg", "NY-036": "img/NY-036.jpg", "NY-037": "img/NY-037.jpg"};
 var SITE='https://formika.store';
 var M=[
  {sku:'NY-033',name:'Молд цукерки «Бім-бом»',url:'/shop/silikonoviy-mold-tsukerki-bim-bom-dlya-yalinkovoi-prikrasi-7-sm/',
@@ -94,7 +94,19 @@ var M=[
   line:'Найсмачніша цукерка дитинства, тільки цю вже не з’їси. Три штуки за одну заливку, щоб вистачило на всю ялинку.'},
  {sku:'NY-022',name:'Молд «Кристалічна бурулька», 11,8 см',url:'/shop/silikonoviy-mold-dlya-yalinkovoi-prikrasi-kristalichna-burulka-118-sm/',
   opts:['Бурулька на ялинку','Підвіс для люстри','Паличка для коктейлю'],ok:0,
-  line:'Ловить світло гірлянди так, ніби щойно звисала з даху. Довга, гранована, з бантом виглядає як справжня прикраса з бабусиної скрині.'}
+  line:'Ловить світло гірлянди так, ніби щойно звисала з даху. Довга, гранована, з бантом виглядає як справжня прикраса з бабусиної скрині.'} ,
+ {sku:'NY-034',name:'Молд цукерок «Бім-бом», 2 форми',url:'/shop/silikonoviy-mold-tsukerki-bim-bom-dlya-yalinkovih-prikras-2-formi-7-sm/',
+  opts:['Сережки-кульки','Дві цукерки «Бім-бом» на ялинку','Ґудзики для пальта'],ok:1,
+  line:'Знайома кругленька цукерка із закрученими кінчиками, тільки тепер дві за одну заливку. Одну на ялинку, другу комусь у подарунок.'},
+ {sku:'NY-035',name:'Молд класичної цукерки в обгортці',url:'/shop/silikonoviy-mold-klasichnoi-tsukerki-v-obgorttsi-dlya-yalinkovoi-prikrasi-8-sm/',
+  opts:['Цукерка в обгортці на ялинку','Флакон для парфумів','Ручка для меблів'],ok:0,
+  line:'Довгаста цукерка з двома хвостиками-обгортками, як із новорічного подарунка. Прозора, з блискітками чи перламутром.'},
+ {sku:'NY-036',name:'Молд цукерки «Ліщина», 11 см',url:'/shop/silikonoviy-mold-tsukerki-lischina-dlya-yalinkovoi-prikrasi-11-sm/',
+  opts:['Закладка для книжки','Паличка для розмішування','Цукерка «Ліщина» на ялинку'],ok:2,
+  line:'Тоненька довга цукерка з хвостиками. Одна сторона пласка, тож заливати її просто навіть уперше.'},
+ {sku:'NY-037',name:'Молд цукерок «Паличка-Бурулька», 2 форми',url:'/shop/silikonoviy-mold-tsukerki-palichka-burulka-dlya-yalinkovih-prikras-2-formi-148-sm/',
+  opts:['Цукерки «Паличка-Бурулька» на ялинку','Пробірки для насіння','Ручки для пензлів'],ok:0,
+  line:'Та сама «Паличка-Бурулька», яку хотілося зняти з ялинки першою. Майже 15 см, дві за одну заливку.'}
 ];
 var st={i:-1,score:0,ans:[],liked:{}};
 var app=document.getElementById('app');
@@ -105,7 +117,7 @@ function head(){return '<div class="brand"><span>Formika · новинки мі�
 function intro(){
   app.innerHTML=head()+
   '<div class="photo"><img src="'+IMG['NY-022']+'" alt="Розмите фото нового молда"><div class="q">Що це буде? 👀</div></div>'+
-  '<h1>Цього місяця в майстерні з’явилось 4 нові форми</h1>'+
+  '<h1>Цього місяця в майстерні з’явилось 8 нових форм</h1>'+
   '<p class="muted">Вони поки під інеєм. Вгадай, що з них виходить, і фото проявиться. Сподобалось — тисни «Хочу собі», в кінці буде твоя добірка.</p>'+
   '<button class="btn wide" id="go">Відгадати</button>';
   document.getElementById('go').onclick=function(){st.i=0;card();};
@@ -115,7 +127,7 @@ function card(){
   var m=M[st.i];
   var h=head()+
   '<div class="photo" id="ph"><img src="'+IMG[m.sku]+'" alt="Фото молда"><div class="q">Що це буде?</div></div>'+
-  '<h2>Що відливають у цьому молді?</h2><div class="opts">';
+  '<h2>Що це може бути?</h2><div class="opts">';
   m.opts.forEach(function(o,k){h+='<button class="opt" data-k="'+k+'">'+esc(o)+'</button>';});
   h+='</div><div id="rv"></div>';
   app.innerHTML=h;
