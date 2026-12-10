@@ -188,14 +188,44 @@ class Account:
         return f"https://www.facebook.com/{res['id']}"
 
 
+# Бренди, підключені через системного користувача бізнесу (вічний токен).
+# Значення: (ID сторінки Facebook, назва секрету з токеном системного користувача).
+SYSTEM_USER_ACCOUNTS = {
+    "Formika": ("586806664513063", "META_TOKEN_FORMIKA"),
+}
+
+
+def account_from_system_token(page_id: str, system_token: str) -> Account:
+    """Отримує токен сторінки та ID Instagram за токеном системного користувача."""
+    r = requests.get(
+        f"{GRAPH}/{page_id}",
+        params={"fields": "access_token,instagram_business_account", "access_token": system_token},
+        timeout=60,
+    )
+    data = _check(r)
+    if "access_token" not in data:
+        raise MetaError(f"Системний користувач не має доступу до сторінки {page_id}")
+    ig = (data.get("instagram_business_account") or {}).get("id")
+    return Account(page_id, data["access_token"], ig)
+
+
 def load_accounts(raw: str | None = None) -> dict[str, Account]:
     """META_ACCOUNTS — JSON на кшталт:
     {"Formika": {"page_id": "...", "page_token": "...", "ig_id": "..."},
      "Mold Atelier": {...}}
     Ключі мають збігатися зі значеннями стовпця «Акаунт» у таблиці.
+    Додатково: бренди з SYSTEM_USER_ACCOUNTS, якщо задано їхній секрет.
     """
-    data = json.loads(raw or os.environ.get("META_ACCOUNTS", "{}"))
-    return {
+    data = json.loads(raw or os.environ.get("META_ACCOUNTS", "{}") or "{}")
+    accounts = {
         name.strip().lower(): Account(v["page_id"], v["page_token"], v.get("ig_id"))
         for name, v in data.items()
     }
+    for name, (page_id, env) in SYSTEM_USER_ACCOUNTS.items():
+        token = os.environ.get(env, "").strip()
+        if token and name.lower() not in accounts:
+            try:
+                accounts[name.lower()] = account_from_system_token(page_id, token)
+            except (MetaError, requests.RequestException) as e:
+                print(f"! {name}: не вдалося підключити ({e})")
+    return accounts
