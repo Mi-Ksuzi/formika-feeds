@@ -209,6 +209,18 @@ def account_from_system_token(page_id: str, system_token: str) -> Account:
     return Account(page_id, data["access_token"], ig)
 
 
+def _page_token(page_id: str, token: str) -> str:
+    """Якщо в секреті лежить токен користувача, а не сторінки, обмінює його на токен сторінки.
+    Без цього пости на Facebook-сторінку (зокрема каруселі) падають з (#200)."""
+    try:
+        r = requests.get(f"{GRAPH}/{page_id}", params={"fields": "access_token", "access_token": token}, timeout=60)
+        if r.ok and r.json().get("access_token"):
+            return r.json()["access_token"]
+    except (requests.RequestException, ValueError):
+        pass
+    return token
+
+
 def load_accounts(raw: str | None = None) -> dict[str, Account]:
     """META_ACCOUNTS — JSON на кшталт:
     {"Formika": {"page_id": "...", "page_token": "...", "ig_id": "..."},
@@ -218,7 +230,7 @@ def load_accounts(raw: str | None = None) -> dict[str, Account]:
     """
     data = json.loads(raw or os.environ.get("META_ACCOUNTS", "{}") or "{}")
     accounts = {
-        name.strip().lower(): Account(v["page_id"], v["page_token"], v.get("ig_id"))
+        name.strip().lower(): Account(v["page_id"], _page_token(v["page_id"], v["page_token"]), v.get("ig_id"))
         for name, v in data.items()
     }
     for name, (page_id, env) in SYSTEM_USER_ACCOUNTS.items():
