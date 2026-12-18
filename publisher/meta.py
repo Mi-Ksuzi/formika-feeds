@@ -99,14 +99,16 @@ class Account:
             params = dict(media_type="STORIES")
             params["video_url" if is_video(url) else "image_url"] = url
             cid = self._post(f"{self.ig_id}/media", **params)["id"]
-            if is_video(url):
-                self._ig_wait(cid)
+            # фото теж обробляються не миттєво: без очікування Meta інколи
+            # відповідає «Media ID is not available» (code 9007)
+            self._ig_wait(cid)
             return self._ig_publish(cid)
 
         if fmt == "photo" and len(media) == 1:
             if is_video(media[0]):
                 raise MetaError("Формат «Фото», а посилання веде на відео: оберіть «Рілс»")
             cid = self._post(f"{self.ig_id}/media", image_url=media[0], caption=caption)["id"]
+            self._ig_wait(cid)
             return self._ig_publish(cid)
 
         if fmt in ("carousel", "photo"):
