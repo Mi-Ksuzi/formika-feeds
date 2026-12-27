@@ -19,23 +19,48 @@ const eq = (field, value) => [{ field, op: "eq", value }];
 const etsyLink = (it) => (it.etsy ? `<a class="more" href="${esc(it.etsy)}" rel="noopener">${T.etsy}</a>` : "");
 const message = (el, text) => { el.innerHTML = `<div class="wrap page"><h1>${text}</h1><p class="lead"><a href="${url("collections")}">${T.all}</a></p></div>`; };
 
-const moldCard = (it) => `<a class="card" href="${url("mold", { slug: it.slug })}"><div class="ph">${pic(it.photo, 800, 880, tr(it, "title"))}</div><strong>${esc(tr(it, "title"))}</strong><span>${esc(tr(it, "summary"))}</span></a>`;
+const moldCard = (it) => `<a class="card" href="${url("mold", { slug: it.slug })}">${pic(it.photo, 600, 600, tr(it, "title"))}<strong>${esc(tr(it, "title"))}</strong><span>${esc(tr(it, "summary"))}</span></a>`;
+const noun = { De: ["Form", "Formen"], Fr: ["moule", "moules"] }[I.x] || (I.gb ? ["mould", "moulds"] : ["mold", "molds"]);
+const count = (n) => n + " " + noun[n === 1 ? 0 : 1];
 
-async function collections(el) {
-  const items = await load("MoldCollections");
-  if (I.x === "De") items.sort((a, b) => (a.orderDe || a.order) - (b.orderDe || b.order));
-  el.innerHTML = items.map((c) => `<a class="col" href="${url("collection", { slug: c.slug })}"><div class="ph">${pic(c.cover, 1100, 850, tr(c, "title"))}</div><strong>${esc(tr(c, "title"))}</strong><span>${esc(tr(c, "intro"))}</span></a>`).join("");
+async function catalog() {
+  const [cols, molds] = await Promise.all([load("MoldCollections"), load("Molds", [], 100)]);
+  if (I.x === "De") cols.sort((a, b) => (a.orderDe || a.order) - (b.orderDe || b.order));
+  return cols.map((c) => ({ c, title: tr(c, "title"), molds: molds.filter((m) => m.collection === c.slug) }));
 }
 
-async function collection(el) {
-  const [c] = await load("MoldCollections", eq("slug", slug), 1);
-  if (!c) return message(el, T.none);
-  const title = tr(c, "title");
-  document.title = title + " | Formaretta";
-  $('meta[name="description"]').content = tr(c, "intro");
-  const molds = await load("Molds", eq("collection", slug));
-  el.innerHTML = `<section class="cover"><div><h1>${esc(title)}</h1><p>${esc(tr(c, "story") || tr(c, "intro"))}</p><a class="btn btn-cream" href="${url("wholesale", { mold: title })}">${T.price}</a></div>${pic(c.cover, 1200, 1100, title)}</section>
-<section class="wrap block"><div class="head"><h2>${T.molds}</h2><a class="more" href="${url("collections")}">${T.all}</a></div><div class="grid list">${molds.map(moldCard).join("")}</div></section>`;
+async function collections(el) {
+  el.innerHTML = (await catalog()).map(({ c, title, molds }) => {
+    const small = molds.filter((m) => m.photo && m.photo !== c.cover).slice(-2);
+    return `<a class="col" href="${url("collection", { slug: c.slug })}"><div class="mos">${pic(c.cover, 700, 520, "")}${small.map((m) => pic(m.photo, 300, 300, "")).join("")}</div><strong>${esc(title)}</strong><span>${count(molds.length)}</span><span>${esc(tr(c, "intro"))}</span></a>`;
+  }).join("");
+}
+
+// One screen for all molds and for each collection: the pills switch it without a reload.
+async function browse(el) {
+  const all = await catalog();
+  const link = (s) => (s ? url("collection", { slug: s }) : url("collections"));
+  el.innerHTML = `<nav class="pills" aria-label="${T.all}"><a class="all" href="${link("")}" data-s="">${T.all}</a>${all.map(({ c, title }) => `<a href="${link(c.slug)}" data-s="${esc(c.slug)}">${pic(c.cover, 100, 100, "")}${esc(title)}</a>`).join("")}</nav><div data-view></div>`;
+  const show = () => {
+    const s = /collection\.html$/.test(location.pathname) ? new URLSearchParams(location.search).get("slug") || "" : "";
+    const one = all.find((x) => x.c.slug === s);
+    const title = one ? one.title : s ? T.none : T.all;
+    const list = one ? one.molds : all.flatMap((x) => x.molds);
+    document.title = title + " | Formaretta";
+    if (one) $('meta[name="description"]').content = tr(one.c, "intro");
+    $("[data-view]", el).innerHTML = `<div class="intro"><div><h1>${esc(title)}</h1><p>${one ? esc(tr(one.c, "story") || tr(one.c, "intro")) : count(list.length)}</p></div><a class="btn btn-blue" href="${url("wholesale", one ? { mold: title } : null)}">${T.price}</a></div><div class="grid">${list.map(moldCard).join("")}</div>`;
+    el.querySelectorAll("[data-s]").forEach((a) => (a.dataset.s === s ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current")));
+    document.querySelectorAll("a[data-keep]").forEach((a) => { a.href = a.pathname.replace(/collections?\.html$/, s ? "collection.html" : "collections.html") + (s ? "?slug=" + encodeURIComponent(s) : ""); });
+  };
+  el.addEventListener("click", (e) => {
+    const a = e.target.closest("[data-s]");
+    if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault();
+    history.pushState(null, "", a.href);
+    show();
+  });
+  addEventListener("popstate", show);
+  show();
 }
 
 async function mold(el) {
@@ -56,7 +81,7 @@ async function mold(el) {
     $(".big", el).src = imgSrc(b.dataset.p, 1200, 1200);
     el.querySelectorAll("[data-p]").forEach((x) => x.setAttribute("aria-pressed", x === b));
   });
-  const also = (await load("Molds", eq("collection", it.collection))).filter((x) => x.slug !== slug).slice(0, 4);
+  const also = (await load("Molds", eq("collection", it.collection))).filter((x) => x.slug !== slug).slice(0, 5);
   if (also.length) { $("[data-also] .grid").innerHTML = also.map(moldCard).join(""); $("[data-also]").hidden = false; }
 }
 
@@ -69,10 +94,15 @@ async function optional(el, name, html) {
 
 const run = (sel, fn, quiet) => { const el = $(sel); if (el) fn(el).catch(() => { if (!quiet) el.innerHTML = `<p class="note">${T.err}</p>`; }); };
 run("[data-collections]", collections);
-run("[data-collection]", collection);
+run("[data-browse]", browse);
 run("[data-mold]", mold);
-run("[data-cases]", (el) => optional(el, "Cases", (c) => `<div class="card"><div class="ph">${pic(c.photo, 800, 880, tr(c, "title"))}</div><strong>${esc(tr(c, "title"))}</strong><span>${esc(tr(c, "text"))}</span></div>`), true);
+run("[data-cases]", (el) => optional(el, "Cases", (c) => `<div class="card">${pic(c.photo, 600, 600, tr(c, "title"))}<strong>${esc(tr(c, "title"))}</strong><span>${esc(tr(c, "text"))}</span></div>`), true);
 run("[data-stockists]", (el) => optional(el, "Stockists", (s) => `<div><strong>${s.link ? `<a href="${esc(s.link)}" rel="noopener">${esc(s.title)}</a>` : esc(s.title)}</strong>${esc(tr(s, "country"))}</div>`), true);
 run("[data-documents]", (el) => optional(el, "Documents", (d) => `<li><a href="${esc(d.link)}">${esc(tr(d, "title"))}</a></li>`), true);
 document.querySelectorAll("a[data-keep]").forEach((a) => { a.href += location.search; });
+const burger = $(".burger"), menu = $("#menu");
+const toggle = (open) => { menu.classList.toggle("open", open); burger.setAttribute("aria-expanded", open); };
+burger.addEventListener("click", () => toggle(!menu.classList.contains("open")));
+document.addEventListener("keydown", (e) => { if (e.key === "Escape" && menu.classList.contains("open")) { toggle(false); burger.focus(); } });
+document.addEventListener("click", (e) => { if (!e.target.closest(".top")) toggle(false); });
 $("[data-print]")?.addEventListener("click", () => window.print());

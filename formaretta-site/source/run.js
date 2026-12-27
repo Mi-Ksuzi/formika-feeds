@@ -125,13 +125,12 @@ function build() {
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400&family=Figtree:wght@400;500&display=swap">
 <link rel="stylesheet" href="/styles.css">
-<link rel="stylesheet" href="/studio.css">
 </head>
 <body data-page="${key}">
 <a class="skip" href="#main">${L.skip}</a>
-<header class="top"><a class="logo" href="${u("home")}"><img src="/logo.svg" alt="Formaretta" width="122" height="79"></a><nav aria-label="Menu">${nav}<details class="land"><summary>${L.market}</summary><div>${lands}</div></details></nav></header>
+<header class="top"><a class="logo" href="${u("home")}"><img src="/logo.svg" alt="Formaretta" width="122" height="79"></a><button class="burger" type="button" aria-expanded="false" aria-controls="menu">${L === de ? "Menü" : "Menu"}</button><nav id="menu" aria-label="${L === de ? "Menü" : "Menu"}">${nav}<details class="land"><summary>${L.market}</summary><div>${lands}</div></details></nav></header>
 <main id="main">
 ${main}
 </main>
@@ -145,19 +144,21 @@ ${main}
 </html>
 ` });
     };
-    const band = `<section class="band"><div class="wrap"><h2>${L.shops.h}</h2><p>${L.shops.p}</p><div class="acts">${btn("ink", "wholesale", L.shops.a)}<a class="more" href="${u("guide")}">${L.shops.b}</a></div></div>${sp(3)}</section>`;
-    page("home", `<section class="hero"><div class="hero-text"><h1>${L.hero.h}</h1><p>${L.hero.p}</p><div class="acts">${btn("cream", "collections", L.hero.a)}<a class="more" href="${u("wholesale")}">${L.hero.b}</a></div></div><div class="hero-art">${img(L.hero.photo, 1500, 1071, L.hero.alt, "shape")}${sp(1)}${sp(2)}</div></section>
-<section class="wrap block"><div class="head"><h2>${L.colH}</h2><a class="more" href="${u("collections")}">${L.colMore}</a></div><div class="cols" data-collections></div></section>
-<section class="pink"><div class="wrap split">${img(L.why.photo, 1000, 1200, L.why.alt)}<div><h2>${L.why.h}</h2><dl class="facts">${L.why.l.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join("")}</dl></div></div></section>
+    const why = (inner) => `<div class="wrap"><div class="why">${inner}</div></div>`;
+    const band = `<section class="band">${why(`<h2>${L.shops.h}</h2><p>${L.shops.p}</p><div class="acts">${btn("blue", "wholesale", L.shops.a)}<a class="more" href="${u("guide")}">${L.shops.b}</a></div>${sp(3)}`)}</section>`;
+    const trio = [L.hero.photo, ...["berries", L === de ? "hen" : "sweets", "crystal"].filter((k) => k !== L.hero.photo && !(L === de && k === "berries"))].slice(0, 3);
+    page("home", `<section class="wrap hero"><div><h1>${L.hero.h}</h1><p>${L.hero.p}</p><div class="acts">${btn("blue", "collections", L.hero.a)}<a class="more" href="${u("wholesale")}">${L.hero.b}</a></div></div><div class="trio">${trio.map((k, i) => (i ? img(k, 500, 500, "") : img(k, 1000, 1000, L.hero.alt))).join("")}</div></section>
+<section class="wrap block tight"><div class="head"><h2>${L.colH}</h2><a class="more" href="${u("collections")}">${L.colMore}</a></div><div class="cols" data-collections></div></section>
+<section>${why(`<h2>${L.why.h}</h2><dl class="facts">${L.why.l.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join("")}</dl>`)}</section>
 <section class="wrap block"><div class="focus"><div><h2>${L.focus.h}</h2><p class="lead">${L.focus.p}</p><a class="btn btn-blue" href="${u("collection")}?slug=${L.focus.c}">${L.focus.a}</a></div>${img(L.focus.photo, 1100, 1000, L.focus.alt)}</div></section>
-<section class="wrap block tight" data-cases hidden><h2>${L.cases}</h2><div class="grid list"></div></section>
+<section class="wrap block tight" data-cases hidden><h2>${L.cases}</h2><div class="grid"></div></section>
 <section class="wrap block tight" data-stockists hidden><h2>${L.stock}</h2><div class="stock"></div></section>
 ${band}`);
-    page("collections", `<section class="wrap page"><h1>${L.colH}</h1><div class="cols" data-collections></div></section>${band}`);
-    page("collection", `<div data-collection></div>${band}`);
-    page("mold", `<div class="wrap page" data-mold></div><section class="wrap block" data-also hidden><div class="head"><h2>${L.t.more}</h2></div><div class="grid jars"></div></section>`);
+    page("collections", `<section class="wrap page" data-browse><h1>${L.colH}</h1></section>${band}`);
+    page("collection", `<section class="wrap page" data-browse></section>${band}`);
+    page("mold", `<div class="wrap page" data-mold></div><section class="wrap block tight" data-also hidden><div class="head"><h2>${L.t.more}</h2></div><div class="grid"></div></section>`);
     page("production", `<section class="wrap page"><h1>${L.prod.h}</h1><p class="lead">${L.prod.lead}</p><ol class="steps">${L.prod.steps.map(([a, b]) => `<li><h2>${a}</h2><p>${b}</p></li>`).join("")}</ol></section>
-<section class="pink"><div class="wrap split">${img("sweets", 1000, 1000, L.why.h)}<div><h2>${L.prod.h2}</h2><p class="lead">${L.prod.p2}</p></div></div></section>${band}`);
+<section class="wrap block tight"><div class="focus"><div><h2>${L.prod.h2}</h2><p class="lead">${L.prod.p2}</p></div>${img("sweets", 1000, 1000, "")}</div></section>${band}`);
     page("guide", `<section class="wrap page guide"><h1>${L.guide.h}</h1><p class="lead">${L.guide.lead}</p><button class="btn btn-blue" type="button" data-print>${L.guide.print}</button><div class="gs">${L.guide.s.map(([a, b]) => `<section><h2>${a}</h2>${ul(b)}</section>`).join("")}</div><section class="docs"><h2>${L.guide.docH}</h2><ul class="ticks" data-documents hidden></ul><p>${L.guide.docP}</p><a class="more" href="${u("wholesale")}">${L.guide.docA}</a></section></section>`);
     page("wholesale", `<section class="wrap page two"><div><h1>${L.whole.h}</h1><p class="lead">${L.whole.lead}</p><h2 class="h3">${L.whole.h1}</h2>${ul(L.whole.l1)}<h2 class="h3">${L.whole.h2}</h2>${ul(L.whole.l2)}<p>${L.whole.one}</p><p><a href="https://moldatelier.faire.com" rel="noopener">${L.whole.faire}</a></p></div><div class="panel"><h2>${L.whole.form}</h2><div id="form"><p class="note">${L.whole.load}</p></div></div></section>`);
   }
@@ -169,4 +170,4 @@ ${band}`);
   out.push({ path: "_wix/pages.json", content: JSON.stringify([...st, dyn("collection", "MoldCollections"), dyn("mold", "Molds")], null, 1) });
   return out;
 }
-const fs=require("fs");const O="/tmp/w/site2/";fs.rmSync(O,{recursive:true,force:true});fs.mkdirSync(O+"_wix",{recursive:true});for(const f of build())fs.writeFileSync(O+f.path,f.content);for(const f of["studio.js","studio.css","wholesale.js"])fs.copyFileSync("/tmp/w/v2/"+f,O+f);for(const f of["styles.css","logo.svg","form.svg","favicon.svg"])fs.copyFileSync("/tmp/w/site/"+f,O+f);
+const fs=require("fs");const O="/tmp/w/site2/";fs.rmSync(O,{recursive:true,force:true});fs.mkdirSync(O+"_wix",{recursive:true});for(const f of build())fs.writeFileSync(O+f.path,f.content);for(const f of["studio.js","styles.css","wholesale.js"])fs.copyFileSync("/tmp/w/v2/"+f,O+f);for(const f of["logo.svg","form.svg","favicon.svg"])fs.copyFileSync("/tmp/w/site/"+f,O+f);
