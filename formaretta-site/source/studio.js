@@ -1,0 +1,255 @@
+import { queryItems } from "/js/wix/items.js";
+import { imgSrc } from "/js/wix/media.js";
+
+export const I = JSON.parse(document.getElementById("i18n").textContent);
+const T = I.t;
+const $ = (s, r) => (r || document).querySelector(s);
+const $$ = (s, r) => [...(r || document).querySelectorAll(s)];
+const query = new URLSearchParams(location.search);
+const slug = query.get("slug") || "";
+const GB = [[/mold/g, "mould"], [/Mold(?! Atelier)/g, "Mould"], [/candies/g, "sweets"], [/Candies/g, "Sweets"], [/candy/g, "sweet"], [/Candy/g, "Sweet"], [/\bcenter(?! ?[;"])/g, "centre"]];
+const mould = (s) => (I.gb ? GB.reduce((t, [a, b]) => t.replace(a, b), s) : s);
+
+export function esc(v) {
+  return String(v == null ? "" : v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+const tr = (it, f) => mould((I.x && it[f + I.x]) || it[f] || "");
+const url = (page, params) => "/" + I.pre + page + ".html" + (params ? "?" + new URLSearchParams(params) : "");
+const pic = (src, w, h, alt) => (src ? `<img src="${esc(imgSrc(src, w, h))}" alt="${esc(alt)}" loading="lazy" draggable="false">` : "");
+const load = (name, limit) => queryItems(name, { filters: [], sort: [{ field: "order", direction: "asc" }], limit: limit || 50 }).then((r) => r.items);
+const count = (n) => n + " " + T.noun[n === 1 ? 0 : 1];
+const btn = (text, href, cls) => `<a class="${cls || "btn"}" href="${esc(href)}">${esc(text)}</a>`;
+const priceOf = (what, text, cls) => btn(text || T.price, url("wholesale", { mold: what }), cls);
+
+// Molds and collections are read once per page.
+let data;
+const catalog = () => (data ||= Promise.all([load("MoldCollections"), load("Molds", 100)]).then(([cols, molds]) => {
+  if (I.x === "De") cols.sort((a, b) => (a.orderDe || a.order) - (b.orderDe || b.order));
+  const all = cols.map((c) => ({ c, title: tr(c, "title"), molds: molds.filter((m) => m.collection === c.slug) }));
+  return { all, molds: all.flatMap((x) => x.molds) };
+}));
+
+/* Saved molds stay in this browser; the list travels in the link. */
+const KEY = "formaretta-saved";
+let saved = [];
+try { saved = JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { saved = []; }
+if ($("[data-saved]") && query.get("m")) saved = [...new Set([...saved, ...query.get("m").split(",")])];
+const keep = () => { try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) { /* private mode: kept until the page closes */ } };
+const heart = (it) => `<button class="heart" type="button" data-fav="${esc(it.slug)}" aria-pressed="${saved.includes(it.slug)}" aria-label="${esc(T.save + ": " + tr(it, "title"))}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.3C5.4 15.6 3 12.3 3 8.9 3 6.2 5.1 4.2 7.6 4.2c1.8 0 3.4 1 4.4 2.7 1-1.7 2.6-2.7 4.4-2.7 2.5 0 4.6 2 4.6 4.7 0 3.4-2.4 6.7-9 11.4Z"/></svg></button>`;
+function marks() {
+  $$("[data-fav]").forEach((b) => b.setAttribute("aria-pressed", saved.includes(b.dataset.fav)));
+  $$("[data-count]").forEach((n) => { n.textContent = saved.length || ""; });
+}
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("[data-fav]");
+  if (!b) return;
+  const s = b.dataset.fav;
+  saved = saved.includes(s) ? saved.filter((x) => x !== s) : [...saved, s];
+  keep();
+  marks();
+  if ($("[data-saved]")) savedList($("[data-saved]"));
+});
+
+const card = (it) => `<div class="card"><a href="${url("mold", { slug: it.slug })}" data-mold="${esc(it.slug)}">${pic(it.photo, 600, 600, "")}<strong>${esc(tr(it, "title"))}</strong><span>${esc(tr(it, "summary"))}</span></a>${heart(it)}</div>`;
+const size = (it) => (I.x && it.size ? it.size.replace(/ \([^)]*\)/g, "").replace(/(\d)\.(\d)/g, "$1,$2").replace(/ each| high| wide| across| long/g, "") : it.size);
+
+/* One mold: the same view in the pop-up and on its own page. */
+function moldView(it, tag) {
+  const title = tr(it, "title");
+  const photos = [it.photo, it.photo2, it.photo3, it.photo4].filter(Boolean);
+  const spec = [[T.size, size(it)], [T.cav, it.cavities], [T.resin, I.x && it.resin ? "≈ " + it.resin.replace(/^About /, "").replace(/ \([^)]*\).*/, "") : it.resin], [T.mat, T.matv], [T.cast, it.plaster ? T.castP : T.castR], ["SKU", it.sku]]
+    .filter((r) => r[1]).map((r) => `<div><dt>${r[0]}</dt><dd>${esc(r[1])}</dd></div>`).join("");
+  return `<div class="detail"><div class="shots"><img class="big" src="${esc(imgSrc(photos[0], 1000, 1000))}" alt="${esc(title)}">${photos.length > 1 ? `<div class="thumbs">${photos.map((p, i) => `<button type="button" aria-label="${T.photo} ${i + 1}" aria-pressed="${i === 0}" data-p="${esc(p)}"><img src="${esc(imgSrc(p, 300, 300))}" alt=""></button>`).join("")}</div>` : ""}</div>
+<div><${tag} class="name">${esc(title)}</${tag}><p class="lead">${esc(tr(it, "note") || tr(it, "summary"))}</p><dl class="spec">${spec}</dl><div class="acts">${priceOf(title + " (" + it.sku + ")")}${it.etsy ? `<a class="more" href="${esc(it.etsy)}" rel="noopener">${T.etsy}</a>` : ""}<span class="keep">${heart(it)}<span aria-hidden="true">${T.save}</span></span></div></div></div>`;
+}
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("[data-p]");
+  if (!b) return;
+  const box = b.closest(".shots");
+  $(".big", box).src = imgSrc(b.dataset.p, 1000, 1000);
+  $$("[data-p]", box).forEach((x) => x.setAttribute("aria-pressed", x === b));
+});
+const pop = document.createElement("dialog");
+pop.className = "pop";
+document.body.append(pop);
+pop.addEventListener("click", (e) => { if (e.target === pop || e.target.closest("[data-close]")) pop.close(); });
+document.addEventListener("click", async (e) => {
+  const a = e.target.closest("a[data-mold]");
+  if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
+  e.preventDefault();
+  const it = (await catalog()).molds.find((m) => m.slug === a.dataset.mold);
+  pop.setAttribute("aria-label", tr(it, "title"));
+  pop.innerHTML = `<div class="sheet"><button class="x" type="button" data-close aria-label="${T.close}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>${moldView(it, "h2")}</div>`;
+  pop.showModal();
+  pop.scrollTop = 0;
+});
+
+/* Floating carousel: cards turn in the air, swipe or use the arrows. */
+function carousel(el, list) {
+  if (!list.length) return;
+  const n = list.length;
+  el.innerHTML = `<div class="stage">${list.map(({ c, title, molds }, i) => `<a class="fly" href="${url("collection", { slug: c.slug })}" data-i="${i}" draggable="false"><span class="float">${pic(c.cover, 700, 860, "")}<span class="cap"><strong>${esc(title)}</strong>${count(molds.length)}</span></span></a>`).join("")}</div>${n > 1 ? `<div class="turn"><button type="button" data-step="-1" aria-label="${T.prev}"></button><span aria-live="polite"></span><button type="button" data-step="1" aria-label="${T.next}"></button></div>` : ""}`;
+  const stage = $(".stage", el), cards = $$(".fly", el);
+  let at = 0, from = null, moved = false;
+  const place = (d) => {
+    cards.forEach((a, i) => {
+      let o = i - at - d;
+      if (n > 2) o = ((o % n) + n + n / 2) % n - n / 2;
+      const m = Math.abs(o), s = Math.sign(o), k = Math.min(m, 1);
+      a.style.transform = `translate(-50%,0) translateX(${s * (k * 62 + Math.max(0, m - 1) * 30)}%) translateZ(${-150 * m}px) rotateY(${-s * k * 34}deg) rotateZ(${s * k * 2.5}deg)`;
+      a.style.zIndex = 10 - Math.round(m * 2);
+      a.style.opacity = m > 1.6 ? 0 : 1 - 0.25 * k;
+      const front = Math.round(m) === 0;
+      a.tabIndex = front ? 0 : -1;
+      a.classList.toggle("front", front);
+    });
+    const live = $(".turn span", el);
+    if (live && !d) live.textContent = `${at + 1} / ${n}`;
+  };
+  const go = (step) => { at = n > 2 ? (at + step + n) % n : Math.max(0, Math.min(n - 1, at + step)); place(0); };
+  stage.addEventListener("pointerdown", (e) => { from = e.clientX; moved = false; });
+  addEventListener("pointermove", (e) => {
+    if (from === null) return;
+    const dx = e.clientX - from;
+    if (Math.abs(dx) > 8) { moved = true; stage.classList.add("drag"); }
+    if (moved) place(Math.max(-1, Math.min(1, -dx / (cards[0].offsetWidth * 0.9))));
+  });
+  const end = (e) => {
+    if (from === null) return;
+    const dx = e.clientX - from;
+    from = null;
+    stage.classList.remove("drag");
+    if (moved && Math.abs(dx) > 36) go(dx < 0 ? 1 : -1); else place(0);
+  };
+  addEventListener("pointerup", end);
+  addEventListener("pointercancel", end);
+  stage.addEventListener("click", (e) => {
+    const a = e.target.closest(".fly");
+    if (!a) return;
+    if (moved) { e.preventDefault(); moved = false; return; }
+    if (!a.classList.contains("front")) { e.preventDefault(); at = +a.dataset.i; place(0); }
+  });
+  el.addEventListener("click", (e) => { const b = e.target.closest("[data-step]"); if (b) go(+b.dataset.step); });
+  el.addEventListener("keydown", (e) => { if (e.key === "ArrowRight") go(1); if (e.key === "ArrowLeft") go(-1); });
+  place(0);
+}
+
+async function latest(el) { carousel(el, (await catalog()).all.filter((x) => !x.c.past)); }
+
+async function past(el) {
+  const list = (await catalog()).all.filter((x) => x.c.past);
+  if (!list.length) return;
+  $("[data-list]", el).innerHTML = list.map(({ c, title, molds }) => {
+    const more = molds.filter((m) => m.photo !== c.cover).slice(-3);
+    return `<a class="old" href="${url("collection", { slug: c.slug })}"><div class="mos">${pic(c.cover, 600, 600, "")}${more.map((m) => pic(m.photo, 300, 300, "")).join("")}</div><div><strong>${esc(title)}</strong><span>${count(molds.length)}</span><p>${esc(tr(c, "story") || tr(c, "intro"))}</p></div></a>`;
+  }).join("");
+  el.hidden = false;
+}
+
+async function favorites(el) {
+  const list = (await catalog()).molds.filter((m) => m.favorite);
+  if (list.length) { el.innerHTML = list.map(card).join(""); el.closest("section").hidden = false; }
+}
+
+async function collections(el) {
+  el.innerHTML = (await catalog()).all.map(({ c, title, molds }) => `<a class="tile" href="${url("collection", { slug: c.slug })}">${pic(c.cover, 500, 500, "")}<strong>${esc(title)}</strong><span>${count(molds.length)}</span></a>`).join("");
+}
+
+/* A collection reads like a booklet: photo on one side, words on the other. */
+async function booklet(el) {
+  const { all } = await catalog();
+  const one = all.find((x) => x.c.slug === slug);
+  if (!one) { el.innerHTML = `<h1>${T.none}</h1><p>${btn(T.all, url("collections"), "more")}</p>`; return; }
+  const { c, title, molds } = one;
+  document.title = title + " | Formaretta";
+  $('meta[name="description"]').content = tr(c, "intro");
+  const ask = `<div class="ask">${priceOf(title, T.priceCol)}${priceOf(T.all, T.priceAll, "more")}</div>`;
+  const leaf = (it) => `<article class="leaf"><a href="${url("mold", { slug: it.slug })}" data-mold="${esc(it.slug)}">${pic(it.photo, 800, 900, "")}<div><h2>${esc(tr(it, "title"))}</h2><p>${esc(tr(it, "note") || tr(it, "summary"))}</p><p class="tiny">${esc(size(it))}<br>${it.plaster ? T.castP : T.castR}</p><span class="more">${T.details}</span></div></a>${heart(it)}</article>`;
+  const mid = molds.length > 5 ? Math.ceil(molds.length / 2) : 0;
+  el.innerHTML = `<a class="back" href="${url("collections")}">${T.all}</a><header class="open">${pic(c.cover, 1200, 800, "")}<div><h1>${esc(title)}</h1><p>${esc(tr(c, "story") || tr(c, "intro"))}</p>${priceOf(title, T.priceCol)}</div></header><div class="book">${molds.map((m, i) => leaf(m) + (mid && i === mid - 1 ? ask : "")).join("")}${ask}</div>`;
+  const others = all.filter((x) => x !== one);
+  if (others.length) { carousel($("[data-others] .air"), others); $("[data-others]").hidden = false; }
+}
+
+/* All molds with the side menu. */
+async function gallery(el) {
+  const { all, molds } = await catalog();
+  const groups = [["", T.allMolds, () => true], ["resin", T.fResin, () => true], ["plaster", T.fPlaster, (m) => m.plaster], ["deep", T.fDeep, (m) => m.deep], ["mini", T.fMini, (m) => m.collection === "miniature-jars"], ...all.map(({ c, title }) => [c.slug, title, (m) => m.collection === c.slug])]
+    .map(([k, t, f]) => [k, t, molds.filter(f)]);
+  const link = ([k, t, l]) => `<a href="${url("molds", k ? { f: k } : null)}" data-f="${esc(k)}">${esc(t)} <small>${l.length}</small></a>`;
+  $(".rail", el).innerHTML = groups.slice(0, 5).map(link).join("") + `<b>${T.theme}</b>` + groups.slice(5).map(link).join("");
+  const show = () => {
+    const k = new URLSearchParams(location.search).get("f") || "";
+    const g = groups.find((x) => x[0] === k) || groups[0];
+    $(".grid", el).innerHTML = g[2].map(card).join("");
+    $$("[data-f]", el).forEach((a) => (a.dataset.f === g[0] ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current")));
+    lands();
+  };
+  $(".rail", el).addEventListener("click", (e) => {
+    const a = e.target.closest("[data-f]");
+    if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault();
+    history.pushState(null, "", a.href);
+    show();
+    if (el.getBoundingClientRect().top < 0) el.scrollIntoView();
+  });
+  addEventListener("popstate", show);
+  show();
+}
+
+async function savedList(el) {
+  const { molds } = await catalog();
+  const list = saved.map((s) => molds.find((m) => m.slug === s)).filter(Boolean);
+  $(".grid", el).innerHTML = list.map(card).join("");
+  $("[data-none]", el).hidden = list.length > 0;
+  $("[data-do]", el).hidden = !list.length;
+  const names = list.map((m) => `${tr(m, "title")} (${m.sku})`);
+  const link = location.origin + url("saved", { m: list.map((m) => m.slug).join(",") });
+  $("[data-ask]", el).href = url("wholesale", { mold: names.join("\n") });
+  $("[data-mail]", el).href = "mailto:?subject=" + encodeURIComponent(T.mailS) + "&body=" + encodeURIComponent(names.join("\n") + "\n\n" + link);
+  const copy = $("[data-copy]", el);
+  copy.onclick = async () => { try { await navigator.clipboard.writeText(link); copy.textContent = T.copied; } catch (e) { prompt(T.copy, link); } };
+}
+
+async function mold(el) {
+  const { molds } = await catalog();
+  const it = molds.find((m) => m.slug === slug);
+  if (!it) { el.innerHTML = `<h1>${T.none}</h1><p>${btn(T.allMolds, url("molds"), "more")}</p>`; return; }
+  document.title = tr(it, "title") + " | Formaretta";
+  $('meta[name="description"]').content = tr(it, "summary");
+  el.innerHTML = `<a class="back" href="${url("collection", { slug: it.collection })}">${T.molds}</a>` + moldView(it, "h1");
+  const also = molds.filter((x) => x.collection === it.collection && x !== it).slice(0, 5);
+  if (also.length) { $("[data-also] .grid").innerHTML = also.map(card).join(""); $("[data-also]").hidden = false; }
+}
+
+async function optional(el, name, html) {
+  const items = await load(name);
+  if (!items.length) return;
+  (el.firstElementChild ? el.lastElementChild : el).innerHTML = items.map(html).join("");
+  el.hidden = false;
+}
+
+const run = (sel, fn, quiet) => { const el = $(sel); if (el) fn(el).then(marks, () => { if (!quiet) el.innerHTML = `<p class="note">${T.err}</p>`; }); };
+run("[data-latest]", latest);
+run("[data-past]", past, true);
+run("[data-favorites]", favorites, true);
+run("[data-collections]", collections);
+run("[data-booklet]", booklet);
+run("[data-gallery]", gallery);
+run("[data-saved]", savedList);
+run("[data-mold-page]", mold);
+run("[data-reviews]", (el) => optional(el, "Reviews", (r) => `<blockquote><p>${esc(tr(r, "text"))}</p><footer>${esc([r.author, tr(r, "country")].filter(Boolean).join(", "))}</footer></blockquote>`), true);
+run("[data-cases]", (el) => optional(el, "Cases", (c) => `<div class="card">${pic(c.photo, 600, 600, tr(c, "title"))}<strong>${esc(tr(c, "title"))}</strong><span>${esc(tr(c, "text"))}</span></div>`), true);
+run("[data-stockists]", (el) => optional(el, "Stockists", (s) => `<div><strong>${s.link ? `<a href="${esc(s.link)}" rel="noopener">${esc(s.title)}</a>` : esc(s.title)}</strong>${esc(tr(s, "country"))}</div>`), true);
+run("[data-documents]", (el) => optional(el, "Documents", (d) => `<li><a href="${esc(d.link)}">${esc(tr(d, "title"))}</a></li>`), true);
+
+function lands() { $$("a[data-keep]").forEach((a) => { a.href = a.pathname + location.search; }); }
+lands();
+marks();
+if (saved.length) keep();
+const burger = $(".burger"), menu = $("#menu");
+const toggle = (open) => { menu.classList.toggle("open", open); burger.setAttribute("aria-expanded", open); };
+burger.addEventListener("click", () => toggle(!menu.classList.contains("open")));
+document.addEventListener("keydown", (e) => { if (e.key === "Escape" && menu.classList.contains("open")) { toggle(false); burger.focus(); } });
+document.addEventListener("click", (e) => { if (!e.target.closest(".top")) toggle(false); });
+$("[data-print]")?.addEventListener("click", () => window.print());

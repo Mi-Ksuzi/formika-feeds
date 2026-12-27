@@ -4,7 +4,7 @@ const P = { berries: "85a5bc9886ae4fa99b579b452bc5ab60", sweets: "c0f2fe4d3c264a
 const uk = (o) => JSON.parse(JSON.stringify(o).replace(/mold(?!s?":)/g, "mould").replace(/Mold(?! Atelier)/g, "Mould").replace(/gray/g, "grey"));
 const en = {
   lang: "en", pre: "", home: "index.html", market: "International",
-  nav: ["Collections", "Production", "For shops", "Guides"], skip: "Skip to content", foot: "Silicone molds, designed and cast by hand in Ukraine", country: "Country",
+  nav: ["Collections", "All molds", "Production", "For shops", "Guides"], skip: "Skip to content", foot: "Silicone molds, designed and cast by hand in Ukraine", country: "Country",
   meta: {
     home: ["Formaretta | Silicone Mold Maker from Ukraine", "Formaretta designs and casts deep, glossy silicone molds in Ukraine. See the collections, our production and wholesale options for shops."],
     collections: ["Silicone Mold Collections | Formaretta", "Silicone molds in themed collections: Christmas candies, Easter, miniature jars and shapes for plaster."],
@@ -14,7 +14,7 @@ const en = {
     guide: ["How to Work with Silicone Molds | Formaretta", "Pouring, demolding and caring for silicone molds. A guide for shops, workshops and makers."],
     wholesale: ["Wholesale Silicone Molds | Made in Ukraine | Formaretta", "Wholesale silicone molds for craft and resin shops, from our own studio in Ukraine. Request the price list."]
   },
-  hero: { photo: "berries", alt: "A deep candy-shaped silicone mold holding red berries and green leaves", h: "We make silicone molds with room for <i>a whole flower</i>", p: "Formaretta is a small mold studio in Ukraine. We design, print, polish and cast every shape ourselves.", a: "See the collections", b: "Wholesale prices" },
+  hero: { photo: "berries", alt: "A deep candy-shaped silicone mold holding red berries and green leaves", h: "Handmade silicone molds for <i>resin and plaster</i>", p: "Designed and cast in our own studio in Ukraine. For shops, workshops and makers.", a: "See the collections", b: "Wholesale prices" },
   colH: "Our collections", colMore: "All collections",
   why: { h: "What sets our molds apart", photo: "crystal", alt: "A clear resin round with dried flowers inside and a crystal edge", l: [["Room inside", "Our deepest figures give you 2 cm. Berries, twigs and dimensional dried flowers fit without being pressed flat."], ["Gloss from the mold", "We polish the master model by hand, and that polish carries over to the casting. Molded sides need no sanding."], ["Our own shapes", "We design every figure ourselves, so your customers will not see it in every other shop."]] },
   focus: { photo: "three", alt: "A silicone mold with three candy shapes", h: "Candies for the Christmas tree", p: "Ukrainian families used to hang real wrapped candies on the tree. We turned that memory into deep molds you can fill with flowers and berries.", a: "See the candies", c: "christmas-candies" },
@@ -31,14 +31,20 @@ const en = {
   form: {},
   t: { all: "All collections", molds: "Molds in this collection", price: "Request wholesale prices", etsy: "Buy one on Etsy", see: "See the collection", size: "Finished piece", cav: "Cavities", resin: "Resin needed", mat: "Material", matv: "Platinum silicone", cast: "Cast with", castR: "Epoxy resin", castP: "Epoxy resin, plaster", more: "More in this collection", err: "This page did not load. Refresh it to try again.", none: "We could not find this page", photo: "Show photo", ferr: "", thanks: "Thank you. We will reply by email.", ffail: "The form did not load. Refresh the page or write to us on Instagram.", opt: "optional", choose: "Choose one", send: "" }
 };
+Object.assign(en.meta, { molds: ["All Silicone Molds | Formaretta", "Browse every Formaretta silicone mold by material, depth and theme."], saved: ["Your Saved Molds | Formaretta", "The molds you saved, ready to send or to request prices for."] });
+Object.assign(en, { phrase: "A flower lasts a week. In resin, it stays.", news: "Our latest collections", past: "Past collections", about: { h: "Why <i>Formaretta</i>", p: "One small studio does everything here: the drawing, the hand-polished master model and the finished mold.", a: "See how we work" }, favs: "Our favorites", moreMolds: "More molds", reviews: "What makers say about our molds", others: "More collections",
+  dist: { h: "Become our distributor <i>in your country</i>", p: "Do you sell to makers, or know the shops that do? Tell us about your business. We will reply with the price list and terms for your country.", fill: "I would like to distribute Formaretta molds in my country." },
+  savedP: { h: "Your saved molds", p: "The list stays in this browser. Send it to yourself to open it on another device.", none: "Tap the heart on any mold to save it here.", ask: "Request prices for this list", mail: "Email the list", copy: "Copy the link" } });
+Object.assign(en.t, { noun: ["mold", "molds"], save: "Save", close: "Close", prev: "Previous", next: "Next", details: "All details", priceCol: "Prices for this collection", priceAll: "Prices for all collections", allMolds: "All molds", fResin: "For resin", fPlaster: "For plaster", fDeep: "Deep, 2 cm and more", fMini: "Miniature", theme: "Theme", mailS: "My Formaretta molds", copy: "Copy the link", copied: "Link copied" });
 const gb = uk(en);
+gb.favs = "Our favourites";
 Object.assign(gb, { pre: "gb-", home: "gb.html", market: "United Kingdom", form: { "Which molds, and how many": "Which moulds, and how many" } });
 gb.meta.home = ["Formaretta UK | Silicone Moulds Handmade in Ukraine", "Deep, glossy silicone moulds for resin artists and craft shops in the UK. Designed, polished and cast by hand in our own studio."];
-gb.hero = { photo: "sweets", alt: "Two clear resin sweets with round centres held in a gloved hand", h: "Silicone moulds deep enough for <i>real flowers</i>", p: "Keep small blooms, berries and twigs whole in clear resin. We design, polish and cast every mould by hand.", a: "See the collections", b: "Trade prices" };
+gb.hero = { photo: "sweets", alt: "Two clear resin sweets with round centres held in a gloved hand", h: "Handmade silicone moulds for <i>flowers in resin</i>", p: "Designed and cast in our own studio in Ukraine. For craft shops, workshops and resin artists.", a: "See the collections", b: "Trade prices" };
 gb.focus = { photo: "three", alt: "A silicone mould with three sweet shapes", h: "Wrapped sweets for the Christmas tree", p: "Ukrainian families used to hang real wrapped sweets on the tree. We turned that memory into deep moulds you can fill with flowers and berries.", a: "See the sweets", c: "christmas-candies" };
 const de = {
   lang: "de", pre: "de-", home: "de.html", market: "Deutschland",
-  nav: ["Kollektionen", "Herstellung", "Für Händler", "Anleitungen"], skip: "Zum Inhalt", foot: "Silikonformen, in der Ukraine entworfen und von Hand gegossen", country: "Land",
+  nav: ["Kollektionen", "Alle Formen", "Herstellung", "Für Händler", "Anleitungen"], skip: "Zum Inhalt", foot: "Silikonformen, in der Ukraine entworfen und von Hand gegossen", country: "Land",
   meta: {
     home: ["Formaretta Deutschland | Silikonformen für Gips und Epoxidharz", "Silikonformen für Gips und Epoxidharz, in eigener Werkstatt entworfen und gegossen. Kollektionen ansehen und Händlerpreise anfragen."],
     collections: ["Silikonformen in Kollektionen | Formaretta", "Silikonformen für Gips und Epoxidharz in Kollektionen: Ostern, Weihnachten, Deko und Miniaturgläser."],
@@ -48,7 +54,7 @@ const de = {
     guide: ["Anleitung für Silikonformen: Gips und Epoxidharz | Formaretta", "Gießen, Entformen und Pflege von Silikonformen. Eine Anleitung für Händler, Werkstätten und Kreative."],
     wholesale: ["Silikonformen für Händler | Formaretta", "Silikonformen für Bastel- und Kreativgeschäfte, direkt vom Hersteller. Jetzt Preisliste anfragen."]
   },
-  hero: { photo: "lamp", alt: "Leuchtensockel in Steinoptik neben seiner Silikonform", h: "Silikonformen für <i>Gips</i> und Epoxidharz", p: "Formaretta ist eine kleine Werkstatt in der Ukraine. Wir entwerfen, polieren und gießen jede Form selbst.", a: "Kollektionen ansehen", b: "Händlerpreise" },
+  hero: { photo: "lamp", alt: "Leuchtensockel in Steinoptik neben seiner Silikonform", h: "Silikonformen für <i>Gips</i> und Epoxidharz", p: "In eigener Werkstatt in der Ukraine entworfen und von Hand gegossen. Für Händler, Werkstätten und Kreative.", a: "Kollektionen ansehen", b: "Händlerpreise" },
   colH: "Unsere Kollektionen", colMore: "Alle Kollektionen",
   why: { h: "Was unsere Formen auszeichnet", photo: "crystal", alt: "Runder Anhänger aus klarem Harz mit Trockenblumen und Kristallrand", l: [["Saubere Kanten", "Das Urmodell polieren wir von Hand. Diese glatte Oberfläche überträgt sich auf jeden Abguss."], ["Eigene Entwürfe", "Jedes Motiv stammt von uns. Ihre Kundschaft findet es nicht in jedem zweiten Geschäft."], ["Platz für echte Blüten", "Unsere tiefsten Harzformen sind 2 cm tief. Trockenblumen, Beeren und Zweige passen im Ganzen hinein."]] },
   focus: { photo: "hen", alt: "Eierhalter in Hennenform mit eingegossenen Blüten neben Weidenkätzchen", h: "Eierhalter für den Ostertisch", p: "Henne und Hase halten je ein Ei. Gießen Sie sie aus Gips zum Bemalen oder aus Harz mit eingelegten Blüten.", a: "Zur Osterkollektion", c: "easter" },
@@ -67,7 +73,7 @@ const de = {
 };
 const fr = {
   lang: "fr", pre: "fr-", home: "fr.html", market: "France",
-  nav: ["Collections", "Fabrication", "Professionnels", "Guides"], skip: "Aller au contenu", foot: "Moules en silicone, dessinés et coulés à la main en Ukraine", country: "Pays",
+  nav: ["Collections", "Tous les moules", "Fabrication", "Professionnels", "Guides"], skip: "Aller au contenu", foot: "Moules en silicone, dessinés et coulés à la main en Ukraine", country: "Pays",
   meta: {
     home: ["Formaretta France | Moules en silicone pour résine et fleurs séchées", "Moules en silicone profonds et brillants pour la résine époxy et les fleurs séchées. Dessinés, polis et coulés à la main dans notre atelier."],
     collections: ["Collections de moules en silicone | Formaretta", "Moules en silicone par collections : papillotes de Noël, Pâques, petits bocaux et formes pour le plâtre."],
@@ -77,7 +83,7 @@ const fr = {
     guide: ["Guide des moules en silicone pour résine | Formaretta", "Couler, démouler et entretenir un moule en silicone. Un guide pour les boutiques, les ateliers et les créateurs."],
     wholesale: ["Moules en silicone pour professionnels | Formaretta", "Moules en silicone pour boutiques de loisirs créatifs et de résine, en direct du fabricant. Demandez la liste de prix."]
   },
-  hero: { photo: "crystal", alt: "Médaillon en résine claire avec des fleurs séchées et un bord en cristaux", h: "Des moules assez profonds pour <i>une fleur entière</i>", p: "Formaretta est un petit atelier ukrainien. Nous dessinons, polissons et coulons chaque moule à la main.", a: "Voir les collections", b: "Tarifs professionnels" },
+  hero: { photo: "crystal", alt: "Médaillon en résine claire avec des fleurs séchées et un bord en cristaux", h: "Moules en silicone pour <i>la résine et les fleurs</i>", p: "Dessinés et coulés à la main dans notre atelier en Ukraine. Pour les boutiques, les ateliers et les créateurs.", a: "Voir les collections", b: "Tarifs professionnels" },
   colH: "Nos collections", colMore: "Toutes les collections",
   why: { h: "Ce qui distingue nos moules", photo: "berries", alt: "Moule en forme de bonbon garni de baies rouges et de feuilles", l: [["De la profondeur", "Nos formes les plus profondes offrent 2 cm. Fleurs séchées en volume, baies et brindilles y tiennent sans être aplaties."], ["Une brillance immédiate", "Nous polissons le modèle original à la main, et ce poli se retrouve sur la résine. Les faces moulées n'ont pas besoin d'être poncées."], ["Nos propres dessins", "Chaque forme est née dans notre atelier. Vos clients ne la verront pas dans toutes les boutiques."]] },
   focus: { photo: "three", alt: "Moule en silicone avec trois formes de bonbon", h: "Des papillotes en résine pour le sapin", p: "En Ukraine, les familles accrochaient de vrais bonbons au sapin. Ce souvenir est devenu une collection de moules à garnir de fleurs et de baies.", a: "Voir les papillotes", c: "christmas-candies" },
@@ -94,8 +100,18 @@ const fr = {
   form: { "Your name": "Votre nom", "Email": "E-mail", "I am a": "Vous êtes", "Shop or business name": "Nom de la boutique", "Website or Instagram": "Site ou Instagram", "Country": "Pays", "Which molds, and how many": "Quels moules, et en quelle quantité", "Other": "Autre", "Craft or resin shop": "Boutique de loisirs créatifs ou de résine", "Resin artist or maker": "Artiste ou créateur", "Workshop or school": "Atelier ou école" },
   t: { all: "Toutes les collections", molds: "Les moules de cette collection", price: "Demander les tarifs professionnels", etsy: "Acheter à l'unité sur Etsy", see: "Voir la collection", size: "Pièce finie", cav: "Empreintes", resin: "Résine nécessaire", mat: "Matière", matv: "Silicone platine", cast: "À couler en", castR: "Résine époxy", castP: "Résine époxy, plâtre", more: "Dans la même collection", err: "La page ne s'est pas chargée. Actualisez-la pour réessayer.", none: "Nous n'avons pas trouvé cette page", photo: "Afficher la photo", ferr: "Vérifiez ce champ.", thanks: "Merci. Nous vous répondrons par e-mail.", ffail: "Le formulaire ne s'est pas chargé. Actualisez la page ou écrivez-nous sur Instagram.", opt: "facultatif", choose: "Choisissez", send: "Envoyer la demande" }
 };
+Object.assign(de.meta, { molds: ["Alle Silikonformen | Formaretta", "Alle Silikonformen von Formaretta nach Material, Tiefe und Thema."], saved: ["Ihre Merkliste | Formaretta", "Ihre gemerkten Formen, zum Verschicken oder für eine Preisanfrage."] });
+Object.assign(de, { phrase: "Eine Blüte hält eine Woche. Im Harz bleibt sie.", news: "Unsere neuesten Kollektionen", past: "Frühere Kollektionen", about: { h: "Warum <i>Formaretta</i>", p: "Bei uns kommt alles aus einer kleinen Werkstatt: der Entwurf, das von Hand polierte Urmodell und die fertige Form.", a: "So arbeiten wir" }, favs: "Unsere Lieblingsformen", moreMolds: "Mehr Formen", reviews: "Was Kreative über unsere Formen sagen", others: "Weitere Kollektionen",
+  dist: { h: "Werden Sie unser Vertriebspartner <i>in Ihrem Land</i>", p: "Sie verkaufen an Kreative oder kennen die passenden Geschäfte? Erzählen Sie uns von Ihrem Unternehmen. Wir antworten mit Preisliste und Konditionen für Ihr Land.", fill: "Ich möchte Formaretta in meinem Land vertreiben." },
+  savedP: { h: "Ihre Merkliste", p: "Die Liste bleibt in diesem Browser. Schicken Sie sie sich selbst, um sie auf einem anderen Gerät zu öffnen.", none: "Tippen Sie bei einer Form auf das Herz, um sie hier zu merken.", ask: "Preise für diese Liste anfragen", mail: "Liste per E-Mail senden", copy: "Link kopieren" } });
+Object.assign(de.t, { noun: ["Form", "Formen"], save: "Merken", close: "Schließen", prev: "Zurück", next: "Weiter", details: "Alle Details", priceCol: "Preise für diese Kollektion", priceAll: "Preise für alle Kollektionen", allMolds: "Alle Formen", fResin: "Für Harz", fPlaster: "Für Gips", fDeep: "Tief, ab 2 cm", fMini: "Miniatur", theme: "Thema", mailS: "Meine Formen von Formaretta", copy: "Link kopieren", copied: "Link kopiert" });
+Object.assign(fr.meta, { molds: ["Tous les moules en silicone | Formaretta", "Tous les moules Formaretta par matière, profondeur et thème."], saved: ["Votre sélection | Formaretta", "Les moules que vous avez gardés, à envoyer ou à chiffrer."] });
+Object.assign(fr, { phrase: "Une fleur dure une semaine. Dans la résine, elle reste.", news: "Nos dernières collections", past: "Collections précédentes", about: { h: "Pourquoi <i>Formaretta</i>", p: "Tout se fait dans un seul petit atelier : le dessin, le modèle original poli à la main et le moule fini.", a: "Voir notre façon de travailler" }, favs: "Nos favoris", moreMolds: "Plus de moules", reviews: "Ce que les créateurs disent de nos moules", others: "Autres collections",
+  dist: { h: "Devenez notre distributeur <i>dans votre pays</i>", p: "Vous vendez aux créateurs ou connaissez les boutiques qui le font ? Parlez-nous de votre entreprise. Nous vous répondrons avec la liste de prix et les conditions pour votre pays.", fill: "Je souhaite distribuer les moules Formaretta dans mon pays." },
+  savedP: { h: "Votre sélection", p: "La liste reste dans ce navigateur. Envoyez-la-vous pour l'ouvrir sur un autre appareil.", none: "Touchez le cœur d'un moule pour le garder ici.", ask: "Demander les prix de cette liste", mail: "Envoyer la liste par e-mail", copy: "Copier le lien" } });
+Object.assign(fr.t, { noun: ["moule", "moules"], save: "Garder", close: "Fermer", prev: "Précédent", next: "Suivant", details: "Tous les détails", priceCol: "Tarifs de cette collection", priceAll: "Tarifs de toutes les collections", allMolds: "Tous les moules", fResin: "Pour la résine", fPlaster: "Pour le plâtre", fDeep: "Profonds, 2 cm et plus", fMini: "Miniatures", theme: "Thème", mailS: "Mes moules Formaretta", copy: "Copier le lien", copied: "Lien copié" });
 const ALL = [en, gb, de, fr];
-const KEYS = ["collections", "production", "wholesale", "guide"];
+const KEYS = ["collections", "molds", "production", "wholesale", "guide"];
 const TT = "M1566 709C1566 709 1566 710 1567 710C1568 711 1571 711 1573 712C1578 714 1582 717 1585 722C1605 746 1604 805 1604 836C1604 849 1603 862 1602 874C1602 878 1600 889 1601 892C1602 897 1600 892 1603 895C1603 895 1604 895 1605 894C1607 889 1608 875 1608 869C1610 857 1612 846 1614 835C1620 798 1631 739 1657 711C1664 704 1665 705 1673 700C1674 700 1674 699 1674 698C1674 698 1674 697 1674 697C1672 695 1670 695 1668 694C1663 692 1659 687 1656 682C1639 651 1640 586 1642 551C1642 537 1643 522 1644 507C1645 502 1646 493 1646 487C1646 487 1644 487 1644 486C1644 486 1643 486 1642 486C1640 491 1640 500 1639 506C1637 524 1634 543 1631 561C1624 600 1613 654 1590 686C1586 692 1581 698 1575 702C1573 704 1569 705 1566 707C1566 707 1566 708 1566 709Z";
 const sp = (n) => `<svg class="spark s${n}" viewBox="1566 486 108 411" aria-hidden="true"><path d="${TT}"/></svg>`;
 const ul = (a) => `<ul class="ticks">${a.map((x) => `<li>${x}</li>`).join("")}</ul>`;
@@ -130,7 +146,7 @@ function build() {
 </head>
 <body data-page="${key}">
 <a class="skip" href="#main">${L.skip}</a>
-<header class="top"><a class="logo" href="${u("home")}"><img src="/logo.svg" alt="Formaretta" width="122" height="79"></a><button class="burger" type="button" aria-expanded="false" aria-controls="menu">${L === de ? "Menü" : "Menu"}</button><nav id="menu" aria-label="${L === de ? "Menü" : "Menu"}">${nav}<details class="land"><summary>${L.market}</summary><div>${lands}</div></details></nav></header>
+<header class="top"><a class="logo" href="${u("home")}"><img src="/mark.svg" alt="Formaretta" width="68" height="68"></a><a class="mine" href="${u("saved")}" aria-label="${L.savedP.h}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.3C5.4 15.6 3 12.3 3 8.9 3 6.2 5.1 4.2 7.6 4.2c1.8 0 3.4 1 4.4 2.7 1-1.7 2.6-2.7 4.4-2.7 2.5 0 4.6 2 4.6 4.7 0 3.4-2.4 6.7-9 11.4Z"/></svg><span data-count></span></a><button class="burger" type="button" aria-expanded="false" aria-controls="menu">${L === de ? "Menü" : "Menu"}</button><nav id="menu" aria-label="${L === de ? "Menü" : "Menu"}">${nav}<details class="land"><summary>${L.market}</summary><div>${lands}</div></details></nav></header>
 <main id="main">
 ${main}
 </main>
@@ -138,25 +154,29 @@ ${main}
 <p class="foot-line">${L.foot}</p>
 <div class="foot-r"><nav aria-label="Footer">${nav}<a href="https://www.instagram.com/formaretta/" rel="noopener">Instagram</a></nav><nav class="lands" aria-label="${L.country}">${lands}</nav></div>
 </footer>
-<script type="application/json" id="i18n">${JSON.stringify({ x: L === de ? "De" : L === fr ? "Fr" : "", gb: L === gb, pre: L.pre, t: L.t, form: key === "wholesale" ? L.form : undefined })}</script>
-<script type="module" src="/${key === "wholesale" ? "wholesale" : "studio"}.js"></script>
+<script type="application/json" id="i18n">${JSON.stringify({ x: L === de ? "De" : L === fr ? "Fr" : "", gb: L === gb, pre: L.pre, t: L.t, form: key === "wholesale" || key === "home" ? L.form : undefined })}</script>
+<script type="module" src="/${key === "wholesale" || key === "home" ? "wholesale" : "studio"}.js"></script>
 </body>
 </html>
 ` });
     };
     const why = (inner) => `<div class="wrap"><div class="why">${inner}</div></div>`;
     const band = `<section class="band">${why(`<h2>${L.shops.h}</h2><p>${L.shops.p}</p><div class="acts">${btn("blue", "wholesale", L.shops.a)}<a class="more" href="${u("guide")}">${L.shops.b}</a></div>${sp(3)}`)}</section>`;
-    const trio = [L.hero.photo, ...["berries", L === de ? "hen" : "sweets", "crystal"].filter((k) => k !== L.hero.photo && !(L === de && k === "berries"))].slice(0, 3);
-    page("home", `<section class="wrap hero"><div><h1>${L.hero.h}</h1><p>${L.hero.p}</p><div class="acts">${btn("blue", "collections", L.hero.a)}<a class="more" href="${u("wholesale")}">${L.hero.b}</a></div></div><div class="trio">${trio.map((k, i) => (i ? img(k, 500, 500, "") : img(k, 1000, 1000, L.hero.alt))).join("")}</div></section>
-<section class="wrap block tight"><div class="head"><h2>${L.colH}</h2><a class="more" href="${u("collections")}">${L.colMore}</a></div><div class="cols" data-collections></div></section>
-<section>${why(`<h2>${L.why.h}</h2><dl class="facts">${L.why.l.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join("")}</dl>`)}</section>
-<section class="wrap block"><div class="focus"><div><h2>${L.focus.h}</h2><p class="lead">${L.focus.p}</p><a class="btn btn-blue" href="${u("collection")}?slug=${L.focus.c}">${L.focus.a}</a></div>${img(L.focus.photo, 1100, 1000, L.focus.alt)}</div></section>
+    page("home", `<section class="banner">${img(L.hero.photo, 1500, 1100, L.hero.alt)}<div><h1>${L.hero.h}</h1><p>${L.hero.p}</p><div class="acts">${btn("blue", "collections", L.hero.a)}<a class="more" href="${u("wholesale")}">${L.hero.b}</a></div></div></section>
+<p class="phrase">${L.phrase}</p>
+<section class="news"><h2>${L.news}</h2><div class="air" data-latest></div><p class="mid"><a class="more" href="${u("collections")}">${L.colMore}</a></p></section>
+<section class="wrap block" data-past hidden><h2>${L.past}</h2><div class="olds" data-list></div></section>
+<section>${why(`<div class="about">${img("sweets", 900, 900, "")}<div><h2>${L.about.h}</h2><p>${L.about.p}</p><dl class="facts">${L.why.l.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join("")}</dl><a class="more" href="${u("production")}">${L.about.a}</a></div></div>`)}</section>
+<section class="wrap block" hidden><h2>${L.favs}</h2><div class="grid six" data-favorites></div><p class="mid">${btn("blue", "molds", L.moreMolds)}</p></section>
+<section class="wrap block tight" data-reviews hidden><h2>${L.reviews}</h2><div class="quotes"></div></section>
 <section class="wrap block tight" data-cases hidden><h2>${L.cases}</h2><div class="grid"></div></section>
 <section class="wrap block tight" data-stockists hidden><h2>${L.stock}</h2><div class="stock"></div></section>
-${band}`);
-    page("collections", `<section class="wrap page" data-browse><h1>${L.colH}</h1></section>${band}`);
-    page("collection", `<section class="wrap page" data-browse></section>${band}`);
-    page("mold", `<div class="wrap page" data-mold></div><section class="wrap block tight" data-also hidden><div class="head"><h2>${L.t.more}</h2></div><div class="grid"></div></section>`);
+<section class="wrap block tight" id="distributor"><div class="two"><div><h2>${L.dist.h}</h2><p class="lead">${L.dist.p}</p>${sp(3)}</div><div class="panel"><div id="form" data-fill="${L.dist.fill}"><p class="note">${L.whole.load}</p></div></div></div></section>`);
+    page("collections", `<section class="wrap page"><h1>${L.colH}</h1><div class="tiles" data-collections></div></section>${band}`);
+    page("collection", `<section class="wrap page" data-booklet></section><section class="news" data-others hidden><h2>${L.others}</h2><div class="air"></div></section>${band}`);
+    page("molds", `<section class="wrap page"><h1>${L.t.allMolds}</h1><div class="shelf" data-gallery><nav class="rail" aria-label="${L.t.allMolds}"></nav><div class="grid"></div></div></section>${band}`);
+    page("saved", `<section class="wrap page" data-saved><h1>${L.savedP.h}</h1><p class="lead">${L.savedP.p}</p><p class="note" data-none hidden>${L.savedP.none}</p><div class="acts" data-do hidden><a class="btn btn-blue" data-ask href="${u("wholesale")}">${L.savedP.ask}</a><a class="more" data-mail href="mailto:">${L.savedP.mail}</a><button class="more" type="button" data-copy>${L.savedP.copy}</button></div><div class="grid"></div></section>`);
+    page("mold", `<div class="wrap page" data-mold-page></div><section class="wrap block tight" data-also hidden><div class="head"><h2>${L.t.more}</h2></div><div class="grid"></div></section>`);
     page("production", `<section class="wrap page"><h1>${L.prod.h}</h1><p class="lead">${L.prod.lead}</p><ol class="steps">${L.prod.steps.map(([a, b]) => `<li><h2>${a}</h2><p>${b}</p></li>`).join("")}</ol></section>
 <section class="wrap block tight"><div class="focus"><div><h2>${L.prod.h2}</h2><p class="lead">${L.prod.p2}</p></div>${img("sweets", 1000, 1000, "")}</div></section>${band}`);
     page("guide", `<section class="wrap page guide"><h1>${L.guide.h}</h1><p class="lead">${L.guide.lead}</p><button class="btn btn-blue" type="button" data-print>${L.guide.print}</button><div class="gs">${L.guide.s.map(([a, b]) => `<section><h2>${a}</h2>${ul(b)}</section>`).join("")}</div><section class="docs"><h2>${L.guide.docH}</h2><ul class="ticks" data-documents hidden></ul><p>${L.guide.docP}</p><a class="more" href="${u("wholesale")}">${L.guide.docA}</a></section></section>`);

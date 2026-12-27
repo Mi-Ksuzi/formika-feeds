@@ -6,7 +6,7 @@ var label = function (s) { return I.form[s] || s; };
 
 var root = document.getElementById("form");
 var store = createFormStore({ formId: "bcafafe2-5322-47c0-8d55-62fc065013d7" });
-var mold = new URLSearchParams(location.search).get("mold");
+var mold = new URLSearchParams(location.search).get("mold") || root.dataset.fill;
 var OTHER = "__other";
 var key = "";
 var prefilled = false;

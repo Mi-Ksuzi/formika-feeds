@@ -8,6 +8,10 @@
   "static": true
  },
  {
+  "path": "/molds.html",
+  "static": true
+ },
+ {
   "path": "/production.html",
   "static": true
  },
@@ -25,6 +29,10 @@
  },
  {
   "path": "/gb-collections.html",
+  "static": true
+ },
+ {
+  "path": "/gb-molds.html",
   "static": true
  },
  {
@@ -48,6 +56,10 @@
   "static": true
  },
  {
+  "path": "/de-molds.html",
+  "static": true
+ },
+ {
   "path": "/de-production.html",
   "static": true
  },
@@ -65,6 +77,10 @@
  },
  {
   "path": "/fr-collections.html",
+  "static": true
+ },
+ {
+  "path": "/fr-molds.html",
   "static": true
  },
  {
