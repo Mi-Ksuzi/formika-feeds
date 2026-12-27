@@ -1,5 +1,8 @@
 import { createFormStore, FORM_ERROR, otherText, otherValue } from "/js/wix/form-store.js";
-import { esc } from "/cards.js";
+import { esc, I } from "/studio.js";
+
+var T = I.t;
+var label = function (s) { return I.form[s] || s; };
 
 var root = document.getElementById("form");
 var store = createFormStore({ formId: "bcafafe2-5322-47c0-8d55-62fc065013d7" });
@@ -15,10 +18,10 @@ function control(f) {
   var a = ' id="' + f.target + '" name="' + f.target + '" aria-describedby="' + f.target + '-err"' + (f.required ? " aria-required=\"true\"" : "") + (f.readOnly ? " disabled" : "");
   if (f.control === "textarea") return "<textarea" + a + (f.validation && f.validation.maxLength ? ' maxlength="' + f.validation.maxLength + '"' : "") + "></textarea>";
   if (f.control === "select" || f.control === "radio") {
-    return "<select" + a + '><option value="">Choose one</option>' +
-      f.choices.map(function (c) { return '<option value="' + esc(c.value) + '">' + esc(c.label) + "</option>"; }).join("") +
-      (f.otherOption ? '<option value="' + OTHER + '">' + esc(f.otherOption.label || "Other") + "</option>" : "") + "</select>" +
-      (f.otherOption ? '<input class="other" type="text" data-other="' + f.target + '" aria-label="' + esc(f.label) + ', other" hidden>' : "");
+    return "<select" + a + '><option value="">' + T.choose + '</option>' +
+      f.choices.map(function (c) { return '<option value="' + esc(c.value) + '">' + esc(label(c.label)) + "</option>"; }).join("") +
+      (f.otherOption ? '<option value="' + OTHER + '">' + esc(label(f.otherOption.label || "Other")) + "</option>" : "") + "</select>" +
+      (f.otherOption ? '<input class="other" type="text" data-other="' + f.target + '" aria-label="' + esc(label(f.label)) + ', other" hidden>' : "");
   }
   if (f.control === "checkbox") return '<input type="checkbox"' + a + ">";
   var type = { email: "email", url: "url", number: "number", date: "date", phone: "tel" }[f.control] || "text";
@@ -27,15 +30,15 @@ function control(f) {
 }
 function build(s) {
   root.innerHTML = '<form class="f" novalidate>' + s.form.fields.map(function (f) {
-    return '<div><label for="' + f.target + '">' + esc(f.label) + (f.required ? "" : " (optional)") + "</label>" + control(f) +
+    return '<div><label for="' + f.target + '">' + esc(label(f.label)) + (f.required ? "" : " (" + T.opt + ")") + "</label>" + control(f) +
       '<p class="err" role="alert" id="' + f.target + '-err"></p></div>';
-  }).join("") + '<p class="err" role="alert" id="form-err"></p><button class="btn btn-blue" type="submit">' + esc(s.form.submitText || "Send") + "</button></form>";
+  }).join("") + '<p class="err" role="alert" id="form-err"></p><button class="btn btn-blue" type="submit">' + esc(T.send || s.form.submitText || "Send") + "</button></form>";
 }
 function sync(s) {
   s.form.fields.forEach(function (f) {
     var el = document.getElementById(f.target);
     if (!el) return;
-    var v = s.values[f.target], err = s.errors[f.target] || "";
+    var v = s.values[f.target], err = (s.errors[f.target] && (T.ferr || s.errors[f.target])) || "";
     if (el.type === "checkbox") el.checked = v === true;
     else if (f.otherOption && el.tagName === "SELECT") {
       var t = otherText(f, v), o = root.querySelector('[data-other="' + f.target + '"]');
@@ -45,19 +48,19 @@ function sync(s) {
     if (err) el.setAttribute("aria-invalid", "true"); else el.removeAttribute("aria-invalid");
     document.getElementById(f.target + "-err").textContent = err;
   });
-  document.getElementById("form-err").textContent = s.errors[FORM_ERROR] || "";
+  document.getElementById("form-err").textContent = (s.errors[FORM_ERROR] && (T.ferr || s.errors[FORM_ERROR])) || "";
   var b = root.querySelector("button");
   b.disabled = s.loading;
   b.setAttribute("aria-busy", s.loading);
 }
 function render(s) {
   if (s.outcome) {
-    root.innerHTML = '<p class="lead" role="status" tabindex="-1">' + esc(s.outcome.message || "Thank you. We will reply by email.") + "</p>";
+    root.innerHTML = '<p class="lead" role="status" tabindex="-1">' + esc((!T.send && s.outcome.message) || T.thanks) + "</p>";
     root.firstChild.focus();
     return;
   }
   if (!s.form) {
-    if (s.errors && s.errors[FORM_ERROR]) root.innerHTML = '<p class="note">The form did not load. Refresh the page, or write to us on <a href="https://www.instagram.com/formaretta/">Instagram</a>.</p>';
+    if (s.errors && s.errors[FORM_ERROR]) root.innerHTML = '<p class="note">' + T.ffail + "</p>";
     return;
   }
   if (s.closed) { root.innerHTML = '<p class="note">' + esc(s.form.disabledMessage || "We are not taking enquiries through this form right now.") + "</p>"; return; }

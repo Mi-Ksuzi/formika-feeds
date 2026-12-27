@@ -1,0 +1,102 @@
+[
+ {
+  "path": "/",
+  "static": true
+ },
+ {
+  "path": "/collections.html",
+  "static": true
+ },
+ {
+  "path": "/production.html",
+  "static": true
+ },
+ {
+  "path": "/wholesale.html",
+  "static": true
+ },
+ {
+  "path": "/guide.html",
+  "static": true
+ },
+ {
+  "path": "/gb.html",
+  "static": true
+ },
+ {
+  "path": "/gb-collections.html",
+  "static": true
+ },
+ {
+  "path": "/gb-production.html",
+  "static": true
+ },
+ {
+  "path": "/gb-wholesale.html",
+  "static": true
+ },
+ {
+  "path": "/gb-guide.html",
+  "static": true
+ },
+ {
+  "path": "/de.html",
+  "static": true
+ },
+ {
+  "path": "/de-collections.html",
+  "static": true
+ },
+ {
+  "path": "/de-production.html",
+  "static": true
+ },
+ {
+  "path": "/de-wholesale.html",
+  "static": true
+ },
+ {
+  "path": "/de-guide.html",
+  "static": true
+ },
+ {
+  "path": "/fr.html",
+  "static": true
+ },
+ {
+  "path": "/fr-collections.html",
+  "static": true
+ },
+ {
+  "path": "/fr-production.html",
+  "static": true
+ },
+ {
+  "path": "/fr-wholesale.html",
+  "static": true
+ },
+ {
+  "path": "/fr-guide.html",
+  "static": true
+ },
+ {
+  "path": "/collection.html?slug=[slug]",
+  "static": false,
+  "appDefId": "e593b0bd-b783-45b8-97c2-873d42aacaf4",
+  "pageIdentifier": "wix.data.sub_pages.item",
+  "collectionId": "MoldCollections",
+  "identifiers": {
+   "slug": "slug"
+  }
+ },
+ {
+  "path": "/mold.html?slug=[slug]",
+  "static": false,
+  "appDefId": "e593b0bd-b783-45b8-97c2-873d42aacaf4",
+  "pageIdentifier": "wix.data.sub_pages.item",
+  "collectionId": "Molds",
+  "identifiers": {
+   "slug": "slug"
+  }
+ }
+]
