@@ -279,3 +279,6 @@ burger.addEventListener("click", () => toggle(!menu.classList.contains("open")))
 document.addEventListener("keydown", (e) => { if (e.key === "Escape" && menu.classList.contains("open")) { toggle(false); burger.focus(); } });
 document.addEventListener("click", (e) => { if (!e.target.closest(".top")) toggle(false); });
 $("[data-print]")?.addEventListener("click", () => window.print());
+let tone = query.has("tone");
+try { tone ||= !!sessionStorage.getItem("tone"); } catch (e) { /* storage is off */ }
+if (tone) import("/tone.js");

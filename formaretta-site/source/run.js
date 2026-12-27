@@ -195,4 +195,4 @@ ${main}
   out.push({ path: "_wix/pages.json", content: JSON.stringify([...st, dyn("collection", "MoldCollections"), dyn("mold", "Molds")], null, 1) });
   return out;
 }
-const fs=require("fs");const O="/tmp/w/site2/";fs.rmSync(O,{recursive:true,force:true});fs.mkdirSync(O+"_wix",{recursive:true});for(const f of build())fs.writeFileSync(O+f.path,f.content);for(const f of["studio.js","styles.css","wholesale.js","mark.svg"])fs.copyFileSync("/tmp/w/v3/"+f,O+f);for(const f of["logo.svg","form.svg","favicon.svg"])fs.copyFileSync("/tmp/w/site/"+f,O+f);
+const fs=require("fs");const O="/tmp/w/site2/";fs.rmSync(O,{recursive:true,force:true});fs.mkdirSync(O+"_wix",{recursive:true});for(const f of build())fs.writeFileSync(O+f.path,f.content);for(const f of["studio.js","styles.css","wholesale.js","mark.svg","tone.js"])fs.copyFileSync("/tmp/w/v3/"+f,O+f);for(const f of["logo.svg","form.svg","favicon.svg"])fs.copyFileSync("/tmp/w/site/"+f,O+f);
