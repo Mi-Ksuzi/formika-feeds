@@ -1,7 +1,7 @@
 const MD = "https://static.wixstatic.com/media/";
 const fit = (id, w, h) => MD + "3b7122_" + id + "~mv2.jpg/v1/fill/w_" + w + ",h_" + h + ",al_c,q_85,enc_auto/" + id + ".jpg";
 const P = { berries: "85a5bc9886ae4fa99b579b452bc5ab60", sweets: "c0f2fe4d3c264a3ca572b4ac97bf9f87", crystal: "3031d21552b043aeace280c7986315f6", lamp: "9e149f0f0fb44e048a0ebba7ebb51912", hen: "a9856423dcb34127958e3a3767e71381", three: "17236310c114469c88e597f98b822aa1" };
-const uk = (o) => JSON.parse(JSON.stringify(o).replace(/mold(?!s?":)/g, "mould").replace(/Mold(?! Atelier)/g, "Mould").replace(/gray/g, "grey"));
+const uk = (o) => JSON.parse(JSON.stringify(o).replace(/mold(?!s?":)/g, "mould").replace(/Mold(?! Atelier|s?":)/g, "Mould").replace(/gray/g, "grey"));
 const en = {
   lang: "en", pre: "", home: "index.html", market: "International",
   nav: ["Collections", "All molds", "Production", "For shops", "Guides"], skip: "Skip to content", foot: "Silicone molds, designed and cast by hand in Ukraine", country: "Country",
