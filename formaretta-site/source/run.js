@@ -14,7 +14,7 @@ const en = {
     guide: ["How to Work with Silicone Molds | Formaretta", "Pouring, demolding and caring for silicone molds. A guide for shops, workshops and makers."],
     wholesale: ["Wholesale Silicone Molds | Made in Ukraine | Formaretta", "Wholesale silicone molds for craft and resin shops, from our own studio in Ukraine. Request the price list."]
   },
-  hero: { photo: "berries", alt: "A deep candy-shaped silicone mold holding red berries and green leaves", h: "We make silicone molds with room for a whole flower", p: "Formaretta is a small mold studio in Ukraine. We design, print, polish and cast every shape ourselves.", a: "See the collections", b: "Wholesale prices" },
+  hero: { photo: "berries", alt: "A deep candy-shaped silicone mold holding red berries and green leaves", h: "We make silicone molds with room for <i>a whole flower</i>", p: "Formaretta is a small mold studio in Ukraine. We design, print, polish and cast every shape ourselves.", a: "See the collections", b: "Wholesale prices" },
   colH: "Our collections", colMore: "All collections",
   why: { h: "What sets our molds apart", photo: "crystal", alt: "A clear resin round with dried flowers inside and a crystal edge", l: [["Room inside", "Our deepest figures give you 2 cm. Berries, twigs and dimensional dried flowers fit without being pressed flat."], ["Gloss from the mold", "We polish the master model by hand, and that polish carries over to the casting. Molded sides need no sanding."], ["Our own shapes", "We design every figure ourselves, so your customers will not see it in every other shop."]] },
   focus: { photo: "three", alt: "A silicone mold with three candy shapes", h: "Candies for the Christmas tree", p: "Ukrainian families used to hang real wrapped candies on the tree. We turned that memory into deep molds you can fill with flowers and berries.", a: "See the candies", c: "christmas-candies" },
@@ -34,7 +34,7 @@ const en = {
 const gb = uk(en);
 Object.assign(gb, { pre: "gb-", home: "gb.html", market: "United Kingdom", form: { "Which molds, and how many": "Which moulds, and how many" } });
 gb.meta.home = ["Formaretta UK | Silicone Moulds Handmade in Ukraine", "Deep, glossy silicone moulds for resin artists and craft shops in the UK. Designed, polished and cast by hand in our own studio."];
-gb.hero = { photo: "sweets", alt: "Two clear resin sweets with round centres held in a gloved hand", h: "Silicone moulds deep enough for real flowers", p: "Keep small blooms, berries and twigs whole in clear resin. We design, polish and cast every mould by hand.", a: "See the collections", b: "Trade prices" };
+gb.hero = { photo: "sweets", alt: "Two clear resin sweets with round centres held in a gloved hand", h: "Silicone moulds deep enough for <i>real flowers</i>", p: "Keep small blooms, berries and twigs whole in clear resin. We design, polish and cast every mould by hand.", a: "See the collections", b: "Trade prices" };
 gb.focus = { photo: "three", alt: "A silicone mould with three sweet shapes", h: "Wrapped sweets for the Christmas tree", p: "Ukrainian families used to hang real wrapped sweets on the tree. We turned that memory into deep moulds you can fill with flowers and berries.", a: "See the sweets", c: "christmas-candies" };
 const de = {
   lang: "de", pre: "de-", home: "de.html", market: "Deutschland",
@@ -48,7 +48,7 @@ const de = {
     guide: ["Anleitung für Silikonformen: Gips und Epoxidharz | Formaretta", "Gießen, Entformen und Pflege von Silikonformen. Eine Anleitung für Händler, Werkstätten und Kreative."],
     wholesale: ["Silikonformen für Händler | Formaretta", "Silikonformen für Bastel- und Kreativgeschäfte, direkt vom Hersteller. Jetzt Preisliste anfragen."]
   },
-  hero: { photo: "lamp", alt: "Leuchtensockel in Steinoptik neben seiner Silikonform", h: "Silikonformen für Gips und Epoxidharz", p: "Formaretta ist eine kleine Werkstatt in der Ukraine. Wir entwerfen, polieren und gießen jede Form selbst.", a: "Kollektionen ansehen", b: "Händlerpreise" },
+  hero: { photo: "lamp", alt: "Leuchtensockel in Steinoptik neben seiner Silikonform", h: "Silikonformen für <i>Gips</i> und Epoxidharz", p: "Formaretta ist eine kleine Werkstatt in der Ukraine. Wir entwerfen, polieren und gießen jede Form selbst.", a: "Kollektionen ansehen", b: "Händlerpreise" },
   colH: "Unsere Kollektionen", colMore: "Alle Kollektionen",
   why: { h: "Was unsere Formen auszeichnet", photo: "crystal", alt: "Runder Anhänger aus klarem Harz mit Trockenblumen und Kristallrand", l: [["Saubere Kanten", "Das Urmodell polieren wir von Hand. Diese glatte Oberfläche überträgt sich auf jeden Abguss."], ["Eigene Entwürfe", "Jedes Motiv stammt von uns. Ihre Kundschaft findet es nicht in jedem zweiten Geschäft."], ["Platz für echte Blüten", "Unsere tiefsten Harzformen sind 2 cm tief. Trockenblumen, Beeren und Zweige passen im Ganzen hinein."]] },
   focus: { photo: "hen", alt: "Eierhalter in Hennenform mit eingegossenen Blüten neben Weidenkätzchen", h: "Eierhalter für den Ostertisch", p: "Henne und Hase halten je ein Ei. Gießen Sie sie aus Gips zum Bemalen oder aus Harz mit eingelegten Blüten.", a: "Zur Osterkollektion", c: "easter" },
@@ -77,7 +77,7 @@ const fr = {
     guide: ["Guide des moules en silicone pour résine | Formaretta", "Couler, démouler et entretenir un moule en silicone. Un guide pour les boutiques, les ateliers et les créateurs."],
     wholesale: ["Moules en silicone pour professionnels | Formaretta", "Moules en silicone pour boutiques de loisirs créatifs et de résine, en direct du fabricant. Demandez la liste de prix."]
   },
-  hero: { photo: "crystal", alt: "Médaillon en résine claire avec des fleurs séchées et un bord en cristaux", h: "Des moules assez profonds pour une fleur entière", p: "Formaretta est un petit atelier ukrainien. Nous dessinons, polissons et coulons chaque moule à la main.", a: "Voir les collections", b: "Tarifs professionnels" },
+  hero: { photo: "crystal", alt: "Médaillon en résine claire avec des fleurs séchées et un bord en cristaux", h: "Des moules assez profonds pour <i>une fleur entière</i>", p: "Formaretta est un petit atelier ukrainien. Nous dessinons, polissons et coulons chaque moule à la main.", a: "Voir les collections", b: "Tarifs professionnels" },
   colH: "Nos collections", colMore: "Toutes les collections",
   why: { h: "Ce qui distingue nos moules", photo: "berries", alt: "Moule en forme de bonbon garni de baies rouges et de feuilles", l: [["De la profondeur", "Nos formes les plus profondes offrent 2 cm. Fleurs séchées en volume, baies et brindilles y tiennent sans être aplaties."], ["Une brillance immédiate", "Nous polissons le modèle original à la main, et ce poli se retrouve sur la résine. Les faces moulées n'ont pas besoin d'être poncées."], ["Nos propres dessins", "Chaque forme est née dans notre atelier. Vos clients ne la verront pas dans toutes les boutiques."]] },
   focus: { photo: "three", alt: "Moule en silicone avec trois formes de bonbon", h: "Des papillotes en résine pour le sapin", p: "En Ukraine, les familles accrochaient de vrais bonbons au sapin. Ce souvenir est devenu une collection de moules à garnir de fleurs et de baies.", a: "Voir les papillotes", c: "christmas-candies" },
@@ -125,7 +125,7 @@ function build() {
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400&family=Figtree:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Belleza&family=Ephesis&family=Figtree:wght@400;500&display=swap">
 <link rel="stylesheet" href="/styles.css">
 </head>
 <body data-page="${key}">

@@ -1,4 +1,4 @@
-:root{--bg:#FCFAF7;--ink:#1F1B1A;--blue:#2459E6;--blue-d:#1B45B8;--red:#D9392E;--blush:#F7EAE7;--muted:#6A625D;--line:#E6DED6;--error:#A8231A;--r:18px;--pad:clamp(20px,5vw,80px);--serif:"Bodoni Moda",Didot,"Times New Roman",serif;--sans:Figtree,system-ui,sans-serif}
+:root{--bg:#FCFAF7;--ink:#1F1B1A;--blue:#2459E6;--blue-d:#1B45B8;--red:#D9392E;--blush:#F7EAE7;--muted:#6A625D;--line:#E6DED6;--error:#A8231A;--r:18px;--pad:clamp(20px,5vw,80px);--serif:Belleza,Optima,Candara,sans-serif;--sans:Figtree,system-ui,sans-serif}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--sans)}
@@ -8,9 +8,9 @@ img{height:auto;border-radius:var(--r)}
 a{color:inherit}
 button{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--blue);outline-offset:3px}
-body{font-optical-sizing:none;font-variation-settings:"opsz" 16}
-h1,h2{font-family:var(--serif);letter-spacing:-.012em;font-weight:400;line-height:1.14;margin:0;text-wrap:balance}
+h1,h2{font-family:var(--serif);font-weight:400;line-height:1.12;margin:0;text-wrap:balance}
 h1{font-size:clamp(30px,3.9vw,54px)}
+h1 i{font:400 1.32em/1 Ephesis,cursive}
 h2{font-size:clamp(25px,2.6vw,36px)}
 .h3{font-size:22px;margin:30px 0 8px}
 p{margin:0 0 14px;max-width:62ch}
