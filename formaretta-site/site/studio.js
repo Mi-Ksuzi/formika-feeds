@@ -5,7 +5,7 @@ export const I = JSON.parse(document.getElementById("i18n").textContent);
 const T = I.t;
 const $ = (s, r) => (r || document).querySelector(s);
 const slug = new URLSearchParams(location.search).get("slug") || "";
-const GB = [[/mold/g, "mould"], [/Mold(?! Atelier)/g, "Mould"], [/candies/g, "sweets"], [/Candies/g, "Sweets"], [/candy/g, "sweet"], [/Candy/g, "Sweet"]];
+const GB = [[/mold/g, "mould"], [/Mold(?! Atelier)/g, "Mould"], [/candies/g, "sweets"], [/Candies/g, "Sweets"], [/candy/g, "sweet"], [/Candy/g, "Sweet"], [/\bcenter(?! ?[;"])/g, "centre"]];
 const mould = (s) => (I.gb ? GB.reduce((t, [a, b]) => t.replace(a, b), s) : s);
 
 export function esc(v) {
