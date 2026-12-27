@@ -1,0 +1,28 @@
+[
+ {
+  "path": "/",
+  "static": true
+ },
+ {
+  "path": "/molds.html",
+  "static": true
+ },
+ {
+  "path": "/wholesale.html",
+  "static": true
+ },
+ {
+  "path": "/about.html",
+  "static": true
+ },
+ {
+  "path": "/mold.html?slug=[slug]",
+  "static": false,
+  "appDefId": "e593b0bd-b783-45b8-97c2-873d42aacaf4",
+  "pageIdentifier": "wix.data.sub_pages.item",
+  "collectionId": "Molds",
+  "identifiers": {
+   "slug": "slug"
+  }
+ }
+]
