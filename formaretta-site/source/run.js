@@ -143,7 +143,7 @@ function build() {
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Formaretta">
 <meta property="og:image" content="${fit(P[L.hero.photo], 1200, 900)}">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/tab-icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Belleza&family=Ephesis&family=Figtree:wght@400;500&display=swap">
@@ -195,4 +195,4 @@ ${main}
   out.push({ path: "_wix/pages.json", content: JSON.stringify([...st, dyn("collection", "MoldCollections"), dyn("mold", "Molds")], null, 1) });
   return out;
 }
-const fs=require("fs");const O="/tmp/w/site2/";fs.rmSync(O,{recursive:true,force:true});fs.mkdirSync(O+"_wix",{recursive:true});for(const f of build())fs.writeFileSync(O+f.path,f.content);for(const f of["studio.js","styles.css","wholesale.js","mark.svg"])fs.copyFileSync("/tmp/w/v3/"+f,O+f);for(const f of["logo.svg","form.svg","favicon.svg"])fs.copyFileSync("/tmp/w/site/"+f,O+f);
+const fs=require("fs");const O="/tmp/w/site2/";fs.rmSync(O,{recursive:true,force:true});fs.mkdirSync(O+"_wix",{recursive:true});for(const f of build())fs.writeFileSync(O+f.path,f.content);for(const f of["studio.js","styles.css","wholesale.js","mark.svg"])fs.copyFileSync("/tmp/w/v3/"+f,O+f);for(const f of["logo.svg","form.svg","tab-icon.svg"])fs.copyFileSync("/tmp/w/site/"+f,O+f);

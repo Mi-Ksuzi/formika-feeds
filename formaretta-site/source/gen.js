@@ -143,7 +143,7 @@ function build() {
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Formaretta">
 <meta property="og:image" content="${fit(P[L.hero.photo], 1200, 900)}">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/tab-icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Belleza&family=Ephesis&family=Figtree:wght@400;500&display=swap">
