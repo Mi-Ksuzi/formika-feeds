@@ -1,0 +1,48 @@
+{
+ "new": {
+  "slug": "winter-crystals",
+  "title": "Winter Crystals",
+  "titleDe": "Winterkristalle",
+  "titleFr": "Cristaux d'hiver",
+  "season": "Winter",
+  "seasonDe": "Winter",
+  "seasonFr": "Hiver",
+  "past": true,
+  "order": 1.5,
+  "orderDe": 3.5,
+  "cover": "https://static.wixstatic.com/media/3b7122_3031d21552b043aeace280c7986315f6~mv2.jpg",
+  "intro": "A round and an icicle covered in crystals grown by hand",
+  "introDe": "Ein runder Anhänger und ein Eiszapfen mit von Hand gezüchteten Kristallen",
+  "introFr": "Un médaillon et un glaçon couverts de cristaux cultivés à la main",
+  "story": "We grew the crystals on the master models by hand, so the pattern is natural. Cast clear, the pieces look like ice and frost, and they suit the whole winter, not only the holidays.",
+  "storyDe": "Die Kristalle an den Urmodellen haben wir von Hand gezüchtet, ihr Muster ist also natürlich gewachsen. Klar gegossen wirken die Stücke wie Eis und Raureif und passen durch den ganzen Winter.",
+  "storyFr": "Les cristaux des modèles originaux ont poussé dans notre atelier, leur motif est donc naturel. Coulées en résine claire, les pièces évoquent la glace et le givre, tout au long de l'hiver."
+ },
+ "cols": [
+  {
+   "id": "fbf952e4-7a46-41f8-9c92-0d8037ae00bb",
+   "season": "Christmas",
+   "seasonDe": "Weihnachten",
+   "seasonFr": "Noël",
+   "intro": "Deep wrapped candies for the Christmas tree",
+   "introDe": "Tiefe Bonbonformen für den Weihnachtsbaum",
+   "introFr": "Papillotes profondes pour le sapin"
+  },
+  {
+   "id": "38d9555d-e914-4286-b57b-4d882ba29b35",
+   "season": "Easter",
+   "seasonDe": "Ostern",
+   "seasonFr": "Pâques"
+  }
+ ],
+ "molds": [
+  {
+   "id": "0614261a-3bcc-44f6-a729-c2991cc1566d",
+   "collection": "winter-crystals"
+  },
+  {
+   "id": "a286ce03-4015-4e5c-8078-cbb0f5465d30",
+   "collection": "winter-crystals"
+  }
+ ]
+}

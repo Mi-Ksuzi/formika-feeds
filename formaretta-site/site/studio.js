@@ -136,13 +136,26 @@ function carousel(el, list) {
 
 async function latest(el) { carousel(el, (await catalog()).all.filter((x) => !x.c.past)); }
 
+/* Past collections as a card file: a tab brings its picture to the front. */
 async function past(el) {
-  const list = (await catalog()).all.filter((x) => x.c.past);
+  const list = (await catalog()).all.filter((x) => x.c.past || x.c.season);
   if (!list.length) return;
-  $("[data-list]", el).innerHTML = list.map(({ c, title, molds }) => {
-    const more = molds.filter((m) => m.photo !== c.cover).slice(-3);
-    return `<a class="old" href="${url("collection", { slug: c.slug })}"><div class="mos">${pic(c.cover, 600, 600, "")}${more.map((m) => pic(m.photo, 300, 300, "")).join("")}</div><div><strong>${esc(title)}</strong><span>${count(molds.length)}</span><p>${esc(tr(c, "story") || tr(c, "intro"))}</p></div></a>`;
-  }).join("");
+  const box = $("[data-list]", el);
+  box.innerHTML = `<div class="tabs" role="tablist" aria-label="${T.folders}">${list.map(({ c, title }, i) => `<button type="button" role="tab" id="tab${i}" aria-controls="file${i}">${esc(tr(c, "season") || title)}</button>`).join("")}</div>${list.map(({ c, title, molds }, i) => `<div class="folder" role="tabpanel" id="file${i}" aria-labelledby="tab${i}">${pic(c.cover, 1100, 900, "")}<div class="cap"><strong>${esc(title)}</strong>${count(molds.length)}<br>${btn(T.see, url("collection", { slug: c.slug }))}</div></div>`).join("")}`;
+  const tabs = $$("[role=tab]", box);
+  const show = (at) => {
+    tabs.forEach((b, i) => { b.setAttribute("aria-selected", i === at); b.tabIndex = i === at ? 0 : -1; });
+    $$(".folder", box).forEach((f, i) => { f.hidden = i !== at; });
+  };
+  box.addEventListener("click", (e) => { const i = tabs.indexOf(e.target.closest("[role=tab]")); if (i >= 0) show(i); });
+  box.addEventListener("keydown", (e) => {
+    const i = tabs.indexOf(e.target), step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+    if (i < 0 || !step) return;
+    const to = (i + step + tabs.length) % tabs.length;
+    show(to);
+    tabs[to].focus();
+  });
+  show(0);
   el.hidden = false;
 }
 
@@ -164,34 +177,47 @@ async function booklet(el) {
   document.title = title + " | Formaretta";
   $('meta[name="description"]').content = tr(c, "intro");
   const ask = `<div class="ask">${priceOf(title, T.priceCol)}${priceOf(T.all, T.priceAll, "more")}</div>`;
-  const leaf = (it) => `<article class="leaf"><a href="${url("mold", { slug: it.slug })}" data-mold="${esc(it.slug)}">${pic(it.photo, 800, 900, "")}<div><h2>${esc(tr(it, "title"))}</h2><p>${esc(tr(it, "note") || tr(it, "summary"))}</p><p class="tiny">${esc(size(it))}<br>${it.plaster ? T.castP : T.castR}</p><span class="more">${T.details}</span></div></a>${heart(it)}</article>`;
+  const leaf = (it) => {
+    const to = `href="${url("mold", { slug: it.slug })}" data-mold="${esc(it.slug)}"`;
+    return `<article class="leaf"><a ${to} tabindex="-1" aria-hidden="true">${pic(it.photo, 800, 900, "")}</a><div><h2><a ${to}>${esc(tr(it, "title"))}</a></h2><p>${esc(tr(it, "note") || tr(it, "summary"))}</p><p class="tiny">${esc(size(it))}<br>${it.plaster ? T.castP : T.castR}</p><div class="row"><a class="more" ${to}>${T.details}</a>${heart(it)}</div></div></article>`;
+  };
   const mid = molds.length > 5 ? Math.ceil(molds.length / 2) : 0;
   el.innerHTML = `<a class="back" href="${url("collections")}">${T.all}</a><header class="open">${pic(c.cover, 1200, 800, "")}<div><h1>${esc(title)}</h1><p>${esc(tr(c, "story") || tr(c, "intro"))}</p>${priceOf(title, T.priceCol)}</div></header><div class="book">${molds.map((m, i) => leaf(m) + (mid && i === mid - 1 ? ask : "")).join("")}${ask}</div>`;
   const others = all.filter((x) => x !== one);
   if (others.length) { carousel($("[data-others] .air"), others); $("[data-others]").hidden = false; }
 }
 
-/* All molds with the side menu. */
+/* All molds: two small filters above the pictures, by material and by theme. */
 async function gallery(el) {
   const { all, molds } = await catalog();
-  const groups = [["", T.allMolds, () => true], ["resin", T.fResin, () => true], ["plaster", T.fPlaster, (m) => m.plaster], ["deep", T.fDeep, (m) => m.deep], ["mini", T.fMini, (m) => m.collection === "miniature-jars"], ...all.map(({ c, title }) => [c.slug, title, (m) => m.collection === c.slug])]
-    .map(([k, t, f]) => [k, t, molds.filter(f)]);
-  const link = ([k, t, l]) => `<a href="${url("molds", k ? { f: k } : null)}" data-f="${esc(k)}">${esc(t)} <small>${l.length}</small></a>`;
-  $(".rail", el).innerHTML = groups.slice(0, 5).map(link).join("") + `<b>${T.theme}</b>` + groups.slice(5).map(link).join("");
+  const filters = {
+    f: [T.fMat, [["resin", T.fResin, () => true], ["plaster", T.fPlaster, (m) => m.plaster], ["deep", T.fDeep, (m) => m.deep]]],
+    t: [T.theme, all.map(({ c, title }) => [c.slug, title, (m) => m.collection === c.slug])],
+  };
+  $(".pick", el).innerHTML = Object.entries(filters).map(([k, [name, list]]) => `<select name="${k}" aria-label="${esc(name)}"><option value="">${esc(name)}</option>${list.map(([v, t]) => `<option value="${esc(v)}">${esc(t)}</option>`).join("")}</select>`).join("");
+  const picks = $$("select", el);
+  const test = (k, v) => (filters[k][1].find((x) => x[0] === v) || [0, 0, () => true])[2];
   const show = () => {
-    const k = new URLSearchParams(location.search).get("f") || "";
-    const g = groups.find((x) => x[0] === k) || groups[0];
-    $(".grid", el).innerHTML = g[2].map(card).join("");
-    $$("[data-f]", el).forEach((a) => (a.dataset.f === g[0] ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current")));
+    const q = new URLSearchParams(location.search);
+    picks.forEach((s) => {
+      s.value = q.get(s.name) || "";
+      if (s.selectedIndex < 0) s.value = "";
+      s.options[0].textContent = s.value ? T.any : filters[s.name][0];
+      s.classList.toggle("on", !!s.value);
+    });
+    const [f, t] = picks;
+    const list = molds.filter(test("f", f.value)).filter(test("t", t.value));
+    // A choice that would leave the page empty cannot be picked.
+    [[f, t], [t, f]].forEach(([s, other]) => [...s.options].forEach((o) => { o.disabled = !!o.value && !molds.some((m) => test(s.name, o.value)(m) && test(other.name, other.value)(m)); }));
+    $(".sum", el).textContent = count(list.length);
+    $(".grid", el).innerHTML = list.map(card).join("");
+    marks();
     lands();
   };
-  $(".rail", el).addEventListener("click", (e) => {
-    const a = e.target.closest("[data-f]");
-    if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
-    e.preventDefault();
-    history.pushState(null, "", a.href);
+  el.addEventListener("change", () => {
+    const q = Object.fromEntries(picks.filter((s) => s.value).map((s) => [s.name, s.value]));
+    history.pushState(null, "", url("molds", Object.keys(q).length ? q : null));
     show();
-    if (el.getBoundingClientRect().top < 0) el.scrollIntoView();
   });
   addEventListener("popstate", show);
   show();
