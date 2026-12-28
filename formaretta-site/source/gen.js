@@ -123,6 +123,11 @@ Object.assign(en.t, { faire: "Order a small batch on Faire" });
 Object.assign(gb.t, { faire: "Order a small batch on Faire" });
 Object.assign(de.t, { faire: "Kleine Menge auf Faire bestellen" });
 Object.assign(fr.t, { faire: "Commander un petit lot sur Faire" });
+const EN_MAP = (w) => ({ stock: "Where to buy Formaretta", stockNav: "Where to buy", mapAlt: "World map with the shops that sell Formaretta", stockP: `Is your country not on the map yet? Buy a single ${w} with the Etsy link on its page, or <a href="#distributor">become our distributor</a>.` });
+Object.assign(en, EN_MAP("mold"));
+Object.assign(gb, EN_MAP("mould"));
+Object.assign(de, { stock: "Hier kaufen Sie Formaretta", stockNav: "Verkaufsstellen", mapAlt: "Weltkarte mit den Geschäften, die Formaretta verkaufen", stockP: 'Ihr Land ist noch nicht auf der Karte? Eine einzelne Form kaufen Sie über den Etsy-Link auf ihrer Seite, oder <a href="#distributor">werden Sie unser Händler</a>.' });
+Object.assign(fr, { stock: "Où acheter Formaretta", stockNav: "Points de vente", mapAlt: "Carte du monde des boutiques qui vendent Formaretta", stockP: 'Votre pays n\'est pas encore sur la carte ? Achetez un seul moule avec le lien Etsy sur sa page, ou <a href="#distributor">devenez notre distributeur</a>.' });
 const ALL = [en, gb, de, fr];
 const KEYS = ["collections", "molds", "production", "wholesale", "guide"];
 const TT = "M1566 709C1566 709 1566 710 1567 710C1568 711 1571 711 1573 712C1578 714 1582 717 1585 722C1605 746 1604 805 1604 836C1604 849 1603 862 1602 874C1602 878 1600 889 1601 892C1602 897 1600 892 1603 895C1603 895 1604 895 1605 894C1607 889 1608 875 1608 869C1610 857 1612 846 1614 835C1620 798 1631 739 1657 711C1664 704 1665 705 1673 700C1674 700 1674 699 1674 698C1674 698 1674 697 1674 697C1672 695 1670 695 1668 694C1663 692 1659 687 1656 682C1639 651 1640 586 1642 551C1642 537 1643 522 1644 507C1645 502 1646 493 1646 487C1646 487 1644 487 1644 486C1644 486 1643 486 1642 486C1640 491 1640 500 1639 506C1637 524 1634 543 1631 561C1624 600 1613 654 1590 686C1586 692 1581 698 1575 702C1573 704 1569 705 1566 707C1566 707 1566 708 1566 709Z";
@@ -183,9 +188,24 @@ function colMeta(L, c) {
   const w = L === gb ? "mould" : "mold";
   return [`${t}: Silicone ${w === "mold" ? "Molds" : "Moulds"} | Formaretta`, `${i}. Handmade silicone ${w}s straight from the manufacturer, for shops and workshops.`];
 }
+/* The map of shops. world.json holds the dots, sorted by country (Crimea is in UA); a shop needs code, lat and lng in the Stockists table. */
+const WORLD = require("./world.json");
+const world = (shops) => {
+  const on = new Set(shops.map((s) => s.code));
+  const path = (list) => list.map(([x, y]) => `M${x} ${y}h0`).join("");
+  const all = Object.entries(WORLD.dots);
+  const layer = (color, want) => `<path stroke="${color}" d="${path(all.filter(([c]) => on.has(c) === want).flatMap(([, d]) => d))}"/>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${WORLD.w}" height="${WORLD.h}" viewBox="0 0 ${WORLD.w} ${WORLD.h}" fill="none" stroke-width="5.6" stroke-linecap="round">${layer("#E3C3D6", false)}${layer("#772452", true)}</svg>`;
+};
+// The same projection the dots were drawn with: Miller, 170 W to 190 E, 76 N to 56 S.
+const spot = ({ lat, lng }) => {
+  const rad = Math.PI / 180, y = (a) => 1.25 * Math.log(Math.tan(Math.PI / 4 + 0.4 * a * rad));
+  return [((lng < -170 ? lng + 360 : lng) + 170) / 3.6, ((y(76) - y(lat)) * WORLD.w / (360 * rad)) / WORLD.h * 100].map((v) => v.toFixed(2));
+};
 /* cols and molds: the rows of the Wix tables, so every mold and collection gets a page of its own. */
-function build({ cols, molds }) {
+function build({ cols, molds, shops = [] }) {
   const out = [];
+  out.push({ path: "world.svg", content: world(shops) });
   const have = [...cols.map((c) => "collection-" + c.slug), ...molds.map((m) => "mold-" + m.slug)];
   for (const L of ALL) {
     const u = (k) => "/" + (k === "home" ? L.home : L.pre + k + ".html");
@@ -240,7 +260,7 @@ ${main}
 </main>
 <footer class="foot">
 <p class="foot-line">${L.foot}</p>
-<div class="foot-r"><nav aria-label="Footer">${nav}<a href="https://www.instagram.com/formaretta/" rel="noopener">Instagram</a></nav><nav class="lands" aria-label="${L.country}">${lands}</nav></div>
+<div class="foot-r"><nav aria-label="Footer">${nav}${shops.length ? `<a href="${u("home")}#where">${L.stockNav}</a>` : ""}<a href="https://www.instagram.com/formaretta/" rel="noopener">Instagram</a></nav><nav class="lands" aria-label="${L.country}">${lands}</nav></div>
 </footer>
 <script type="application/json" id="i18n">${JSON.stringify({ x: L === de ? "De" : L === fr ? "Fr" : "", gb: L === gb, pre: L.pre, slug: it ? it.slug : undefined, have, t: L.t, form: key === "wholesale" || key === "home" ? L.form : undefined })}</script>
 <script type="module" src="/${key === "wholesale" || key === "home" ? "wholesale" : "studio"}.js"></script>
@@ -250,6 +270,9 @@ ${main}
     };
     const why = (inner) => `<div class="wrap"><div class="why">${inner}</div></div>`;
     const band = `<section class="band">${why(`<h2>${L.shops.h}</h2><p>${L.shops.p}</p><div class="acts">${btn("blue", "wholesale", L.shops.a)}<a class="more" href="${u("guide")}">${L.shops.b}</a></div>${sp(3)}`)}</section>`;
+    const pins = shops.filter((s) => s.lat && s.lng);
+    const where = pins.length ? `<section class="wrap block tight" id="where"><h2>${L.stock}</h2><div class="map${pins.length > 3 ? " many" : ""}"><img src="/world.svg" alt="${L.mapAlt}" width="${WORLD.w}" height="${WORLD.h}" loading="lazy">${pins.map((s) => { const [x, y] = spot(s); return `<a class="pin" style="left:${x}%;top:${y}%" href="${attr(s.link || "#where")}" rel="noopener"><span>${attr(s.title)}</span></a>`; }).join("")}</div>
+<div class="stock">${shops.map((s) => `<div><strong>${s.link ? `<a href="${attr(s.link)}" rel="noopener">${attr(s.title)}</a>` : attr(s.title)}</strong><b>${attr(local(L, s, "country"))}</b>${s.note ? `<span>${attr(local(L, s, "note"))}</span>` : ""}</div>`).join("")}<p>${L.stockP}</p></div></section>` : "";
     page("home", `<section class="banner">${img(L.hero.photo, 1500, 1100, L.hero.alt)}<div><h1>${L.hero.h}</h1><p>${L.hero.p}</p><div class="acts">${btn("blue", "collections", L.hero.a)}<a class="more" href="${u("wholesale")}">${L.hero.b}</a></div></div></section>
 <p class="phrase">${L.phrase}</p>
 <section class="news"><h2>${L.news}</h2><div class="air" data-latest></div><p class="mid"><a class="more" href="${u("collections")}">${L.colMore}</a></p></section>
@@ -258,7 +281,7 @@ ${main}
 <section class="wrap block" hidden><h2>${L.favs}</h2><div class="grid six" data-favorites></div><p class="mid">${btn("blue", "molds", L.moreMolds)}</p></section>
 <section class="wrap block tight" data-reviews hidden><h2>${L.reviews}</h2><div class="quotes"></div></section>
 <section class="wrap block tight" data-cases hidden><h2>${L.cases}</h2><div class="grid"></div></section>
-<section class="wrap block tight" data-stockists hidden><h2>${L.stock}</h2><div class="stock"></div></section>
+${where}
 <section class="wrap block tight" id="distributor"><div class="two"><div><h2>${L.dist.h}</h2><p class="lead">${L.dist.p}</p>${sp(3)}</div><div class="panel"><div id="form" data-fill="${L.dist.fill}"><p class="note">${L.whole.load}</p></div></div></div></section>`);
     page("collections", `<section class="wrap page"><h1>${L.colH}</h1><div class="tiles" data-collections></div></section>${band}`);
     const colMain = `<section class="wrap page" data-booklet></section><section class="news" data-others hidden><h2>${L.others}</h2><div class="air"></div></section>`;

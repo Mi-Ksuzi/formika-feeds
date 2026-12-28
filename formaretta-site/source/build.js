@@ -1,5 +1,5 @@
 /* Builds the site: node build.js [address of the running Wix site]
-   1. reads molds and collections from the Wix tables,
+   1. reads molds, collections and shops from the Wix tables,
    2. writes every page in four languages,
    3. opens the catalogue pages once and saves what the visitor sees into the HTML, so search engines get it without scripts. */
 const fs = require("fs"), path = require("path");
@@ -17,7 +17,7 @@ const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/cs
   const data = await first.evaluate(async () => {
     const { queryItems } = await import("/js/wix/items.js");
     const load = async (name, limit) => (await queryItems(name, { filters: [], sort: [{ field: "order", direction: "asc" }], limit })).items;
-    return { cols: await load("MoldCollections", 50), molds: await load("Molds", 100) };
+    return { cols: await load("MoldCollections", 50), molds: await load("Molds", 100), shops: await load("Stockists", 100) };
   });
   await first.close();
   data.molds = data.molds.filter((m) => data.cols.some((c) => c.slug === m.collection));

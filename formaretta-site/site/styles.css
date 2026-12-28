@@ -85,9 +85,6 @@ nav a:hover,nav a[aria-current]{border-color:currentColor}
 .spec div{display:grid;grid-template-columns:130px 1fr;gap:14px;padding:9px 0;border-bottom:1px solid var(--line)}
 .spec dt{color:var(--muted)}
 .spec dd{margin:0}
-.stock{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 28px}
-.stock div{border-top:1px solid var(--line);padding:12px 0 18px}
-.stock strong{display:block;font-weight:500}
 .steps{list-style:none;counter-reset:s;margin:34px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px clamp(20px,3vw,44px)}
 .steps li{counter-increment:s;border-top:1px solid var(--ink);padding-top:14px}
 .steps li::before{content:counter(s);font:400 34px/1.2 var(--serif);color:var(--accent)}
@@ -192,7 +189,6 @@ button.more{background:none;border:0;text-decoration:underline;cursor:pointer}
 .top>nav.open>a[aria-current]{color:var(--accent)}
 .top .land{border-top:1px solid var(--line);margin-top:8px;padding-top:6px}
 .top .land div{position:static;box-shadow:none;padding:0;display:flex;flex-wrap:wrap;gap:0 20px}
-.stock{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 12px}
 .head h2{font-size:23px}
 .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 12px}
 .card strong{font-size:15px;margin-top:8px}
@@ -285,3 +281,20 @@ button.more{background:none;border:0;text-decoration:underline;cursor:pointer}
 .tip{background:var(--blush);border-radius:22px;padding:22px 24px 24px;margin:8px 0 24px}
 .tip h2{margin-top:0}
 .tip p{margin:8px 0 16px}
+/* The map of shops */
+.map{position:relative;margin:clamp(20px,3vw,34px) 0 clamp(18px,2.4vw,28px)}
+.map img{display:block;width:100%;height:auto}
+.pin{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;display:grid;place-items:center;text-decoration:none;color:var(--ink)}
+.pin::before{content:"";width:16px;height:60px;background:url(/star.svg) center/contain no-repeat;filter:drop-shadow(0 2px 5px rgb(60 20 45/.35))}
+.pin span{position:absolute;top:50%;left:calc(50% + 14px);transform:translateY(-50%);white-space:nowrap;background:#fff;border-radius:99px;padding:6px 14px;font-size:15px;box-shadow:0 6px 20px rgb(60 20 45/.16)}
+.pin:hover,.pin:focus-visible{z-index:2}
+.many .pin span{opacity:0;pointer-events:none;transition:opacity .15s}
+.many .pin:hover span,.many .pin:focus-visible span{opacity:1}
+.stock{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:20px 28px;align-items:start}
+.stock div{position:relative;padding-left:24px}
+.stock div::before{content:url(/star.svg);position:absolute;left:2px;top:0;line-height:0}
+.stock strong,.stock b,.stock span{display:block;font-weight:400}
+.stock strong{font:400 21px/1.25 var(--serif)}
+.stock span{color:var(--muted);font-size:15px}
+.stock p{margin:0;grid-column:span 2}
+@media (max-width:760px){.pin::before{width:11px;height:42px}.pin span{font-size:13px;padding:4px 10px;left:calc(50% + 9px)}.stock p{grid-column:auto}}

@@ -287,7 +287,6 @@ run("[data-saved]", savedList);
 run("[data-mold-page]", mold);
 run("[data-reviews]", (el) => optional(el, "Reviews", (r) => `<blockquote><p>${esc(tr(r, "text"))}</p><footer>${esc([r.author, tr(r, "country")].filter(Boolean).join(", "))}</footer></blockquote>`), true);
 run("[data-cases]", (el) => optional(el, "Cases", (c) => `<div class="card">${pic(c.photo, 600, 600, tr(c, "title"))}<strong>${esc(tr(c, "title"))}</strong><span>${esc(tr(c, "text"))}</span></div>`), true);
-run("[data-stockists]", (el) => optional(el, "Stockists", (s) => `<div><strong>${s.link ? `<a href="${esc(s.link)}" rel="noopener">${esc(s.title)}</a>` : esc(s.title)}</strong>${esc(tr(s, "country"))}</div>`), true);
 run("[data-documents]", (el) => optional(el, "Documents", (d) => `<li><a href="${esc(d.link)}">${esc(tr(d, "title"))}</a></li>`), true);
 
 function lands() { $$("a[data-keep]").forEach((a) => { a.href = a.pathname + location.search; }); }
