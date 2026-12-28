@@ -193,7 +193,7 @@ const WORLD = require("./world.json");
 const world = (shops) => {
   const on = new Set(shops.map((s) => s.code));
   const some = (want) => Object.entries(WORLD.shapes).filter(([c]) => on.has(c) === want).map(([, d]) => d).join("");
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${WORLD.w}" height="${WORLD.h}" viewBox="0 0 ${WORLD.w} ${WORLD.h}" stroke="#F8E9F1" stroke-width=".8" stroke-linejoin="round"><path fill="#D3A9C1" d="${WORLD.rest}${some(false)}"/><path fill="#772452" d="${some(true)}"/></svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${WORLD.w}" height="${WORLD.h}" viewBox="0 0 ${WORLD.w} ${WORLD.h}" stroke="#fff" stroke-width=".8" stroke-linejoin="round"><path fill="#DDD3C6" d="${WORLD.rest}${some(false)}"/><path fill="#772452" d="${some(true)}"/></svg>`;
 };
 // Natural Earth projection, the same as in world-shapes.js.
 const spot = ({ lat, lng }) => {
