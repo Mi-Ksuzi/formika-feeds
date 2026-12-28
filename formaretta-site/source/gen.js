@@ -133,6 +133,21 @@ const ul = (a) => `<ul class="ticks">${a.map((x) => `<li>${x}</li>`).join("")}</
 const BASE = "https://www.formaretta.com";
 const DRAFT = true;
 const GB = [[/mold/g, "mould"], [/Mold(?! Atelier)/g, "Mould"], [/candies/g, "sweets"], [/Candies/g, "Sweets"], [/candy/g, "sweet"], [/Candy/g, "Sweet"], [/\bcenter\b/g, "centre"], [/jewelry/g, "jewellery"], [/-liter/g, "-litre"]];
+const SEO = require("./seo.js");
+const speak = (L, v) => (L !== gb ? v
+  : Array.isArray(v) ? v.map((x) => speak(L, x))
+  : typeof v === "string" ? GB.reduce((t, [a, b]) => t.replace(a, b), v)
+  : Object.fromEntries(Object.entries(v).map(([k, x]) => [k, speak(L, x)])));
+const words = (L, set) => speak(L, set[L.lang]);
+const story = (L, slug) => { const s = SEO.collections[slug]; return s && (L === gb && s.gb ? s.gb : speak(L, s[L.lang])); };
+for (const L of ALL) {
+  const p = words(L, SEO.pages);
+  L.faire = words(L, SEO.faire);
+  for (const k of ["molds", "wholesale"]) L.meta[k] = p[k].slice(0, 2);
+  L.meta.faire = [L.faire.title, L.faire.desc];
+  L.moldsH = p.molds[2];
+  L.whole.h = p.wholesale[2];
+}
 const attr = (v) => String(v).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 const wide = (src) => src + "/v1/fill/w_1200,h_900,al_c,q_85,enc_auto/photo.jpg";
 const local = (L, it, f) => {
@@ -154,8 +169,15 @@ function moldMeta(L, m) {
   if (L === fr) return [(/^Moule (?!.*cristaux)/.test(base) ? `${base} en silicone pour résine${m.plaster ? " et plâtre" : ""}${rest}` : `${t} : moule en silicone pour résine${m.plaster ? " et plâtre" : ""}`) + " | Formaretta", `${local(L, m, "summary")}. Moule en silicone fait main, pour résine${m.plaster ? " et plâtre" : " époxy"}.${size ? ` Pièce finie : ${size}.` : ""} Tarifs professionnels sur demande.`];
   return [`Silicone ${base} for Resin${m.plaster ? " and Plaster" : ""}${rest} | Formaretta`, `${local(L, m, "summary")}. Handmade silicone ${w} for resin${m.plaster ? " and plaster" : ""}.${size ? ` Finished piece: ${size}.` : ""} Wholesale prices on request.`];
 }
+// The first sentences that fit into a search result.
+const cut = (v) => v.split(/(?<=[.?!]) /).reduce((t, x) => (t && (t + " " + x).length > 165 ? t + "\u0000" : t.endsWith("\u0000") ? t : t ? t + " " + x : x), "").replace(/\u0000+/g, "");
 function colMeta(L, c) {
-  const t = local(L, c, "title"), i = local(L, c, "intro");
+  const t = local(L, c, "title"), i = local(L, c, "intro"), s = story(L, c.slug);
+  if (s) {
+    const end = words(L, SEO.tail);
+    const d = cut(s[2]);
+    return [s[0], d.length + end.length < 165 ? d + " " + end : d];
+  }
   if (L === de) return [`${t}: Silikonformen | Formaretta`, `${i}. Handgefertigte Silikonformen direkt vom Hersteller, für Geschäfte und Werkstätten.`];
   if (L === fr) return [`${t} : moules en silicone | Formaretta`, `${i}. Moules en silicone faits main, en direct du fabricant, pour boutiques et ateliers.`];
   const w = L === gb ? "mould" : "mold";
@@ -239,10 +261,14 @@ ${main}
 <section class="wrap block tight" data-stockists hidden><h2>${L.stock}</h2><div class="stock"></div></section>
 <section class="wrap block tight" id="distributor"><div class="two"><div><h2>${L.dist.h}</h2><p class="lead">${L.dist.p}</p>${sp(3)}</div><div class="panel"><div id="form" data-fill="${L.dist.fill}"><p class="note">${L.whole.load}</p></div></div></div></section>`);
     page("collections", `<section class="wrap page"><h1>${L.colH}</h1><div class="tiles" data-collections></div></section>${band}`);
-    const colMain = `<section class="wrap page" data-booklet></section><section class="news" data-others hidden><h2>${L.others}</h2><div class="air"></div></section>${band}`;
-    page("collection", colMain);
-    for (const c of cols) page("collection", colMain, { it: c, name: local(L, c, "title"), meta: colMeta(L, c), path: [["Formaretta", BASE + "/" + L.home.replace(/^index\.html$/, "")], [L.nav[0], BASE + u("collections")]] });
-    page("molds", `<section class="wrap page"><div data-gallery><div class="bar"><h1>${L.t.allMolds}</h1><div class="pick"></div></div><p class="sum" role="status"></p><div class="grid shelf"></div></div></section>${band}`);
+    const colMain = `<section class="wrap page" data-booklet></section><section class="news" data-others hidden><h2>${L.others}</h2><div class="air"></div></section>`;
+    const about = (c) => {
+      const s = story(L, c.slug), b = words(L, SEO.buy);
+      return s ? `<section class="wrap block tight words"><div class="two"><div><h2>${s[1]}</h2><p class="lead">${s[2]}</p></div><div class="panel"><p>${b[0]}</p><div class="acts"><a class="btn btn-blue" href="${u("wholesale")}?mold=${encodeURIComponent(local(L, c, "title"))}">${b[1]}</a><a class="more" href="${u("faire")}">${b[2]}</a></div></div></div></section>` : band;
+    };
+    page("collection", colMain + band);
+    for (const c of cols) page("collection", colMain + about(c), { it: c, name: local(L, c, "title"), meta: colMeta(L, c), path: [["Formaretta", BASE + "/" + L.home.replace(/^index\.html$/, "")], [L.nav[0], BASE + u("collections")]] });
+    page("molds", `<section class="wrap page"><div data-gallery><div class="bar"><h1>${L.moldsH}</h1><div class="pick"></div></div><p class="sum" role="status"></p><div class="grid shelf"></div></div></section>${band}`);
     page("saved", `<section class="wrap page" data-saved><h1>${L.savedP.h}</h1><p class="lead">${L.savedP.p}</p><p class="note" data-none hidden>${L.savedP.none}</p><div class="acts" data-do hidden><a class="btn btn-blue" data-ask href="${u("wholesale")}">${L.savedP.ask}</a><a class="more" data-mail href="mailto:">${L.savedP.mail}</a><button class="more" type="button" data-copy>${L.savedP.copy}</button></div><div class="grid"></div></section>`);
     const moldMain = `<div class="wrap page" data-mold-page></div><section class="wrap block tight" data-also hidden><div class="head"><h2>${L.t.more}</h2></div><div class="grid"></div></section>`;
     page("mold", moldMain);
@@ -253,7 +279,11 @@ ${main}
     page("production", `<section class="wrap page"><h1>${L.prod.h}</h1><p class="lead">${L.prod.lead}</p><ol class="steps">${L.prod.steps.map(([a, b]) => `<li><h2>${a}</h2><p>${b}</p></li>`).join("")}</ol></section>
 <section class="wrap block tight"><div class="focus"><div><h2>${L.prod.h2}</h2><p class="lead">${L.prod.p2}</p></div>${img("sweets", 1000, 1000, L.sweets)}</div></section>${band}`);
     page("guide", `<section class="wrap page guide"><h1>${L.guide.h}</h1><p class="lead">${L.guide.lead}</p><button class="btn btn-blue" type="button" data-print>${L.guide.print}</button><div class="gs">${L.guide.s.map(([a, b]) => `<section><h2>${a}</h2>${ul(b)}</section>`).join("")}</div><section class="docs"><h2>${L.guide.docH}</h2><ul class="ticks" data-documents hidden></ul><p>${L.guide.docP}</p><a class="more" href="${u("wholesale")}">${L.guide.docA}</a></section></section>`);
-    page("wholesale", `<section class="wrap page two"><div><h1>${L.whole.h}</h1><p class="lead">${L.whole.lead}</p><h2 class="h3">${L.whole.h1}</h2>${ul(L.whole.l1)}<h2 class="h3">${L.whole.h2}</h2>${ul(L.whole.l2)}<p>${L.whole.one}</p><p><a href="https://moldatelier.faire.com" rel="noopener">${L.whole.faire}</a></p></div><div class="panel"><h2>${L.whole.form}</h2><div id="form"><p class="note">${L.whole.load}</p></div></div></section>`);
+    const F = L.faire;
+    page("faire", `<section class="wrap page"><h1>${F.h}</h1><p class="lead">${F.lead}</p><div class="acts"><a class="btn btn-blue" href="${SEO.LINK}" rel="noopener">${F.a}</a></div></section>
+<section class="band">${why(`<h2>${F.benH}</h2><dl class="facts perks">${F.ben.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join("")}</dl>`)}</section>
+<section class="wrap block tight"><div class="two"><div><h2>${F.stepH}</h2><ol class="go">${F.steps.map((x) => `<li>${x}</li>`).join("")}</ol><p>${F.old}</p></div><div class="panel"><h2>${F.whichH}</h2><dl class="facts">${F.which.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join("")}</dl><div class="acts">${btn("blue", "wholesale", F.price)}</div></div></div><p class="note fine">${F.fine}</p></section>`);
+    page("wholesale", `<section class="wrap page two"><div><h1>${L.whole.h}</h1><p class="lead">${L.whole.lead}</p><h2 class="h3">${L.whole.h1}</h2>${ul(L.whole.l1)}<h2 class="h3">${L.whole.h2}</h2>${ul(L.whole.l2)}<p>${L.whole.one}</p><p><a href="${u("faire")}">${L.faire.whole}</a></p></div><div class="panel"><h2>${L.whole.form}</h2><div id="form"><p class="note">${L.whole.load}</p></div></div></section>`);
   }
   const nf = out.find((f) => f.path === "mold.html").content;
   out.push({ path: "404.html", content: nf.replaceAll(en.meta.mold[0], "Page not found | Formaretta").replaceAll(en.meta.mold[1], "This page does not exist.").replace(/hreflang="[^"]*" data-keep/g, "").replace(/\/(gb-|de-|fr-)?mold\.html/g, (m, a) => "/" + (a ? a.slice(0, 2) : "index") + ".html").replace(/<main id="main">[^]*<\/main>/, `<main id="main"><section class="wrap page"><h1>This page does not exist</h1><p class="lead">The address may have changed.</p><a class="btn btn-blue" href="/collections.html">See the collections</a></section></main>`) });

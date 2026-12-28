@@ -269,3 +269,9 @@ button.more{background:none;border:0;text-decoration:underline;cursor:pointer}
 .pick{gap:6px}
 .pick select{width:99px;font-size:13.5px;padding:12px 21px 12px 11px;background-position:right 8px center;background-size:9px}
 }
+.panel .facts{grid-template-columns:1fr;gap:16px;margin:0 0 20px}
+.go{margin:18px 0;padding-left:1.3em}
+.go li{margin:0 0 12px;padding-left:6px}
+.fine{margin-top:22px}
+.words{padding-top:clamp(40px,5vw,72px)}
+@media (max-width:640px){.facts.perks{grid-template-columns:1fr;gap:18px}}

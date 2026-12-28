@@ -132,6 +132,10 @@
   "static": true
  },
  {
+  "path": "/faire.html",
+  "static": true
+ },
+ {
   "path": "/wholesale.html",
   "static": true
  },
@@ -265,6 +269,10 @@
  },
  {
   "path": "/gb-guide.html",
+  "static": true
+ },
+ {
+  "path": "/gb-faire.html",
   "static": true
  },
  {
@@ -404,6 +412,10 @@
   "static": true
  },
  {
+  "path": "/de-faire.html",
+  "static": true
+ },
+ {
   "path": "/de-wholesale.html",
   "static": true
  },
@@ -537,6 +549,10 @@
  },
  {
   "path": "/fr-guide.html",
+  "static": true
+ },
+ {
+  "path": "/fr-faire.html",
   "static": true
  },
  {
