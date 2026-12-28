@@ -8,7 +8,119 @@
   "static": true
  },
  {
+  "path": "/collection-christmas-candies.html",
+  "static": true
+ },
+ {
+  "path": "/collection-winter-crystals.html",
+  "static": true
+ },
+ {
+  "path": "/collection-easter.html",
+  "static": true
+ },
+ {
+  "path": "/collection-miniature-jars.html",
+  "static": true
+ },
+ {
+  "path": "/collection-shapes-for-plaster.html",
+  "static": true
+ },
+ {
   "path": "/molds.html",
+  "static": true
+ },
+ {
+  "path": "/mold-candy-ornament-mold.html",
+  "static": true
+ },
+ {
+  "path": "/mold-stone-lamp-base-mold.html",
+  "static": true
+ },
+ {
+  "path": "/mold-bunny-egg-holder-mold.html",
+  "static": true
+ },
+ {
+  "path": "/mold-hen-egg-holder-mold.html",
+  "static": true
+ },
+ {
+  "path": "/mold-candy-ornament-mold-3-cavity.html",
+  "static": true
+ },
+ {
+  "path": "/mold-pear-coaster-mold.html",
+  "static": true
+ },
+ {
+  "path": "/mold-apple-coaster-mold.html",
+  "static": true
+ },
+ {
+  "path": "/mold-round-candy-mold.html",
+  "static": true
+ },
+ {
+  "path": "/mold-deep-easter-egg-mold.html",
+  "static": true
+ },
+ {
+  "path": "/mold-round-candy-mold-2-cavity.html",
+  "static": true
+ },
+ {
+  "path": "/mold-classic-candy-mold.html",
+  "static": true
+ },
+ {
+  "path": "/mold-hazelnut-candy-mold.html",
+  "static": true
+ },
+ {
+  "path": "/mold-candy-stick-mold-2-cavity.html",
+  "static": true
+ },
+ {
+  "path": "/mold-crystal-edge-round-mold.html",
+  "static": true
+ },
+ {
+  "path": "/mold-crystal-icicle-mold.html",
+  "static": true
+ },
+ {
+  "path": "/mold-mini-canning-jar-mold.html",
+  "static": true
+ },
+ {
+  "path": "/mold-mini-cylinder-jar-mold.html",
+  "static": true
+ },
+ {
+  "path": "/mold-small-cylinder-jar-mold.html",
+  "static": true
+ },
+ {
+  "path": "/mold-jam-and-honey-jar-mold.html",
+  "static": true
+ },
+ {
+  "path": "/mold-canning-jar-mold-3-cm.html",
+  "static": true
+ },
+ {
+  "path": "/mold-tiny-jar-mold-neck-pour.html",
+  "static": true
+ },
+ {
+  "path": "/mold-tiny-jar-mold-base-pour.html",
+  "static": true
+ },
+ {
+  "path": "/mold-pumpkin-jar-mold.html",
   "static": true
  },
  {
@@ -16,11 +128,11 @@
   "static": true
  },
  {
-  "path": "/wholesale.html",
+  "path": "/guide.html",
   "static": true
  },
  {
-  "path": "/guide.html",
+  "path": "/wholesale.html",
   "static": true
  },
  {
@@ -32,7 +144,119 @@
   "static": true
  },
  {
+  "path": "/gb-collection-christmas-candies.html",
+  "static": true
+ },
+ {
+  "path": "/gb-collection-winter-crystals.html",
+  "static": true
+ },
+ {
+  "path": "/gb-collection-easter.html",
+  "static": true
+ },
+ {
+  "path": "/gb-collection-miniature-jars.html",
+  "static": true
+ },
+ {
+  "path": "/gb-collection-shapes-for-plaster.html",
+  "static": true
+ },
+ {
   "path": "/gb-molds.html",
+  "static": true
+ },
+ {
+  "path": "/gb-mold-candy-ornament-mold.html",
+  "static": true
+ },
+ {
+  "path": "/gb-mold-stone-lamp-base-mold.html",
+  "static": true
+ },
+ {
+  "path": "/gb-mold-bunny-egg-holder-mold.html",
+  "static": true
+ },
+ {
+  "path": "/gb-mold-hen-egg-holder-mold.html",
+  "static": true
+ },
+ {
+  "path": "/gb-mold-candy-ornament-mold-3-cavity.html",
+  "static": true
+ },
+ {
+  "path": "/gb-mold-pear-coaster-mold.html",
+  "static": true
+ },
+ {
+  "path": "/gb-mold-apple-coaster-mold.html",
+  "static": true
+ },
+ {
+  "path": "/gb-mold-round-candy-mold.html",
+  "static": true
+ },
+ {
+  "path": "/gb-mold-deep-easter-egg-mold.html",
+  "static": true
+ },
+ {
+  "path": "/gb-mold-round-candy-mold-2-cavity.html",
+  "static": true
+ },
+ {
+  "path": "/gb-mold-classic-candy-mold.html",
+  "static": true
+ },
+ {
+  "path": "/gb-mold-hazelnut-candy-mold.html",
+  "static": true
+ },
+ {
+  "path": "/gb-mold-candy-stick-mold-2-cavity.html",
+  "static": true
+ },
+ {
+  "path": "/gb-mold-crystal-edge-round-mold.html",
+  "static": true
+ },
+ {
+  "path": "/gb-mold-crystal-icicle-mold.html",
+  "static": true
+ },
+ {
+  "path": "/gb-mold-mini-canning-jar-mold.html",
+  "static": true
+ },
+ {
+  "path": "/gb-mold-mini-cylinder-jar-mold.html",
+  "static": true
+ },
+ {
+  "path": "/gb-mold-small-cylinder-jar-mold.html",
+  "static": true
+ },
+ {
+  "path": "/gb-mold-jam-and-honey-jar-mold.html",
+  "static": true
+ },
+ {
+  "path": "/gb-mold-canning-jar-mold-3-cm.html",
+  "static": true
+ },
+ {
+  "path": "/gb-mold-tiny-jar-mold-neck-pour.html",
+  "static": true
+ },
+ {
+  "path": "/gb-mold-tiny-jar-mold-base-pour.html",
+  "static": true
+ },
+ {
+  "path": "/gb-mold-pumpkin-jar-mold.html",
   "static": true
  },
  {
@@ -40,11 +264,11 @@
   "static": true
  },
  {
-  "path": "/gb-wholesale.html",
+  "path": "/gb-guide.html",
   "static": true
  },
  {
-  "path": "/gb-guide.html",
+  "path": "/gb-wholesale.html",
   "static": true
  },
  {
@@ -56,7 +280,119 @@
   "static": true
  },
  {
+  "path": "/de-collection-christmas-candies.html",
+  "static": true
+ },
+ {
+  "path": "/de-collection-winter-crystals.html",
+  "static": true
+ },
+ {
+  "path": "/de-collection-easter.html",
+  "static": true
+ },
+ {
+  "path": "/de-collection-miniature-jars.html",
+  "static": true
+ },
+ {
+  "path": "/de-collection-shapes-for-plaster.html",
+  "static": true
+ },
+ {
   "path": "/de-molds.html",
+  "static": true
+ },
+ {
+  "path": "/de-mold-candy-ornament-mold.html",
+  "static": true
+ },
+ {
+  "path": "/de-mold-stone-lamp-base-mold.html",
+  "static": true
+ },
+ {
+  "path": "/de-mold-bunny-egg-holder-mold.html",
+  "static": true
+ },
+ {
+  "path": "/de-mold-hen-egg-holder-mold.html",
+  "static": true
+ },
+ {
+  "path": "/de-mold-candy-ornament-mold-3-cavity.html",
+  "static": true
+ },
+ {
+  "path": "/de-mold-pear-coaster-mold.html",
+  "static": true
+ },
+ {
+  "path": "/de-mold-apple-coaster-mold.html",
+  "static": true
+ },
+ {
+  "path": "/de-mold-round-candy-mold.html",
+  "static": true
+ },
+ {
+  "path": "/de-mold-deep-easter-egg-mold.html",
+  "static": true
+ },
+ {
+  "path": "/de-mold-round-candy-mold-2-cavity.html",
+  "static": true
+ },
+ {
+  "path": "/de-mold-classic-candy-mold.html",
+  "static": true
+ },
+ {
+  "path": "/de-mold-hazelnut-candy-mold.html",
+  "static": true
+ },
+ {
+  "path": "/de-mold-candy-stick-mold-2-cavity.html",
+  "static": true
+ },
+ {
+  "path": "/de-mold-crystal-edge-round-mold.html",
+  "static": true
+ },
+ {
+  "path": "/de-mold-crystal-icicle-mold.html",
+  "static": true
+ },
+ {
+  "path": "/de-mold-mini-canning-jar-mold.html",
+  "static": true
+ },
+ {
+  "path": "/de-mold-mini-cylinder-jar-mold.html",
+  "static": true
+ },
+ {
+  "path": "/de-mold-small-cylinder-jar-mold.html",
+  "static": true
+ },
+ {
+  "path": "/de-mold-jam-and-honey-jar-mold.html",
+  "static": true
+ },
+ {
+  "path": "/de-mold-canning-jar-mold-3-cm.html",
+  "static": true
+ },
+ {
+  "path": "/de-mold-tiny-jar-mold-neck-pour.html",
+  "static": true
+ },
+ {
+  "path": "/de-mold-tiny-jar-mold-base-pour.html",
+  "static": true
+ },
+ {
+  "path": "/de-mold-pumpkin-jar-mold.html",
   "static": true
  },
  {
@@ -64,11 +400,11 @@
   "static": true
  },
  {
-  "path": "/de-wholesale.html",
+  "path": "/de-guide.html",
   "static": true
  },
  {
-  "path": "/de-guide.html",
+  "path": "/de-wholesale.html",
   "static": true
  },
  {
@@ -80,7 +416,119 @@
   "static": true
  },
  {
+  "path": "/fr-collection-christmas-candies.html",
+  "static": true
+ },
+ {
+  "path": "/fr-collection-winter-crystals.html",
+  "static": true
+ },
+ {
+  "path": "/fr-collection-easter.html",
+  "static": true
+ },
+ {
+  "path": "/fr-collection-miniature-jars.html",
+  "static": true
+ },
+ {
+  "path": "/fr-collection-shapes-for-plaster.html",
+  "static": true
+ },
+ {
   "path": "/fr-molds.html",
+  "static": true
+ },
+ {
+  "path": "/fr-mold-candy-ornament-mold.html",
+  "static": true
+ },
+ {
+  "path": "/fr-mold-stone-lamp-base-mold.html",
+  "static": true
+ },
+ {
+  "path": "/fr-mold-bunny-egg-holder-mold.html",
+  "static": true
+ },
+ {
+  "path": "/fr-mold-hen-egg-holder-mold.html",
+  "static": true
+ },
+ {
+  "path": "/fr-mold-candy-ornament-mold-3-cavity.html",
+  "static": true
+ },
+ {
+  "path": "/fr-mold-pear-coaster-mold.html",
+  "static": true
+ },
+ {
+  "path": "/fr-mold-apple-coaster-mold.html",
+  "static": true
+ },
+ {
+  "path": "/fr-mold-round-candy-mold.html",
+  "static": true
+ },
+ {
+  "path": "/fr-mold-deep-easter-egg-mold.html",
+  "static": true
+ },
+ {
+  "path": "/fr-mold-round-candy-mold-2-cavity.html",
+  "static": true
+ },
+ {
+  "path": "/fr-mold-classic-candy-mold.html",
+  "static": true
+ },
+ {
+  "path": "/fr-mold-hazelnut-candy-mold.html",
+  "static": true
+ },
+ {
+  "path": "/fr-mold-candy-stick-mold-2-cavity.html",
+  "static": true
+ },
+ {
+  "path": "/fr-mold-crystal-edge-round-mold.html",
+  "static": true
+ },
+ {
+  "path": "/fr-mold-crystal-icicle-mold.html",
+  "static": true
+ },
+ {
+  "path": "/fr-mold-mini-canning-jar-mold.html",
+  "static": true
+ },
+ {
+  "path": "/fr-mold-mini-cylinder-jar-mold.html",
+  "static": true
+ },
+ {
+  "path": "/fr-mold-small-cylinder-jar-mold.html",
+  "static": true
+ },
+ {
+  "path": "/fr-mold-jam-and-honey-jar-mold.html",
+  "static": true
+ },
+ {
+  "path": "/fr-mold-canning-jar-mold-3-cm.html",
+  "static": true
+ },
+ {
+  "path": "/fr-mold-tiny-jar-mold-neck-pour.html",
+  "static": true
+ },
+ {
+  "path": "/fr-mold-tiny-jar-mold-base-pour.html",
+  "static": true
+ },
+ {
+  "path": "/fr-mold-pumpkin-jar-mold.html",
   "static": true
  },
  {
@@ -88,31 +536,11 @@
   "static": true
  },
  {
-  "path": "/fr-wholesale.html",
-  "static": true
- },
- {
   "path": "/fr-guide.html",
   "static": true
  },
  {
-  "path": "/collection.html?slug=[slug]",
-  "static": false,
-  "appDefId": "e593b0bd-b783-45b8-97c2-873d42aacaf4",
-  "pageIdentifier": "wix.data.sub_pages.item",
-  "collectionId": "MoldCollections",
-  "identifiers": {
-   "slug": "slug"
-  }
- },
- {
-  "path": "/mold.html?slug=[slug]",
-  "static": false,
-  "appDefId": "e593b0bd-b783-45b8-97c2-873d42aacaf4",
-  "pageIdentifier": "wix.data.sub_pages.item",
-  "collectionId": "Molds",
-  "identifiers": {
-   "slug": "slug"
-  }
+  "path": "/fr-wholesale.html",
+  "static": true
  }
 ]

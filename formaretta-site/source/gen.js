@@ -115,41 +115,93 @@ Object.assign(fr, { phrase: "Une fleur dure une semaine. Dans la résine, elle r
 Object.assign(fr.t, { noun: ["moule", "moules"], save: "Garder", close: "Fermer", prev: "Précédent", next: "Suivant", details: "Tous les détails", priceCol: "Tarifs de cette collection", priceAll: "Tarifs de toutes les collections", allMolds: "Tous les moules", fResin: "Pour la résine", fPlaster: "Pour le plâtre", fDeep: "Profonds, 2 cm et plus", fMini: "Miniatures", theme: "Thème", mailS: "Mes moules Formaretta", copy: "Copier le lien", copied: "Lien copié" });
 Object.assign(de.t, { fMat: "Material", any: "Alle", folders: "Frühere Kollektionen" });
 Object.assign(fr.t, { fMat: "Matière", any: "Tous", folders: "Collections précédentes" });
+en.sweets = "Two clear resin candies with round centers held in a gloved hand";
+gb.sweets = gb.hero.alt;
+de.sweets = "Zwei klare Bonbons aus Epoxidharz mit runder Mitte in einer Hand mit Handschuh";
+fr.sweets = "Deux bonbons en résine claire au centre rond, tenus dans une main gantée";
 const ALL = [en, gb, de, fr];
 const KEYS = ["collections", "molds", "production", "wholesale", "guide"];
 const TT = "M1566 709C1566 709 1566 710 1567 710C1568 711 1571 711 1573 712C1578 714 1582 717 1585 722C1605 746 1604 805 1604 836C1604 849 1603 862 1602 874C1602 878 1600 889 1601 892C1602 897 1600 892 1603 895C1603 895 1604 895 1605 894C1607 889 1608 875 1608 869C1610 857 1612 846 1614 835C1620 798 1631 739 1657 711C1664 704 1665 705 1673 700C1674 700 1674 699 1674 698C1674 698 1674 697 1674 697C1672 695 1670 695 1668 694C1663 692 1659 687 1656 682C1639 651 1640 586 1642 551C1642 537 1643 522 1644 507C1645 502 1646 493 1646 487C1646 487 1644 487 1644 486C1644 486 1643 486 1642 486C1640 491 1640 500 1639 506C1637 524 1634 543 1631 561C1624 600 1613 654 1590 686C1586 692 1581 698 1575 702C1573 704 1569 705 1566 707C1566 707 1566 708 1566 709Z";
 const sp = (n) => `<svg class="spark s${n}" viewBox="1566 486 108 411" aria-hidden="true"><path d="${TT}"/></svg>`;
 const ul = (a) => `<ul class="ticks">${a.map((x) => `<li>${x}</li>`).join("")}</ul>`;
-function build() {
+
+/* Search engines. BASE is the address of the live site; DRAFT keeps every page out of search until the launch. */
+const BASE = "https://www.formaretta.com";
+const DRAFT = true;
+const GB = [[/mold/g, "mould"], [/Mold(?! Atelier)/g, "Mould"], [/candies/g, "sweets"], [/Candies/g, "Sweets"], [/candy/g, "sweet"], [/Candy/g, "Sweet"], [/\bcenter\b/g, "centre"], [/jewelry/g, "jewellery"], [/-liter/g, "-litre"]];
+const attr = (v) => String(v).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+const wide = (src) => src + "/v1/fill/w_1200,h_900,al_c,q_85,enc_auto/photo.jpg";
+const local = (L, it, f) => {
+  const v = (L === de && it[f + "De"]) || (L === fr && it[f + "Fr"]) || it[f] || "";
+  return L === gb ? GB.reduce((t, [a, b]) => t.replace(a, b), v) : v;
+};
+const metric = (L, v) => (L === de || L === fr ? v.replace(/ \([^)]*\)/g, "").replace(/(\d)\.(\d)/g, "$1,$2").replace(/ each| high| wide| across| long/g, "") : v.replace(/ \([^)]*\)/g, ""));
+// Search results cut long lines, so the brand and the last sentence go first.
+const fitMeta = ([t, d]) => [t.length > 70 ? t.replace(" | Formaretta", "") : t, d.length > 165 ? d.replace(/ [^.]+\.$/, "") : d];
+function moldMeta(L, m) {
+  const t = local(L, m, "title"), [base, ...more] = t.split(/, (?=\d|Neck|Base)/), rest = more.length ? ", " + more.join(", ") : "";
+  const size = m.size && !/cm, /.test(metric(L, m.size)) ? metric(L, m.size) : "", w = L === gb ? "mould" : "mold";
+  if (L === de) return [`${t}: Silikonform für Epoxidharz${m.plaster ? " und Gips" : ""} | Formaretta`, `${local(L, m, "summary")}. Handgefertigte Silikonform für Epoxidharz${m.plaster ? " und Gips" : ""}.${size ? ` Fertiges Stück: ${size}.` : ""} Händlerpreise auf Anfrage.`];
+  if (L === fr) return [(/^Moule (?!.*cristaux)/.test(base) ? `${base} en silicone pour résine${m.plaster ? " et plâtre" : ""}${rest}` : `${t} : moule en silicone pour résine${m.plaster ? " et plâtre" : ""}`) + " | Formaretta", `${local(L, m, "summary")}. Moule en silicone fait main, pour résine${m.plaster ? " et plâtre" : " époxy"}.${size ? ` Pièce finie : ${size}.` : ""} Tarifs professionnels sur demande.`];
+  return [`Silicone ${base} for Resin${m.plaster ? " and Plaster" : ""}${rest} | Formaretta`, `${local(L, m, "summary")}. Handmade silicone ${w} for resin${m.plaster ? " and plaster" : ""}.${size ? ` Finished piece: ${size}.` : ""} Wholesale prices on request.`];
+}
+function colMeta(L, c) {
+  const t = local(L, c, "title"), i = local(L, c, "intro");
+  if (L === de) return [`${t}: Silikonformen | Formaretta`, `${i}. Handgefertigte Silikonformen direkt vom Hersteller, für Geschäfte und Werkstätten.`];
+  if (L === fr) return [`${t} : moules en silicone | Formaretta`, `${i}. Moules en silicone faits main, en direct du fabricant, pour boutiques et ateliers.`];
+  const w = L === gb ? "mould" : "mold";
+  return [`${t}: Silicone ${w === "mold" ? "Molds" : "Moulds"} | Formaretta`, `${i}. Handmade silicone ${w}s straight from the manufacturer, for shops and workshops.`];
+}
+/* cols and molds: the rows of the Wix tables, so every mold and collection gets a page of its own. */
+function build({ cols, molds }) {
   const out = [];
+  const have = [...cols.map((c) => "collection-" + c.slug), ...molds.map((m) => "mold-" + m.slug)];
   for (const L of ALL) {
     const u = (k) => "/" + (k === "home" ? L.home : L.pre + k + ".html");
     const btn = (c, k, t) => `<a class="btn btn-${c}" href="${u(k)}">${t}</a>`;
     const img = (p, w, h, alt, cls) => `<img${cls ? ` class="${cls}"` : ""} src="${fit(P[p], w, h)}" alt="${alt}" width="${w}" height="${h}">`;
-    const page = (key, main) => {
-      const [title, desc] = L.meta[key];
-      const nav = KEYS.map((k, i) => `<a href="${u(k)}"${k === key ? ' aria-current="page"' : ""}>${L.nav[i]}</a>`).join("");
-      const lands = ALL.map((M) => `<a href="/${key === "home" ? M.home : M.pre + key + ".html"}" hreflang="${M === gb ? "en-GB" : M.lang}" data-keep${M === L ? ' aria-current="true"' : ""}>${M.market}</a>`).join("");
-      out.push({ path: u(key).slice(1), content: `<!doctype html>
+    const page = (key, main, own) => {
+      // own: a page for one mold or collection. The plain mold and collection pages only serve rows added after the last build.
+      const kind = key, it = own && own.it;
+      if (it) key = key + "-" + it.slug;
+      const [title, desc] = (own ? own.meta : L.meta[key]).map(attr);
+      const shot = it ? wide(it.photo || it.cover) : fit(P[L.hero.photo], 1200, 900);
+      const file = (M) => (key === "home" ? M.home : M.pre + key + ".html");
+      const abs = (M) => BASE + "/" + file(M).replace(/^index\.html$/, "");
+      const open = key !== "saved" && (own || (key !== "mold" && key !== "collection"));
+      const crumbs = (list) => ({ "@type": "BreadcrumbList", itemListElement: list.map(([name, item], i) => ({ "@type": "ListItem", position: i + 1, name, item })) });
+      const org = { "@type": "Organization", "@id": BASE + "/#org", name: "Formaretta", alternateName: "Mold Atelier", url: BASE + "/", logo: BASE + "/logo.svg", description: en.meta.home[1], address: { "@type": "PostalAddress", addressCountry: "UA" }, sameAs: ["https://www.instagram.com/formaretta/"] };
+      const graph = key === "home" ? [org, { "@type": "WebSite", "@id": BASE + "/#site", name: "Formaretta", url: BASE + "/", publisher: { "@id": BASE + "/#org" } }]
+        : it ? [{ "@type": kind === "mold" ? "ItemPage" : "CollectionPage", url: abs(L), name: own.name, description: own.meta[1], inLanguage: L === gb ? "en-GB" : L.lang, primaryImageOfPage: { "@type": "ImageObject", contentUrl: shot, caption: own.name, creditText: "Formaretta", creator: { "@type": "Organization", name: "Formaretta" } }, publisher: { "@id": BASE + "/#org" } }, crumbs(own.path.concat([[own.name, abs(L)]]))]
+        : null;
+      const seo = open ? `<link rel="canonical" href="${abs(L)}">
+${ALL.map((M) => `<link rel="alternate" hreflang="${M === gb ? "en-GB" : M.lang}" href="${abs(M)}">`).join("\n")}
+<link rel="alternate" hreflang="x-default" href="${abs(en)}">
+<meta property="og:url" content="${abs(L)}">
+<meta property="og:locale" content="${{ en: "en_US", de: "de_DE", fr: "fr_FR" }[L === gb ? "" : L.lang] || "en_GB"}">
+${graph ? `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": graph }).replace(/</g, "\\u003c")}</script>\n` : ""}` : "";
+      const nav = KEYS.map((k, i) => `<a href="${u(k)}"${k === kind ? ' aria-current="page"' : ""}>${L.nav[i]}</a>`).join("");
+      const lands = ALL.map((M) => `<a href="/${file(M)}" hreflang="${M === gb ? "en-GB" : M.lang}" data-keep${M === L ? ' aria-current="true"' : ""}>${M.market}</a>`).join("");
+      out.push({ path: u(key).slice(1), list: !!open, content: `<!doctype html>
 <html lang="${L === gb ? "en-GB" : L.lang}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${title}</title>
 <meta name="description" content="${desc}">
-<meta name="robots" content="noindex">
-<meta property="og:title" content="${title}">
+${open && !DRAFT ? '<meta name="robots" content="max-image-preview:large">' : '<meta name="robots" content="noindex">'}
+${seo}<meta property="og:title" content="${title}">
 <meta property="og:description" content="${desc}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Formaretta">
-<meta property="og:image" content="${fit(P[L.hero.photo], 1200, 900)}">
+<meta property="og:image" content="${shot}">
 <link rel="icon" href="/tab-icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Belleza&family=Ephesis&family=Figtree:wght@400;500&display=swap">
 <link rel="stylesheet" href="/styles.css">
 </head>
-<body data-page="${key}">
+<body data-page="${kind}">
 <a class="skip" href="#main">${L.skip}</a>
 <header class="top"><a class="logo" href="${u("home")}"><img src="/mark.svg" alt="Formaretta" width="68" height="68"></a><p class="tag"><b>${L.tag[0]}</b> <span>${L.tag[1]}</span></p><a class="mine" href="${u("saved")}" aria-label="${L.savedP.h}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.3C5.4 15.6 3 12.3 3 8.9 3 6.2 5.1 4.2 7.6 4.2c1.8 0 3.4 1 4.4 2.7 1-1.7 2.6-2.7 4.4-2.7 2.5 0 4.6 2 4.6 4.7 0 3.4-2.4 6.7-9 11.4Z"/></svg><span data-count></span></a><button class="burger" type="button" aria-expanded="false" aria-controls="menu">${L === de ? "Menü" : "Menu"}</button><nav id="menu" aria-label="${L === de ? "Menü" : "Menu"}">${nav}<details class="land"><summary>${L.market}</summary><div>${lands}</div></details></nav></header>
 <main id="main">
@@ -159,7 +211,7 @@ ${main}
 <p class="foot-line">${L.foot}</p>
 <div class="foot-r"><nav aria-label="Footer">${nav}<a href="https://www.instagram.com/formaretta/" rel="noopener">Instagram</a></nav><nav class="lands" aria-label="${L.country}">${lands}</nav></div>
 </footer>
-<script type="application/json" id="i18n">${JSON.stringify({ x: L === de ? "De" : L === fr ? "Fr" : "", gb: L === gb, pre: L.pre, t: L.t, form: key === "wholesale" || key === "home" ? L.form : undefined })}</script>
+<script type="application/json" id="i18n">${JSON.stringify({ x: L === de ? "De" : L === fr ? "Fr" : "", gb: L === gb, pre: L.pre, slug: it ? it.slug : undefined, have, t: L.t, form: key === "wholesale" || key === "home" ? L.form : undefined })}</script>
 <script type="module" src="/${key === "wholesale" || key === "home" ? "wholesale" : "studio"}.js"></script>
 </body>
 </html>
@@ -171,27 +223,34 @@ ${main}
 <p class="phrase">${L.phrase}</p>
 <section class="news"><h2>${L.news}</h2><div class="air" data-latest></div><p class="mid"><a class="more" href="${u("collections")}">${L.colMore}</a></p></section>
 <section class="seasons" data-past hidden><div class="wrap files"><h2>${L.past}</h2><div class="file" data-list></div><p class="again">${L.pastP}</p></div></section>
-<section>${why(`<div class="about">${img("sweets", 900, 900, "")}<div><h2>${L.about.h}</h2><p>${L.about.p}</p><dl class="facts">${L.why.l.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join("")}</dl><a class="more" href="${u("production")}">${L.about.a}</a></div></div>`)}</section>
+<section>${why(`<div class="about">${img("sweets", 900, 900, L.sweets)}<div><h2>${L.about.h}</h2><p>${L.about.p}</p><dl class="facts">${L.why.l.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join("")}</dl><a class="more" href="${u("production")}">${L.about.a}</a></div></div>`)}</section>
 <section class="wrap block" hidden><h2>${L.favs}</h2><div class="grid six" data-favorites></div><p class="mid">${btn("blue", "molds", L.moreMolds)}</p></section>
 <section class="wrap block tight" data-reviews hidden><h2>${L.reviews}</h2><div class="quotes"></div></section>
 <section class="wrap block tight" data-cases hidden><h2>${L.cases}</h2><div class="grid"></div></section>
 <section class="wrap block tight" data-stockists hidden><h2>${L.stock}</h2><div class="stock"></div></section>
 <section class="wrap block tight" id="distributor"><div class="two"><div><h2>${L.dist.h}</h2><p class="lead">${L.dist.p}</p>${sp(3)}</div><div class="panel"><div id="form" data-fill="${L.dist.fill}"><p class="note">${L.whole.load}</p></div></div></div></section>`);
     page("collections", `<section class="wrap page"><h1>${L.colH}</h1><div class="tiles" data-collections></div></section>${band}`);
-    page("collection", `<section class="wrap page" data-booklet></section><section class="news" data-others hidden><h2>${L.others}</h2><div class="air"></div></section>${band}`);
+    const colMain = `<section class="wrap page" data-booklet></section><section class="news" data-others hidden><h2>${L.others}</h2><div class="air"></div></section>${band}`;
+    page("collection", colMain);
+    for (const c of cols) page("collection", colMain, { it: c, name: local(L, c, "title"), meta: colMeta(L, c), path: [["Formaretta", BASE + "/" + L.home.replace(/^index\.html$/, "")], [L.nav[0], BASE + u("collections")]] });
     page("molds", `<section class="wrap page"><div data-gallery><div class="bar"><h1>${L.t.allMolds}</h1><div class="pick"></div></div><p class="sum" role="status"></p><div class="grid shelf"></div></div></section>${band}`);
     page("saved", `<section class="wrap page" data-saved><h1>${L.savedP.h}</h1><p class="lead">${L.savedP.p}</p><p class="note" data-none hidden>${L.savedP.none}</p><div class="acts" data-do hidden><a class="btn btn-blue" data-ask href="${u("wholesale")}">${L.savedP.ask}</a><a class="more" data-mail href="mailto:">${L.savedP.mail}</a><button class="more" type="button" data-copy>${L.savedP.copy}</button></div><div class="grid"></div></section>`);
-    page("mold", `<div class="wrap page" data-mold-page></div><section class="wrap block tight" data-also hidden><div class="head"><h2>${L.t.more}</h2></div><div class="grid"></div></section>`);
+    const moldMain = `<div class="wrap page" data-mold-page></div><section class="wrap block tight" data-also hidden><div class="head"><h2>${L.t.more}</h2></div><div class="grid"></div></section>`;
+    page("mold", moldMain);
+    for (const m of molds) {
+      const c = cols.find((x) => x.slug === m.collection);
+      page("mold", moldMain, { it: m, name: local(L, m, "title"), meta: fitMeta(moldMeta(L, m)), path: [["Formaretta", BASE + "/" + L.home.replace(/^index\.html$/, "")], [L.nav[0], BASE + u("collections")]].concat(c ? [[local(L, c, "title"), BASE + u("collection-" + c.slug)]] : []) });
+    }
     page("production", `<section class="wrap page"><h1>${L.prod.h}</h1><p class="lead">${L.prod.lead}</p><ol class="steps">${L.prod.steps.map(([a, b]) => `<li><h2>${a}</h2><p>${b}</p></li>`).join("")}</ol></section>
-<section class="wrap block tight"><div class="focus"><div><h2>${L.prod.h2}</h2><p class="lead">${L.prod.p2}</p></div>${img("sweets", 1000, 1000, "")}</div></section>${band}`);
+<section class="wrap block tight"><div class="focus"><div><h2>${L.prod.h2}</h2><p class="lead">${L.prod.p2}</p></div>${img("sweets", 1000, 1000, L.sweets)}</div></section>${band}`);
     page("guide", `<section class="wrap page guide"><h1>${L.guide.h}</h1><p class="lead">${L.guide.lead}</p><button class="btn btn-blue" type="button" data-print>${L.guide.print}</button><div class="gs">${L.guide.s.map(([a, b]) => `<section><h2>${a}</h2>${ul(b)}</section>`).join("")}</div><section class="docs"><h2>${L.guide.docH}</h2><ul class="ticks" data-documents hidden></ul><p>${L.guide.docP}</p><a class="more" href="${u("wholesale")}">${L.guide.docA}</a></section></section>`);
     page("wholesale", `<section class="wrap page two"><div><h1>${L.whole.h}</h1><p class="lead">${L.whole.lead}</p><h2 class="h3">${L.whole.h1}</h2>${ul(L.whole.l1)}<h2 class="h3">${L.whole.h2}</h2>${ul(L.whole.l2)}<p>${L.whole.one}</p><p><a href="https://moldatelier.faire.com" rel="noopener">${L.whole.faire}</a></p></div><div class="panel"><h2>${L.whole.form}</h2><div id="form"><p class="note">${L.whole.load}</p></div></div></section>`);
   }
   const nf = out.find((f) => f.path === "mold.html").content;
   out.push({ path: "404.html", content: nf.replaceAll(en.meta.mold[0], "Page not found | Formaretta").replaceAll(en.meta.mold[1], "This page does not exist.").replace(/hreflang="[^"]*" data-keep/g, "").replace(/\/(gb-|de-|fr-)?mold\.html/g, (m, a) => "/" + (a ? a.slice(0, 2) : "index") + ".html").replace(/<main id="main">[^]*<\/main>/, `<main id="main"><section class="wrap page"><h1>This page does not exist</h1><p class="lead">The address may have changed.</p><a class="btn btn-blue" href="/collections.html">See the collections</a></section></main>`) });
-  const st = [];
-  for (const L of ALL) for (const k of ["home", ...KEYS]) st.push({ path: L === en && k === "home" ? "/" : "/" + (k === "home" ? L.home : L.pre + k + ".html"), static: true });
-  const dyn = (f, c) => ({ path: "/" + f + ".html?slug=[slug]", static: false, appDefId: "e593b0bd-b783-45b8-97c2-873d42aacaf4", pageIdentifier: "wix.data.sub_pages.item", collectionId: c, identifiers: { slug: "slug" } });
-  out.push({ path: "_wix/pages.json", content: JSON.stringify([...st, dyn("collection", "MoldCollections"), dyn("mold", "Molds")], null, 1) });
+  // Wix builds the sitemap from this list.
+  const st = out.filter((f) => f.list).map((f) => ({ path: f.path === "index.html" ? "/" : "/" + f.path, static: true }));
+  out.push({ path: "_wix/pages.json", content: JSON.stringify(st, null, 1) });
   return out;
 }
+module.exports = { build };

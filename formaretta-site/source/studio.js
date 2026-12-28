@@ -6,16 +6,19 @@ const T = I.t;
 const $ = (s, r) => (r || document).querySelector(s);
 const $$ = (s, r) => [...(r || document).querySelectorAll(s)];
 const query = new URLSearchParams(location.search);
-const slug = query.get("slug") || "";
-const GB = [[/mold/g, "mould"], [/Mold(?! Atelier)/g, "Mould"], [/candies/g, "sweets"], [/Candies/g, "Sweets"], [/candy/g, "sweet"], [/Candy/g, "Sweet"], [/\bcenter(?! ?[;"])/g, "centre"]];
+const slug = I.slug || query.get("slug") || "";
+const GB = [[/mold/g, "mould"], [/Mold(?! Atelier)/g, "Mould"], [/candies/g, "sweets"], [/Candies/g, "Sweets"], [/candy/g, "sweet"], [/Candy/g, "Sweet"], [/\bcenter(?! ?[;"])/g, "centre"], [/jewelry/g, "jewellery"], [/-liter/g, "-litre"]];
 const mould = (s) => (I.gb ? GB.reduce((t, [a, b]) => t.replace(a, b), s) : s);
 
 export function esc(v) {
   return String(v == null ? "" : v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 }
 const tr = (it, f) => mould((I.x && it[f + I.x]) || it[f] || "");
-const url = (page, params) => "/" + I.pre + page + ".html" + (params ? "?" + new URLSearchParams(params) : "");
-const pic = (src, w, h, alt) => (src ? `<img src="${esc(imgSrc(src, w, h))}" alt="${esc(alt)}" loading="lazy" draggable="false">` : "");
+// Molds and collections have pages of their own; a row added after the last build opens through ?slug=.
+const url = (page, params) => (params && params.slug && I.have.includes(page + "-" + params.slug) ? "/" + I.pre + page + "-" + params.slug + ".html" : "/" + I.pre + page + ".html" + (params ? "?" + new URLSearchParams(params) : ""));
+const pic = (src, w, h, alt, now) => (src ? `<img src="${esc(imgSrc(src, w, h))}" alt="${esc(alt)}"${now ? "" : ' loading="lazy"'} draggable="false">` : "");
+// The page already holds this content; it is replaced only when the tables have changed since.
+const put = (el, html) => { const t = document.createElement("template"); t.innerHTML = html; if (t.innerHTML !== el.innerHTML) el.innerHTML = html; };
 const load = (name, limit) => queryItems(name, { filters: [], sort: [{ field: "order", direction: "asc" }], limit: limit || 50 }).then((r) => r.items);
 const count = (n) => n + " " + T.noun[n === 1 ? 0 : 1];
 const btn = (text, href, cls) => `<a class="${cls || "btn"}" href="${esc(href)}">${esc(text)}</a>`;
@@ -50,7 +53,7 @@ document.addEventListener("click", (e) => {
   if ($("[data-saved]")) savedList($("[data-saved]"));
 });
 
-const card = (it) => `<div class="card"><a href="${url("mold", { slug: it.slug })}" data-mold="${esc(it.slug)}">${pic(it.photo, 600, 600, "")}<strong>${esc(tr(it, "title"))}</strong><span>${esc(tr(it, "summary"))}</span></a>${heart(it)}</div>`;
+const card = (it) => `<div class="card"><a href="${url("mold", { slug: it.slug })}" data-mold="${esc(it.slug)}">${pic(it.photo, 600, 600, tr(it, "title"))}<strong>${esc(tr(it, "title"))}</strong><span>${esc(tr(it, "summary"))}</span></a>${heart(it)}</div>`;
 const size = (it) => (I.x && it.size ? it.size.replace(/ \([^)]*\)/g, "").replace(/(\d)\.(\d)/g, "$1,$2").replace(/ each| high| wide| across| long/g, "") : it.size);
 
 /* One mold: the same view in the pop-up and on its own page. */
@@ -59,7 +62,7 @@ function moldView(it, tag) {
   const photos = [it.photo, it.photo2, it.photo3, it.photo4].filter(Boolean);
   const spec = [[T.size, size(it)], [T.cav, it.cavities], [T.resin, I.x && it.resin ? "≈ " + it.resin.replace(/^About /, "").replace(/ \([^)]*\).*/, "") : it.resin], [T.mat, T.matv], [T.cast, it.plaster ? T.castP : T.castR], ["SKU", it.sku]]
     .filter((r) => r[1]).map((r) => `<div><dt>${r[0]}</dt><dd>${esc(r[1])}</dd></div>`).join("");
-  return `<div class="detail"><div class="shots"><img class="big" src="${esc(imgSrc(photos[0], 1000, 1000))}" alt="${esc(title)}">${photos.length > 1 ? `<div class="thumbs">${photos.map((p, i) => `<button type="button" aria-label="${T.photo} ${i + 1}" aria-pressed="${i === 0}" data-p="${esc(p)}"><img src="${esc(imgSrc(p, 300, 300))}" alt=""></button>`).join("")}</div>` : ""}</div>
+  return `<div class="detail"><div class="shots"><img class="big" src="${esc(imgSrc(photos[0], 1000, 1000))}" alt="${esc(title)}">${photos.length > 1 ? `<div class="thumbs">${photos.map((p, i) => `<button type="button" aria-label="${T.photo} ${i + 1}" aria-pressed="${i === 0}" data-p="${esc(p)}"><img src="${esc(imgSrc(p, 300, 300))}" alt="${esc(title + ", " + (i + 1))}"></button>`).join("")}</div>` : ""}</div>
 <div><${tag} class="name">${esc(title)}</${tag}><p class="lead">${esc(tr(it, "note") || tr(it, "summary"))}</p><dl class="spec">${spec}</dl><div class="acts">${priceOf(title + " (" + it.sku + ")")}${it.etsy ? `<a class="more" href="${esc(it.etsy)}" rel="noopener">${T.etsy}</a>` : ""}<span class="keep">${heart(it)}<span aria-hidden="true">${T.save}</span></span></div></div></div>`;
 }
 document.addEventListener("click", (e) => {
@@ -88,7 +91,10 @@ document.addEventListener("click", async (e) => {
 function carousel(el, list) {
   if (!list.length) return;
   const n = list.length;
-  el.innerHTML = `<div class="stage">${list.map(({ c, title, molds }, i) => `<a class="fly" href="${url("collection", { slug: c.slug })}" data-i="${i}" draggable="false"><span class="float">${pic(c.cover, 700, 860, "")}<span class="cap"><strong>${esc(title)}</strong>${count(molds.length)}</span></span></a>`).join("")}</div>${n > 1 ? `<div class="turn"><button type="button" data-step="-1" aria-label="${T.prev}"></button><span aria-live="polite"></span><button type="button" data-step="1" aria-label="${T.next}"></button></div>` : ""}`;
+  const html = `<div class="stage">${list.map(({ c, title, molds }, i) => `<a class="fly" href="${url("collection", { slug: c.slug })}" data-i="${i}" draggable="false"><span class="float">${pic(c.cover, 700, 860, title)}<span class="cap"><strong>${esc(title)}</strong>${count(molds.length)}</span></span></a>`).join("")}</div>${n > 1 ? `<div class="turn"><button type="button" data-step="-1" aria-label="${T.prev}"></button><span aria-live="polite"></span><button type="button" data-step="1" aria-label="${T.next}"></button></div>` : ""}`;
+  const t = document.createElement("template"), sign = (r) => $$(".fly", r).map((a) => a.getAttribute("href") + a.textContent + $("img", a)?.getAttribute("src")).join();
+  t.innerHTML = html;
+  if (sign(t.content) !== sign(el)) el.innerHTML = html;
   const stage = $(".stage", el), cards = $$(".fly", el);
   let at = 0, from = null, moved = false;
   const place = (d) => {
@@ -141,7 +147,7 @@ async function past(el) {
   const list = (await catalog()).all.filter((x) => x.c.past || x.c.season);
   if (!list.length) return;
   const box = $("[data-list]", el);
-  box.innerHTML = `<div class="tabs" role="tablist" aria-label="${T.folders}">${list.map(({ c, title }, i) => `<button type="button" role="tab" id="tab${i}" aria-controls="file${i}">${esc(tr(c, "season") || title)}</button>`).join("")}</div>${list.map(({ c, title, molds }, i) => `<div class="folder" role="tabpanel" id="file${i}" aria-labelledby="tab${i}">${pic(c.cover, 1100, 900, "")}<div class="cap"><strong>${esc(title)}</strong>${count(molds.length)}<br>${btn(T.see, url("collection", { slug: c.slug }))}</div></div>`).join("")}`;
+  box.innerHTML = `<div class="tabs" role="tablist" aria-label="${T.folders}">${list.map(({ c, title }, i) => `<button type="button" role="tab" id="tab${i}" aria-controls="file${i}">${esc(tr(c, "season") || title)}</button>`).join("")}</div>${list.map(({ c, title, molds }, i) => `<div class="folder" role="tabpanel" id="file${i}" aria-labelledby="tab${i}">${pic(c.cover, 1100, 900, title)}<div class="cap"><strong>${esc(title)}</strong>${count(molds.length)}<br>${btn(T.see, url("collection", { slug: c.slug }))}</div></div>`).join("")}`;
   const tabs = $$("[role=tab]", box);
   const show = (at) => {
     tabs.forEach((b, i) => { b.setAttribute("aria-selected", i === at); b.tabIndex = i === at ? 0 : -1; });
@@ -161,11 +167,11 @@ async function past(el) {
 
 async function favorites(el) {
   const list = (await catalog()).molds.filter((m) => m.favorite);
-  if (list.length) { el.innerHTML = list.map(card).join(""); el.closest("section").hidden = false; }
+  if (list.length) { put(el, list.map(card).join("")); el.closest("section").hidden = false; }
 }
 
 async function collections(el) {
-  el.innerHTML = (await catalog()).all.map(({ c, title, molds }) => `<a class="tile" href="${url("collection", { slug: c.slug })}">${pic(c.cover, 500, 500, "")}<strong>${esc(title)}</strong><span>${count(molds.length)}</span></a>`).join("");
+  put(el, (await catalog()).all.map(({ c, title, molds }) => `<a class="tile" href="${url("collection", { slug: c.slug })}">${pic(c.cover, 500, 500, title)}<strong>${esc(title)}</strong><span>${count(molds.length)}</span></a>`).join(""));
 }
 
 /* A collection reads like a booklet: photo on one side, words on the other. */
@@ -174,15 +180,14 @@ async function booklet(el) {
   const one = all.find((x) => x.c.slug === slug);
   if (!one) { el.innerHTML = `<h1>${T.none}</h1><p>${btn(T.all, url("collections"), "more")}</p>`; return; }
   const { c, title, molds } = one;
-  document.title = title + " | Formaretta";
-  $('meta[name="description"]').content = tr(c, "intro");
+  if (!I.slug) document.title = title + " | Formaretta";
   const ask = `<div class="ask">${priceOf(title, T.priceCol)}${priceOf(T.all, T.priceAll, "more")}</div>`;
   const leaf = (it) => {
     const to = `href="${url("mold", { slug: it.slug })}" data-mold="${esc(it.slug)}"`;
-    return `<article class="leaf"><a ${to} tabindex="-1" aria-hidden="true">${pic(it.photo, 800, 900, "")}</a><div><h2><a ${to}>${esc(tr(it, "title"))}</a></h2><p>${esc(tr(it, "note") || tr(it, "summary"))}</p><p class="tiny">${esc(size(it))}<br>${it.plaster ? T.castP : T.castR}</p><div class="row"><a class="more" ${to}>${T.details}</a>${heart(it)}</div></div></article>`;
+    return `<article class="leaf"><a ${to} tabindex="-1" aria-hidden="true">${pic(it.photo, 800, 900, tr(it, "title"))}</a><div><h2><a ${to}>${esc(tr(it, "title"))}</a></h2><p>${esc(tr(it, "note") || tr(it, "summary"))}</p><p class="tiny">${esc(size(it))}<br>${it.plaster ? T.castP : T.castR}</p><div class="row"><a class="more" ${to}>${T.details}</a>${heart(it)}</div></div></article>`;
   };
   const mid = molds.length > 5 ? Math.ceil(molds.length / 2) : 0;
-  el.innerHTML = `<a class="back" href="${url("collections")}">${T.all}</a><header class="open">${pic(c.cover, 1200, 800, "")}<div><h1>${esc(title)}</h1><p>${esc(tr(c, "story") || tr(c, "intro"))}</p>${priceOf(title, T.priceCol)}</div></header><div class="book">${molds.map((m, i) => leaf(m) + (mid && i === mid - 1 ? ask : "")).join("")}${ask}</div>`;
+  put(el, `<a class="back" href="${url("collections")}">${T.all}</a><header class="open">${pic(c.cover, 1200, 800, title, true)}<div><h1>${esc(title)}</h1><p>${esc(tr(c, "story") || tr(c, "intro"))}</p>${priceOf(title, T.priceCol)}</div></header><div class="book">${molds.map((m, i) => leaf(m) + (mid && i === mid - 1 ? ask : "")).join("")}${ask}</div>`);
   const others = all.filter((x) => x !== one);
   if (others.length) { carousel($("[data-others] .air"), others); $("[data-others]").hidden = false; }
 }
@@ -210,7 +215,7 @@ async function gallery(el) {
     // A choice that would leave the page empty cannot be picked.
     [[f, t], [t, f]].forEach(([s, other]) => [...s.options].forEach((o) => { o.disabled = !!o.value && !molds.some((m) => test(s.name, o.value)(m) && test(other.name, other.value)(m)); }));
     $(".sum", el).textContent = count(list.length);
-    $(".grid", el).innerHTML = list.map(card).join("");
+    put($(".grid", el), list.map(card).join(""));
     marks();
     lands();
   };
@@ -241,11 +246,10 @@ async function mold(el) {
   const { molds } = await catalog();
   const it = molds.find((m) => m.slug === slug);
   if (!it) { el.innerHTML = `<h1>${T.none}</h1><p>${btn(T.allMolds, url("molds"), "more")}</p>`; return; }
-  document.title = tr(it, "title") + " | Formaretta";
-  $('meta[name="description"]').content = tr(it, "summary");
-  el.innerHTML = `<a class="back" href="${url("collection", { slug: it.collection })}">${T.molds}</a>` + moldView(it, "h1");
+  if (!I.slug) document.title = tr(it, "title") + " | Formaretta";
+  put(el, `<a class="back" href="${url("collection", { slug: it.collection })}">${T.molds}</a>` + moldView(it, "h1"));
   const also = molds.filter((x) => x.collection === it.collection && x !== it).slice(0, 5);
-  if (also.length) { $("[data-also] .grid").innerHTML = also.map(card).join(""); $("[data-also]").hidden = false; }
+  if (also.length) { put($("[data-also] .grid"), also.map(card).join("")); $("[data-also]").hidden = false; }
 }
 
 async function optional(el, name, html) {
@@ -255,7 +259,11 @@ async function optional(el, name, html) {
   el.hidden = false;
 }
 
-const run = (sel, fn, quiet) => { const el = $(sel); if (el) fn(el).then(marks, () => { if (!quiet) el.innerHTML = `<p class="note">${T.err}</p>`; }); };
+// An old ?slug= link moves on to the page of that mold or collection.
+const kind = document.body.dataset.page;
+if (!I.slug && slug && I.have.includes(kind + "-" + slug)) location.replace(url(kind, { slug }));
+
+const run = (sel, fn, quiet) => { const el = $(sel); if (el) fn(el).then(marks, () => { if (!quiet && !I.built) el.innerHTML = `<p class="note">${T.err}</p>`; }); };
 run("[data-latest]", latest);
 run("[data-past]", past, true);
 run("[data-favorites]", favorites, true);
