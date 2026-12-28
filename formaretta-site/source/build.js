@@ -26,7 +26,7 @@ const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/cs
   for (const f of fs.readdirSync(OUT)) if (f.endsWith(".html")) fs.unlinkSync(OUT + f);
   const files = build(data);
   for (const f of files) fs.writeFileSync(OUT + f.path, f.content);
-  for (const f of ["studio.js", "styles.css", "wholesale.js", "mark.svg"]) fs.copyFileSync(path.join(__dirname, f), OUT + f);
+  for (const f of ["studio.js", "styles.css", "wholesale.js", "mark.svg", "star.svg"]) fs.copyFileSync(path.join(__dirname, f), OUT + f);
 
   await ctx.route("**/*", (route) => {
     const u = new URL(route.request().url());
