@@ -13,7 +13,10 @@ const mould = (s) => (I.gb ? GB.reduce((t, [a, b]) => t.replace(a, b), s) : s);
 export function esc(v) {
   return String(v == null ? "" : v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 }
-const tr = (it, f) => mould((I.x && it[f + I.x]) || it[f] || "");
+const inch = (cm) => String(+(cm / 2.54).toFixed(1));
+// Centimetres inside a sentence get inches beside them on the international pages.
+const inches = (s) => (I.x || I.gb ? s : s.replace(/(?:(\d+(?:\.\d+)?) to )?(\d+(?:\.\d+)?) cm\b(?! \()/g, (m, a, b) => `${m} (${a ? inch(a) + " to " : ""}${inch(b)} in)`));
+const tr = (it, f) => { const s = mould((I.x && it[f + I.x]) || it[f] || ""); return f === "title" ? s : inches(s); };
 // Molds and collections have pages of their own; a row added after the last build opens through ?slug=.
 const url = (page, params) => (params && params.slug && I.have.includes(page + "-" + params.slug) ? "/" + I.pre + page + "-" + params.slug + ".html" : "/" + I.pre + page + ".html" + (params ? "?" + new URLSearchParams(params) : ""));
 const pic = (src, w, h, alt, now) => (src ? `<img src="${esc(imgSrc(src, w, h))}" alt="${esc(alt)}"${now ? "" : ' loading="lazy"'} draggable="false">` : "");
@@ -54,16 +57,26 @@ document.addEventListener("click", (e) => {
 });
 
 const card = (it) => `<div class="card"><a href="${url("mold", { slug: it.slug })}" data-mold="${esc(it.slug)}">${pic(it.photo, 600, 600, tr(it, "title"))}<strong>${esc(tr(it, "title"))}</strong><span>${esc(tr(it, "summary"))}</span></a>${heart(it)}</div>`;
-const size = (it) => (I.x && it.size ? it.size.replace(/ \([^)]*\)/g, "").replace(/(\d)\.(\d)/g, "$1,$2").replace(/ each| high| wide| across| long/g, "") : it.size);
+/* Measures by country. The table holds "8 × 2.3 × 2 cm (3.1 × 0.9 × 0.8 in) each" and "About 25 g (0.9 oz)".
+   International: inches and ounces first. United Kingdom: centimetres and grams first. Germany and France: metric only. */
+const REST = { De: { each: " je Stück", "for both": " für beide", "for all three": " für alle drei" }, Fr: { each: " chacune", "for both": " pour les deux", "for all three": " pour les trois" } };
+function measure(v) {
+  const [, lead, metric, imperial, rest] = (v || "").match(/^(About )?(.*?) \(([^)]*)\)(.*)$/) || [];
+  if (!metric) return v;
+  const m = metric.replace(/ cm (?:long|across|high|wide), /g, " × ").replace(/ (?:long|across|high|wide)$/, "");
+  if (I.x) return (lead ? "≈ " : "") + m.replace(/(\d)\.(\d)/g, "$1,$2") + (REST[I.x][rest.trim()] || "");
+  return (lead || "") + (I.gb ? `${m} (${imperial})` : `${imperial} (${m})`) + rest;
+}
+const size = (it) => measure(it.size);
 
 /* One mold: the same view in the pop-up and on its own page. */
 function moldView(it, tag) {
   const title = tr(it, "title");
   const photos = [it.photo, it.photo2, it.photo3, it.photo4].filter(Boolean);
-  const spec = [[T.size, size(it)], [T.cav, it.cavities], [T.resin, I.x && it.resin ? "≈ " + it.resin.replace(/^About /, "").replace(/ \([^)]*\).*/, "") : it.resin], [T.mat, T.matv], [T.cast, it.plaster ? T.castP : T.castR], ["SKU", it.sku]]
+  const spec = [[T.size, size(it)], [T.cav, it.cavities], [T.resin, measure(it.resin)], [T.mat, T.matv], [T.cast, it.plaster ? T.castP : T.castR], ["SKU", it.sku]]
     .filter((r) => r[1]).map((r) => `<div><dt>${r[0]}</dt><dd>${esc(r[1])}</dd></div>`).join("");
   return `<div class="detail"><div class="shots"><img class="big" src="${esc(imgSrc(photos[0], 1000, 1000))}" alt="${esc(title)}">${photos.length > 1 ? `<div class="thumbs">${photos.map((p, i) => `<button type="button" aria-label="${T.photo} ${i + 1}" aria-pressed="${i === 0}" data-p="${esc(p)}"><img src="${esc(imgSrc(p, 300, 300))}" alt="${esc(title + ", " + (i + 1))}"></button>`).join("")}</div>` : ""}</div>
-<div><${tag} class="name">${esc(title)}</${tag}><p class="lead">${esc(tr(it, "note") || tr(it, "summary"))}</p><dl class="spec">${spec}</dl><div class="acts">${priceOf(title + " (" + it.sku + ")")}${it.etsy ? `<a class="more" href="${esc(it.etsy)}" rel="noopener">${T.etsy}</a>` : ""}<span class="keep">${heart(it)}<span aria-hidden="true">${T.save}</span></span></div></div></div>`;
+<div><${tag} class="name">${esc(title)}</${tag}><p class="lead">${esc(tr(it, "note") || tr(it, "summary"))}</p><dl class="spec">${spec}</dl><div class="acts">${priceOf(title + " (" + it.sku + ")")}${it.faire ? `<a class="more" href="${esc(it.faire)}" rel="noopener">${T.faire}</a>` : ""}${it.etsy ? `<a class="more" href="${esc(it.etsy)}" rel="noopener">${T.etsy}</a>` : ""}<span class="keep">${heart(it)}<span aria-hidden="true">${T.save}</span></span></div></div></div>`;
 }
 document.addEventListener("click", (e) => {
   const b = e.target.closest("[data-p]");

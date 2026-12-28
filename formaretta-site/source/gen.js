@@ -1,7 +1,7 @@
 const MD = "https://static.wixstatic.com/media/";
 const fit = (id, w, h) => MD + "3b7122_" + id + "~mv2.jpg/v1/fill/w_" + w + ",h_" + h + ",al_c,q_85,enc_auto/" + id + ".jpg";
 const P = { berries: "85a5bc9886ae4fa99b579b452bc5ab60", sweets: "c0f2fe4d3c264a3ca572b4ac97bf9f87", crystal: "3031d21552b043aeace280c7986315f6", lamp: "9e149f0f0fb44e048a0ebba7ebb51912", hen: "a9856423dcb34127958e3a3767e71381", three: "17236310c114469c88e597f98b822aa1" };
-const uk = (o) => JSON.parse(JSON.stringify(o).replace(/mold(?!s?":)/g, "mould").replace(/Mold(?! Atelier|s?":)/g, "Mould").replace(/gray/g, "grey"));
+const uk = (o) => JSON.parse(JSON.stringify(o).replace(/ \(0\.8 in\)/g, "").replace(/mold(?!s?":)/g, "mould").replace(/Mold(?! Atelier|s?":)/g, "Mould").replace(/gray/g, "grey"));
 const en = {
   lang: "en", pre: "", home: "index.html", market: "International",
   nav: ["Collections", "All molds", "Production", "For shops", "Guides"], skip: "Skip to content", foot: "Silicone molds, designed and cast by hand in Ukraine", country: "Country",
@@ -16,7 +16,7 @@ const en = {
   },
   hero: { photo: "berries", alt: "A deep candy-shaped silicone mold holding red berries and green leaves", h: "Handmade silicone molds for <i>resin and plaster</i>", p: "Designed and cast in our own studio in Ukraine. For shops, workshops and makers.", a: "See the collections", b: "Wholesale prices" },
   colH: "Our collections", colMore: "All collections",
-  why: { h: "What sets our molds apart", photo: "crystal", alt: "A clear resin round with dried flowers inside and a crystal edge", l: [["Room inside", "Our deepest figures give you 2 cm. Berries, twigs and dimensional dried flowers fit without being pressed flat."], ["Gloss from the mold", "We polish the master model by hand, and that polish carries over to the casting. Molded sides need no sanding."], ["Our own shapes", "We design every figure ourselves, so your customers will not see it in every other shop."]] },
+  why: { h: "What sets our molds apart", photo: "crystal", alt: "A clear resin round with dried flowers inside and a crystal edge", l: [["Room inside", "Our deepest figures give you 2 cm (0.8 in). Berries, twigs and dimensional dried flowers fit without being pressed flat."], ["Gloss from the mold", "We polish the master model by hand, and that polish carries over to the casting. Molded sides need no sanding."], ["Our own shapes", "We design every figure ourselves, so your customers will not see it in every other shop."]] },
   focus: { photo: "three", alt: "A silicone mold with three candy shapes", h: "Candies for the Christmas tree", p: "Ukrainian families used to hang real wrapped candies on the tree. We turned that memory into deep molds you can fill with flowers and berries.", a: "See the candies", c: "christmas-candies" },
   shops: { h: "Do you sell to makers?", p: "Tell us about your shop. We will send the wholesale price list and shipping options for your country.", a: "Request the price list", b: "Read the guides" },
   cases: "What makers and shops do with our molds", stock: "Where to find Formaretta",
@@ -35,7 +35,7 @@ Object.assign(en.meta, { molds: ["All Silicone Molds | Formaretta", "Browse ever
 Object.assign(en, { phrase: "A flower lasts a week. In resin, it stays.", news: "Our latest collections", past: "Past collections", pastP: "These collections come back every year. The shapes are classic, so molds from past seasons stay relevant and will suit the seasons ahead.", tag: ["Mold manufacturer", "Wholesale catalog"], about: { h: "Why <i>Formaretta</i>", p: "One small studio does everything here: the drawing, the hand-polished master model and the finished mold.", a: "See how we work" }, favs: "Our favorites", moreMolds: "More molds", reviews: "What makers say about our molds", others: "More collections",
   dist: { h: "Become our distributor <i>in your country</i>", p: "Do you sell to makers, or know the shops that do? Tell us about your business. We will reply with the price list and terms for your country.", fill: "I would like to distribute Formaretta molds in my country." },
   savedP: { h: "Your saved molds", p: "The list stays in this browser. Send it to yourself to open it on another device.", none: "Tap the heart on any mold to save it here.", ask: "Request prices for this list", mail: "Email the list", copy: "Copy the link" } });
-Object.assign(en.t, { noun: ["mold", "molds"], save: "Save", close: "Close", prev: "Previous", next: "Next", details: "All details", priceCol: "Prices for this collection", priceAll: "Prices for all collections", allMolds: "All molds", fResin: "For resin", fPlaster: "For plaster", fDeep: "Deep, 2 cm and more", fMini: "Miniature", theme: "Theme", mailS: "My Formaretta molds", copy: "Copy the link", copied: "Link copied" });
+Object.assign(en.t, { noun: ["mold", "molds"], save: "Save", close: "Close", prev: "Previous", next: "Next", details: "All details", priceCol: "Prices for this collection", priceAll: "Prices for all collections", allMolds: "All molds", fResin: "For resin", fPlaster: "For plaster", fDeep: "Deep, 2 cm (0.8 in) and more", fMini: "Miniature", theme: "Theme", mailS: "My Formaretta molds", copy: "Copy the link", copied: "Link copied" });
 const gb = uk(en);
 gb.favs = "Our favourites";
 gb.tag = ["Mould manufacturer", "Wholesale catalogue"];
@@ -119,6 +119,10 @@ en.sweets = "Two clear resin candies with round centers held in a gloved hand";
 gb.sweets = gb.hero.alt;
 de.sweets = "Zwei klare Bonbons aus Epoxidharz mit runder Mitte in einer Hand mit Handschuh";
 fr.sweets = "Deux bonbons en résine claire au centre rond, tenus dans une main gantée";
+Object.assign(en.t, { faire: "Order a small batch on Faire" });
+Object.assign(gb.t, { faire: "Order a small batch on Faire" });
+Object.assign(de.t, { faire: "Kleine Menge auf Faire bestellen" });
+Object.assign(fr.t, { faire: "Commander un petit lot sur Faire" });
 const ALL = [en, gb, de, fr];
 const KEYS = ["collections", "molds", "production", "wholesale", "guide"];
 const TT = "M1566 709C1566 709 1566 710 1567 710C1568 711 1571 711 1573 712C1578 714 1582 717 1585 722C1605 746 1604 805 1604 836C1604 849 1603 862 1602 874C1602 878 1600 889 1601 892C1602 897 1600 892 1603 895C1603 895 1604 895 1605 894C1607 889 1608 875 1608 869C1610 857 1612 846 1614 835C1620 798 1631 739 1657 711C1664 704 1665 705 1673 700C1674 700 1674 699 1674 698C1674 698 1674 697 1674 697C1672 695 1670 695 1668 694C1663 692 1659 687 1656 682C1639 651 1640 586 1642 551C1642 537 1643 522 1644 507C1645 502 1646 493 1646 487C1646 487 1644 487 1644 486C1644 486 1643 486 1642 486C1640 491 1640 500 1639 506C1637 524 1634 543 1631 561C1624 600 1613 654 1590 686C1586 692 1581 698 1575 702C1573 704 1569 705 1566 707C1566 707 1566 708 1566 709Z";
@@ -135,12 +139,17 @@ const local = (L, it, f) => {
   const v = (L === de && it[f + "De"]) || (L === fr && it[f + "Fr"]) || it[f] || "";
   return L === gb ? GB.reduce((t, [a, b]) => t.replace(a, b), v) : v;
 };
-const metric = (L, v) => (L === de || L === fr ? v.replace(/ \([^)]*\)/g, "").replace(/(\d)\.(\d)/g, "$1,$2").replace(/ each| high| wide| across| long/g, "") : v.replace(/ \([^)]*\)/g, ""));
+// The same order of measures as in studio.js: inches first only on the international pages.
+const metric = (L, v) => {
+  const [, cm, inch] = v.match(/^(.*?) \(([^)]*)\)/) || [0, v, ""];
+  const m = cm.replace(/ cm (?:long|across|high|wide), /g, " × ").replace(/ (?:long|across|high|wide)$/, "");
+  return L === de || L === fr ? m.replace(/(\d)\.(\d)/g, "$1,$2") : L === en && inch ? `${inch} (${m})` : m;
+};
 // Search results cut long lines, so the brand and the last sentence go first.
 const fitMeta = ([t, d]) => [t.length > 70 ? t.replace(" | Formaretta", "") : t, d.length > 165 ? d.replace(/ [^.]+\.$/, "") : d];
 function moldMeta(L, m) {
   const t = local(L, m, "title"), [base, ...more] = t.split(/, (?=\d|Neck|Base)/), rest = more.length ? ", " + more.join(", ") : "";
-  const size = m.size && !/cm, /.test(metric(L, m.size)) ? metric(L, m.size) : "", w = L === gb ? "mould" : "mold";
+  const size = m.size ? metric(L, m.size) : "", w = L === gb ? "mould" : "mold";
   if (L === de) return [`${t}: Silikonform für Epoxidharz${m.plaster ? " und Gips" : ""} | Formaretta`, `${local(L, m, "summary")}. Handgefertigte Silikonform für Epoxidharz${m.plaster ? " und Gips" : ""}.${size ? ` Fertiges Stück: ${size}.` : ""} Händlerpreise auf Anfrage.`];
   if (L === fr) return [(/^Moule (?!.*cristaux)/.test(base) ? `${base} en silicone pour résine${m.plaster ? " et plâtre" : ""}${rest}` : `${t} : moule en silicone pour résine${m.plaster ? " et plâtre" : ""}`) + " | Formaretta", `${local(L, m, "summary")}. Moule en silicone fait main, pour résine${m.plaster ? " et plâtre" : " époxy"}.${size ? ` Pièce finie : ${size}.` : ""} Tarifs professionnels sur demande.`];
   return [`Silicone ${base} for Resin${m.plaster ? " and Plaster" : ""}${rest} | Formaretta`, `${local(L, m, "summary")}. Handmade silicone ${w} for resin${m.plaster ? " and plaster" : ""}.${size ? ` Finished piece: ${size}.` : ""} Wholesale prices on request.`];
