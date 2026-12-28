@@ -282,3 +282,6 @@ button.more{background:none;border:0;text-decoration:underline;cursor:pointer}
 .ticks li::before{top:7px}
 .facts.perks{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media (max-width:640px){.facts.perks{grid-template-columns:1fr}}
+.tip{background:var(--blush);border-radius:22px;padding:22px 24px 24px;margin:8px 0 24px}
+.tip h2{margin-top:0}
+.tip p{margin:8px 0 16px}
