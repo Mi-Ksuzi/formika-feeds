@@ -188,19 +188,19 @@ function colMeta(L, c) {
   const w = L === gb ? "mould" : "mold";
   return [`${t}: Silicone ${w === "mold" ? "Molds" : "Moulds"} | Formaretta`, `${i}. Handmade silicone ${w}s straight from the manufacturer, for shops and workshops.`];
 }
-/* The map of shops. world.json holds the dots, sorted by country (Crimea is in UA); a shop needs code, lat and lng in the Stockists table. */
+/* The map of shops. world.json holds the country shapes (made by world-shapes.js); a shop needs code, lat and lng in the Stockists table. */
 const WORLD = require("./world.json");
 const world = (shops) => {
   const on = new Set(shops.map((s) => s.code));
-  const path = (list) => list.map(([x, y]) => `M${x} ${y}h0`).join("");
-  const all = Object.entries(WORLD.dots);
-  const layer = (color, want) => `<path stroke="${color}" d="${path(all.filter(([c]) => on.has(c) === want).flatMap(([, d]) => d))}"/>`;
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${WORLD.w}" height="${WORLD.h}" viewBox="0 0 ${WORLD.w} ${WORLD.h}" fill="none" stroke-width="5.6" stroke-linecap="round">${layer("#E3C3D6", false)}${layer("#772452", true)}</svg>`;
+  const some = (want) => Object.entries(WORLD.shapes).filter(([c]) => on.has(c) === want).map(([, d]) => d).join("");
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${WORLD.w}" height="${WORLD.h}" viewBox="0 0 ${WORLD.w} ${WORLD.h}" stroke="#F8E9F1" stroke-width=".8" stroke-linejoin="round"><path fill="#D3A9C1" d="${WORLD.rest}${some(false)}"/><path fill="#772452" d="${some(true)}"/></svg>`;
 };
-// The same projection the dots were drawn with: Miller, 170 W to 190 E, 76 N to 56 S.
+// Natural Earth projection, the same as in world-shapes.js.
 const spot = ({ lat, lng }) => {
-  const rad = Math.PI / 180, y = (a) => 1.25 * Math.log(Math.tan(Math.PI / 4 + 0.4 * a * rad));
-  return [((lng < -170 ? lng + 360 : lng) + 170) / 3.6, ((y(76) - y(lat)) * WORLD.w / (360 * rad)) / WORLD.h * 100].map((v) => v.toFixed(2));
+  const rad = Math.PI / 180, p = lat * rad, l = (((lng - WORLD.turn + 540) % 360) - 180) * rad, a = p * p, b = a * a;
+  const x = l * (0.8707 - 0.131979 * a + b * (-0.013791 + b * (0.003971 * a - 0.001529 * b)));
+  const y = p * (1.007226 + a * (0.015085 + b * (-0.044475 + 0.028874 * a - 0.005916 * b)));
+  return [(WORLD.x + WORLD.k * x) / WORLD.w * 100, (WORLD.y - WORLD.k * y) / WORLD.h * 100].map((v) => v.toFixed(2));
 };
 /* cols and molds: the rows of the Wix tables, so every mold and collection gets a page of its own. */
 function build({ cols, molds, shops = [] }) {
@@ -271,7 +271,7 @@ ${main}
     const why = (inner) => `<div class="wrap"><div class="why">${inner}</div></div>`;
     const band = `<section class="band">${why(`<h2>${L.shops.h}</h2><p>${L.shops.p}</p><div class="acts">${btn("blue", "wholesale", L.shops.a)}<a class="more" href="${u("guide")}">${L.shops.b}</a></div>${sp(3)}`)}</section>`;
     const pins = shops.filter((s) => s.lat && s.lng);
-    const where = pins.length ? `<section class="wrap block tight" id="where"><h2>${L.stock}</h2><div class="map${pins.length > 3 ? " many" : ""}"><img src="/world.svg" alt="${L.mapAlt}" width="${WORLD.w}" height="${WORLD.h}" loading="lazy">${pins.map((s) => { const [x, y] = spot(s); return `<a class="pin" style="left:${x}%;top:${y}%" href="${attr(s.link || "#where")}" rel="noopener"><span>${attr(s.title)}</span></a>`; }).join("")}</div>
+    const where = pins.length ? `<section class="wrap block tight" id="where"><h2>${L.stock}</h2><div class="map${pins.length > 3 ? " many" : ""}"><img src="/world.svg" alt="${L.mapAlt}" width="${WORLD.w}" height="${WORLD.h}" loading="lazy">${pins.map((s) => { const [x, y] = spot(s); return `<a class="pin" style="left:${x}%;top:${y}%" href="${attr(s.link || "#where")}" rel="noopener"><span>${attr(local(L, s, "country"))}<b>${attr(s.title)}</b></span></a>`; }).join("")}</div>
 <div class="stock">${shops.map((s) => `<div><strong>${s.link ? `<a href="${attr(s.link)}" rel="noopener">${attr(s.title)}</a>` : attr(s.title)}</strong><b>${attr(local(L, s, "country"))}</b>${s.note ? `<span>${attr(local(L, s, "note"))}</span>` : ""}</div>`).join("")}<p>${L.stockP}</p></div></section>` : "";
     page("home", `<section class="banner">${img(L.hero.photo, 1500, 1100, L.hero.alt)}<div><h1>${L.hero.h}</h1><p>${L.hero.p}</p><div class="acts">${btn("blue", "collections", L.hero.a)}<a class="more" href="${u("wholesale")}">${L.hero.b}</a></div></div></section>
 <p class="phrase">${L.phrase}</p>
