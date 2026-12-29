@@ -5,7 +5,7 @@
 const fs = require("fs"), path = require("path");
 const { chromium } = require("playwright");
 const { build } = require("./gen.js");
-const LIVE = process.argv[2] || "https://headless-rlokrifnckc-poppypassionart-140f.wix-site-host.com";
+const LIVE = process.argv[2] || "https://www.formaretta.com";
 const OUT = path.join(__dirname, "../site/");
 const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".svg": "image/svg+xml", ".json": "application/json" };
 
@@ -27,6 +27,10 @@ const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/cs
   const files = build(data);
   for (const f of files) fs.writeFileSync(OUT + f.path, f.content);
   for (const f of ["studio.js", "styles.css", "wholesale.js", "mark.svg", "star.svg"]) fs.copyFileSync(path.join(__dirname, f), OUT + f);
+
+  // Google Search Console checks this file; without it the site loses its verification.
+  const G = "google19c8fcd666b172f8.html";
+  fs.writeFileSync(OUT + G, "google-site-verification: " + G);
 
   await ctx.route("**/*", (route) => {
     const u = new URL(route.request().url());
