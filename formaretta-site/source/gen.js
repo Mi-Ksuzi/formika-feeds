@@ -139,6 +139,7 @@ const BASE = "https://www.formaretta.com";
 const DRAFT = true;
 const GB = [[/mold/g, "mould"], [/Mold(?! Atelier)/g, "Mould"], [/candies/g, "sweets"], [/Candies/g, "Sweets"], [/candy/g, "sweet"], [/Candy/g, "Sweet"], [/\bcenter\b/g, "centre"], [/jewelry/g, "jewellery"], [/-liter/g, "-litre"]];
 const SEO = require("./seo.js");
+const LEGAL = require("./legal.js");
 const speak = (L, v) => (L !== gb ? v
   : Array.isArray(v) ? v.map((x) => speak(L, x))
   : typeof v === "string" ? GB.reduce((t, [a, b]) => t.replace(a, b), v)
@@ -150,6 +151,8 @@ for (const L of ALL) {
   L.faire = words(L, SEO.faire);
   for (const k of ["molds", "wholesale"]) L.meta[k] = p[k].slice(0, 2);
   L.meta.faire = [L.faire.title, L.faire.desc];
+  L.legal = words(L, LEGAL);
+  L.meta.privacy = L.legal.meta;
   L.moldsH = p.molds[2];
   L.whole.h = p.wholesale[2];
 }
@@ -219,7 +222,7 @@ function build({ cols, molds, shops = [] }) {
       const shot = it ? wide(it.photo || it.cover) : fit(P[L.hero.photo], 1200, 900);
       const file = (M) => (key === "home" ? M.home : M.pre + key + ".html");
       const abs = (M) => BASE + "/" + file(M).replace(/^index\.html$/, "");
-      const open = key !== "saved" && (own || (key !== "mold" && key !== "collection"));
+      const open = key !== "saved" && key !== "privacy" && (own || (key !== "mold" && key !== "collection"));
       const crumbs = (list) => ({ "@type": "BreadcrumbList", itemListElement: list.map(([name, item], i) => ({ "@type": "ListItem", position: i + 1, name, item })) });
       const org = { "@type": "Organization", "@id": BASE + "/#org", name: "Formaretta", alternateName: "Mold Atelier", url: BASE + "/", logo: BASE + "/logo.svg", description: en.meta.home[1], address: { "@type": "PostalAddress", addressCountry: "UA" }, sameAs: ["https://www.instagram.com/formaretta/"] };
       const graph = key === "home" ? [org, { "@type": "WebSite", "@id": BASE + "/#site", name: "Formaretta", url: BASE + "/", publisher: { "@id": BASE + "/#org" } }]
@@ -260,7 +263,7 @@ ${main}
 </main>
 <footer class="foot">
 <p class="foot-line">${L.foot}</p>
-<div class="foot-r"><nav aria-label="Footer">${nav}${shops.length ? `<a href="${u("home")}#where">${L.stockNav}</a>` : ""}<a href="https://www.instagram.com/formaretta/" rel="noopener">Instagram</a></nav><nav class="lands" aria-label="${L.country}">${lands}</nav></div>
+<div class="foot-r"><nav aria-label="Footer">${nav}${shops.length ? `<a href="${u("home")}#where">${L.stockNav}</a>` : ""}<a href="https://www.instagram.com/formaretta/" rel="noopener">Instagram</a><a href="${u("privacy")}">${L.legal.nav}</a></nav><nav class="lands" aria-label="${L.country}">${lands}</nav></div>
 </footer>
 <script type="application/json" id="i18n">${JSON.stringify({ x: L === de ? "De" : L === fr ? "Fr" : "", gb: L === gb, pre: L.pre, slug: it ? it.slug : undefined, have, t: L.t, form: key === "wholesale" || key === "home" ? L.form : undefined })}</script>
 <script type="module" src="/${key === "wholesale" || key === "home" ? "wholesale" : "studio"}.js"></script>
@@ -270,6 +273,7 @@ ${main}
     };
     const why = (inner) => `<div class="wrap"><div class="why">${inner}</div></div>`;
     const band = `<section class="band">${why(`<h2>${L.shops.h}</h2><p>${L.shops.p}</p><div class="acts">${btn("blue", "wholesale", L.shops.a)}<a class="more" href="${u("guide")}">${L.shops.b}</a></div>${sp(3)}`)}</section>`;
+    const consent = `<p class="note fine">${L.legal.form.replace("%U%", u("privacy"))}</p>`;
     const pins = shops.filter((s) => s.lat && s.lng);
     const where = pins.length ? `<section class="wrap block tight" id="where"><h2>${L.stock}</h2><div class="map${pins.length > 3 ? " many" : ""}"><img src="/world.svg" alt="${L.mapAlt}" width="${WORLD.w}" height="${WORLD.h}" loading="lazy">${pins.map((s) => { const [x, y] = spot(s); return `<a class="pin" style="left:${x}%;top:${y}%" href="${attr(s.link || "#where")}" rel="noopener"><span>${attr(local(L, s, "country"))}<b>${attr(s.title)}</b></span></a>`; }).join("")}</div>
 <div class="stock">${shops.map((s) => `<div><strong>${s.link ? `<a href="${attr(s.link)}" rel="noopener">${attr(s.title)}</a>` : attr(s.title)}</strong><b>${attr(local(L, s, "country"))}</b>${s.note ? `<span>${attr(local(L, s, "note"))}</span>` : ""}</div>`).join("")}<p>${L.stockP}</p></div></section>` : "";
@@ -282,7 +286,7 @@ ${main}
 <section class="wrap block tight" data-reviews hidden><h2>${L.reviews}</h2><div class="quotes"></div></section>
 <section class="wrap block tight" data-cases hidden><h2>${L.cases}</h2><div class="grid"></div></section>
 ${where}
-<section class="wrap block tight" id="distributor"><div class="two"><div><h2>${L.dist.h}</h2><p class="lead">${L.dist.p}</p>${sp(3)}</div><div class="panel"><div id="form" data-fill="${L.dist.fill}"><p class="note">${L.whole.load}</p></div></div></div></section>`);
+<section class="wrap block tight" id="distributor"><div class="two"><div><h2>${L.dist.h}</h2><p class="lead">${L.dist.p}</p>${sp(3)}</div><div class="panel"><div id="form" data-fill="${L.dist.fill}"><p class="note">${L.whole.load}</p></div>${consent}</div></div></section>`);
     page("collections", `<section class="wrap page"><h1>${L.colH}</h1><div class="tiles" data-collections></div></section>${band}`);
     const colMain = `<section class="wrap page" data-booklet></section><section class="news" data-others hidden><h2>${L.others}</h2><div class="air"></div></section>`;
     const about = (c) => {
@@ -306,7 +310,8 @@ ${where}
     page("faire", `<section class="wrap page"><h1>${F.h}</h1><p class="lead">${F.lead}</p><div class="acts"><a class="btn btn-blue" href="${SEO.LINK}" rel="noopener">${F.a}</a></div></section>
 <section class="band">${why(`<h2>${F.benH}</h2><dl class="facts perks">${F.ben.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join("")}</dl>`)}</section>
 <section class="wrap block tight"><div class="two"><div><h2>${F.stepH}</h2><ol class="go">${F.steps.map((x) => `<li>${x}</li>`).join("")}</ol><p>${F.old}</p></div><div class="panel"><h2>${F.whichH}</h2><dl class="facts">${F.which.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join("")}</dl><div class="acts">${btn("blue", "wholesale", F.price)}</div></div></div><p class="note fine">${F.fine}</p></section>`);
-    page("wholesale", `<section class="wrap page two"><div><h1>${L.whole.h}</h1><p class="lead">${L.whole.lead}</p><h2 class="h3">${L.whole.h1}</h2>${ul(L.whole.l1)}<h2 class="h3">${L.whole.h2}</h2>${ul(L.whole.l2)}<div class="tip"><h2 class="h3">${L.faire.whole}</h2><p>${L.faire.short}</p>${btn("blue", "faire", words(L, SEO.buy)[2])}</div><p>${L.whole.one}</p></div><div class="panel"><h2>${L.whole.form}</h2><div id="form"><p class="note">${L.whole.load}</p></div></div></section>`);
+    page("wholesale", `<section class="wrap page two"><div><h1>${L.whole.h}</h1><p class="lead">${L.whole.lead}</p><h2 class="h3">${L.whole.h1}</h2>${ul(L.whole.l1)}<h2 class="h3">${L.whole.h2}</h2>${ul(L.whole.l2)}<div class="tip"><h2 class="h3">${L.faire.whole}</h2><p>${L.faire.short}</p>${btn("blue", "faire", words(L, SEO.buy)[2])}</div><p>${L.whole.one}</p></div><div class="panel"><h2>${L.whole.form}</h2><div id="form"><p class="note">${L.whole.load}</p></div>${consent}</div></section>`);
+    page("privacy", `<section class="wrap page guide"><h1>${L.legal.h}</h1><p class="lead">${L.legal.lead}</p><div class="gs">${L.legal.s.map(([a, b]) => `<section><h2>${a}</h2>${ul(b)}</section>`).join("")}</div><p class="note">${L.legal.date}</p></section>`);
   }
   const nf = out.find((f) => f.path === "mold.html").content;
   out.push({ path: "404.html", content: nf.replaceAll(en.meta.mold[0], "Page not found | Formaretta").replaceAll(en.meta.mold[1], "This page does not exist.").replace(/hreflang="[^"]*" data-keep/g, "").replace(/\/(gb-|de-|fr-)?mold\.html/g, (m, a) => "/" + (a ? a.slice(0, 2) : "index") + ".html").replace(/<main id="main">[^]*<\/main>/, `<main id="main"><section class="wrap page"><h1>This page does not exist</h1><p class="lead">The address may have changed.</p><a class="btn btn-blue" href="/collections.html">See the collections</a></section></main>`) });
