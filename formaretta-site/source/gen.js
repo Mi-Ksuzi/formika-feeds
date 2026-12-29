@@ -136,7 +136,10 @@ const ul = (a) => `<ul class="ticks">${a.map((x) => `<li>${x}</li>`).join("")}</
 
 /* Search engines. BASE is the address of the live site; DRAFT keeps every page out of search until the launch. */
 const BASE = "https://www.formaretta.com";
-const DRAFT = true;
+const DRAFT = false;
+// Markets open to visitors and search engines. The others keep their pages, but nothing links to them. Add "de" and "fr" after proofreading.
+const LIVE = ["en", "gb"];
+const isLive = (L) => LIVE.includes(L === gb ? "gb" : L.lang);
 const GB = [[/mold/g, "mould"], [/Mold(?! Atelier)/g, "Mould"], [/candies/g, "sweets"], [/Candies/g, "Sweets"], [/candy/g, "sweet"], [/Candy/g, "Sweet"], [/\bcenter\b/g, "centre"], [/jewelry/g, "jewellery"], [/-liter/g, "-litre"]];
 const SEO = require("./seo.js");
 const LEGAL = require("./legal.js");
@@ -222,20 +225,20 @@ function build({ cols, molds, shops = [] }) {
       const shot = it ? wide(it.photo || it.cover) : fit(P[L.hero.photo], 1200, 900);
       const file = (M) => (key === "home" ? M.home : M.pre + key + ".html");
       const abs = (M) => BASE + "/" + file(M).replace(/^index\.html$/, "");
-      const open = key !== "saved" && key !== "privacy" && (own || (key !== "mold" && key !== "collection"));
+      const open = isLive(L) && key !== "saved" && key !== "privacy" && (own || (key !== "mold" && key !== "collection"));
       const crumbs = (list) => ({ "@type": "BreadcrumbList", itemListElement: list.map(([name, item], i) => ({ "@type": "ListItem", position: i + 1, name, item })) });
       const org = { "@type": "Organization", "@id": BASE + "/#org", name: "Formaretta", alternateName: "Mold Atelier", url: BASE + "/", logo: BASE + "/logo.svg", description: en.meta.home[1], address: { "@type": "PostalAddress", addressCountry: "UA" }, sameAs: ["https://www.instagram.com/formaretta/"] };
       const graph = key === "home" ? [org, { "@type": "WebSite", "@id": BASE + "/#site", name: "Formaretta", url: BASE + "/", publisher: { "@id": BASE + "/#org" } }]
         : it ? [{ "@type": kind === "mold" ? "ItemPage" : "CollectionPage", url: abs(L), name: own.name, description: own.meta[1], inLanguage: L === gb ? "en-GB" : L.lang, primaryImageOfPage: { "@type": "ImageObject", contentUrl: shot, caption: own.name, creditText: "Formaretta", creator: { "@type": "Organization", name: "Formaretta" } }, publisher: { "@id": BASE + "/#org" } }, crumbs(own.path.concat([[own.name, abs(L)]]))]
         : null;
       const seo = open ? `<link rel="canonical" href="${abs(L)}">
-${ALL.map((M) => `<link rel="alternate" hreflang="${M === gb ? "en-GB" : M.lang}" href="${abs(M)}">`).join("\n")}
+${ALL.filter(isLive).map((M) => `<link rel="alternate" hreflang="${M === gb ? "en-GB" : M.lang}" href="${abs(M)}">`).join("\n")}
 <link rel="alternate" hreflang="x-default" href="${abs(en)}">
 <meta property="og:url" content="${abs(L)}">
 <meta property="og:locale" content="${{ en: "en_US", de: "de_DE", fr: "fr_FR" }[L === gb ? "" : L.lang] || "en_GB"}">
 ${graph ? `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": graph }).replace(/</g, "\\u003c")}</script>\n` : ""}` : "";
       const nav = KEYS.map((k, i) => `<a href="${u(k)}"${k === kind ? ' aria-current="page"' : ""}>${L.nav[i]}</a>`).join("");
-      const lands = ALL.map((M) => `<a href="/${file(M)}" hreflang="${M === gb ? "en-GB" : M.lang}" data-keep${M === L ? ' aria-current="true"' : ""}>${M.market}</a>`).join("");
+      const lands = ALL.filter((M) => isLive(M) || M === L).map((M) => `<a href="/${file(M)}" hreflang="${M === gb ? "en-GB" : M.lang}" data-keep${M === L ? ' aria-current="true"' : ""}>${M.market}</a>`).join("");
       out.push({ path: u(key).slice(1), list: !!open, content: `<!doctype html>
 <html lang="${L === gb ? "en-GB" : L.lang}">
 <head>
