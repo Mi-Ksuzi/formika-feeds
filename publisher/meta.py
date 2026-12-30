@@ -58,6 +58,17 @@ class Account:
         data["access_token"] = self.token
         return _check(self.http.post(f"{GRAPH}/{path}", data=data, timeout=120))
 
+    def check(self) -> str:
+        """Читає ім'я сторінки й профілю: доводить, що ключ чинний. Нічого не публікує."""
+        try:
+            page = self._get(self.page_id, fields="name").get("name")
+            ig = "@" + self._get(self.ig_id, fields="username")["username"] if self.ig_id else "немає"
+            return f"Facebook «{page}», Instagram {ig}"
+        except MetaError as e:
+            return f"не відповідає ({e})"
+        except requests.RequestException as e:
+            return f"не відповідає ({e.__class__.__name__})"
+
     # ---------- Instagram ----------
     def _ig_wait(self, container_id: str, timeout: int = 600) -> None:
         """Чекаємо, поки Instagram обробить відео в контейнері."""
@@ -194,6 +205,7 @@ class Account:
 # Значення: (ID сторінки Facebook, назва секрету з токеном системного користувача).
 SYSTEM_USER_ACCOUNTS = {
     "Formika": ("586806664513063", "META_TOKEN_FORMIKA"),
+    "Formaretta": ("1595965596929607", "META_TOKEN_FORMARETTA"),
 }
 
 
@@ -236,10 +248,20 @@ def load_accounts(raw: str | None = None) -> dict[str, Account]:
         for name, v in data.items()
     }
     for name, (page_id, env) in SYSTEM_USER_ACCOUNTS.items():
-        token = os.environ.get(env, "").strip()
-        if token and name.lower() not in accounts:
+        if name.lower() in accounts:
+            continue
+        own = os.environ.get(env, "").strip()
+        # Без власного секрету пробуємо ключі інших брендів: ключ користувача
+        # може мати доступ і до цієї сторінки.
+        tokens = [own] if own else list(dict.fromkeys(v["page_token"] for v in data.values()))
+        reason = "немає ключа"
+        for token in tokens:
             try:
                 accounts[name.lower()] = account_from_system_token(page_id, token)
+                break
             except (MetaError, requests.RequestException) as e:
-                print(f"! {name}: не вдалося підключити ({e})")
+                # текст винятків requests містить адресу з токеном, тому його не друкуємо
+                reason = str(e) if isinstance(e, MetaError) else e.__class__.__name__
+        else:
+            print(f"! {name}: не вдалося підключити ({reason})")
     return accounts

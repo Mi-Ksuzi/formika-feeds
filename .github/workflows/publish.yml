@@ -40,6 +40,7 @@ jobs:
           GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
           META_ACCOUNTS: ${{ secrets.META_ACCOUNTS }}
           META_TOKEN_FORMIKA: ${{ secrets.META_TOKEN_FORMIKA }}
+          META_TOKEN_FORMARETTA: ${{ secrets.META_TOKEN_FORMARETTA }}
           CONTENT_SHEET_ID: ${{ vars.CONTENT_SHEET_ID }}
           DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
           ROW: ${{ inputs.row }}
