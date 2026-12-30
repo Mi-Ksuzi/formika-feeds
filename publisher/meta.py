@@ -205,7 +205,9 @@ class Account:
 # Значення: (ID сторінки Facebook, назва секрету з токеном системного користувача).
 SYSTEM_USER_ACCOUNTS = {
     "Formika": ("586806664513063", "META_TOKEN_FORMIKA"),
-    "Formaretta": ("1595965596929607", "META_TOKEN_FORMARETTA"),
+    # Один системний користувач кабінету MOLD Atelier керує обома сторінками.
+    "Mold Atelier": ("1469744626225619", "META_TOKEN_MOLD_ATELIER"),
+    "Formaretta": ("1595965596929607", "META_TOKEN_MOLD_ATELIER"),
 }
 
 
@@ -248,20 +250,16 @@ def load_accounts(raw: str | None = None) -> dict[str, Account]:
         for name, v in data.items()
     }
     for name, (page_id, env) in SYSTEM_USER_ACCOUNTS.items():
-        if name.lower() in accounts:
+        token = os.environ.get(env, "").strip()
+        if not token:
             continue
-        own = os.environ.get(env, "").strip()
-        # Без власного секрету пробуємо ключі інших брендів: ключ користувача
-        # може мати доступ і до цієї сторінки.
-        tokens = [own] if own else list(dict.fromkeys(v["page_token"] for v in data.values()))
-        reason = "немає ключа"
-        for token in tokens:
-            try:
-                accounts[name.lower()] = account_from_system_token(page_id, token)
-                break
-            except (MetaError, requests.RequestException) as e:
-                # текст винятків requests містить адресу з токеном, тому його не друкуємо
-                reason = str(e) if isinstance(e, MetaError) else e.__class__.__name__
-        else:
-            print(f"! {name}: не вдалося підключити ({reason})")
+        # Ключ системного користувача важливіший за META_ACCOUNTS: він не зникає
+        # після зміни пароля у Facebook.
+        try:
+            accounts[name.lower()] = account_from_system_token(page_id, token)
+        except MetaError as e:
+            print(f"! {name}: не вдалося підключити ({e})")
+        except requests.RequestException as e:
+            # текст винятків requests містить адресу з токеном, тому його не друкуємо
+            print(f"! {name}: не вдалося підключити ({e.__class__.__name__})")
     return accounts
