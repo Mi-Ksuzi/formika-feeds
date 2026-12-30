@@ -10,6 +10,7 @@ var mold = new URLSearchParams(location.search).get("mold") || root.dataset.fill
 var OTHER = "__other";
 var key = "";
 var prefilled = false;
+var sent = false;
 
 function fieldOf(target) {
   return store.getState().form.fields.find(function (f) { return f.target === target; });
@@ -55,6 +56,8 @@ function sync(s) {
 }
 function render(s) {
   if (s.outcome) {
+    if (!sent) dispatchEvent(new Event("formaretta-sent"));
+    sent = true;
     root.innerHTML = '<p class="lead" role="status" tabindex="-1">' + esc((!T.send && s.outcome.message) || T.thanks) + "</p>";
     root.firstChild.focus();
     return;

@@ -26,7 +26,7 @@ const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/cs
   for (const f of fs.readdirSync(OUT)) if (f.endsWith(".html")) fs.unlinkSync(OUT + f);
   const files = build(data);
   for (const f of files) fs.writeFileSync(OUT + f.path, f.content);
-  for (const f of ["studio.js", "styles.css", "wholesale.js", "mark.svg", "star.svg"]) fs.copyFileSync(path.join(__dirname, f), OUT + f);
+  for (const f of ["studio.js", "styles.css", "wholesale.js", "stats.js", "mark.svg", "star.svg"]) fs.copyFileSync(path.join(__dirname, f), OUT + f);
 
   // Google Search Console checks this file; without it the site loses its verification.
   const G = "google19c8fcd666b172f8.html";

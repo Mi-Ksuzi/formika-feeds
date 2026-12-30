@@ -268,8 +268,10 @@ ${main}
 <p class="foot-line">${L.foot}</p>
 <div class="foot-r"><nav aria-label="Footer">${nav}${shops.length ? `<a href="${u("home")}#where">${L.stockNav}</a>` : ""}<a href="https://www.instagram.com/formaretta/" rel="noopener">Instagram</a><a href="${u("privacy")}">${L.legal.nav}</a></nav><nav class="lands" aria-label="${L.country}">${lands}</nav></div>
 </footer>
+<div class="stats" data-stats role="region" aria-label="${L.legal.stats}" hidden><p>${L.legal.ask}</p><div><button class="btn" type="button" data-say="yes">${L.legal.yes}</button><button class="btn" type="button" data-say="no">${L.legal.no}</button></div></div>
 <script type="application/json" id="i18n">${JSON.stringify({ x: L === de ? "De" : L === fr ? "Fr" : "", gb: L === gb, pre: L.pre, slug: it ? it.slug : undefined, have, t: L.t, form: key === "wholesale" || key === "home" ? L.form : undefined })}</script>
 <script type="module" src="/${key === "wholesale" || key === "home" ? "wholesale" : "studio"}.js"></script>
+<script type="module" src="/stats.js"></script>
 </body>
 </html>
 ` });
