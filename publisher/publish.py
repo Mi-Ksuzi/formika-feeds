@@ -96,6 +96,9 @@ def main() -> int:
 
     sh = S.Sheet(os.environ["CONTENT_SHEET_ID"], tab=os.environ.get("CONTENT_SHEET_TAB", "План"))
     accounts = load_accounts()
+    if args.dry_run:
+        for name, acc in accounts.items():
+            print(f"Акаунт {name}: {acc.check()}")
     now = datetime.now(KYIV)
     done = 0
     failed = 0
