@@ -305,7 +305,7 @@ button.more{background:none;border:0;text-decoration:underline;cursor:pointer}
 .map:not(.many) .pin span{left:calc(50% + 22px);padding-left:34px}
 .map:not(.many) .pin span::before{content:"";position:absolute;left:13px;top:50%;width:9px;height:34px;margin-top:-17px;background:url(/star.svg) center/contain no-repeat}
 @media (max-width:760px){.map:not(.many) .pin span{left:calc(50% + 12px);padding-left:27px}.map:not(.many) .pin span::before{left:10px}}
-.stats{position:fixed;z-index:40;left:16px;right:16px;bottom:16px;max-width:560px;margin:auto;padding:16px 20px;border-radius:var(--r);background:#fff;border:1px solid var(--line);box-shadow:0 8px 30px rgba(53,24,40,.16);display:flex;gap:12px 20px;align-items:center}
+.stats{position:fixed;z-index:40;left:16px;right:16px;bottom:16px;max-width:480px;margin-left:auto;padding:16px 20px;border-radius:var(--r);background:#fff;border:1px solid var(--line);box-shadow:0 8px 30px rgba(53,24,40,.16);display:flex;gap:12px 20px;align-items:center}
 .stats[hidden]{display:none}
 .stats p{margin:0;font-size:15px;line-height:1.45}
 .stats div{display:flex;gap:8px;flex:none}
