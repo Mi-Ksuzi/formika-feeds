@@ -1,0 +1,282 @@
+[
+ {
+  "path": "/",
+  "static": true
+ },
+ {
+  "path": "/collections.html",
+  "static": true
+ },
+ {
+  "path": "/collection-christmas-candies.html",
+  "static": true
+ },
+ {
+  "path": "/collection-winter-crystals.html",
+  "static": true
+ },
+ {
+  "path": "/collection-easter.html",
+  "static": true
+ },
+ {
+  "path": "/collection-miniature-jars.html",
+  "static": true
+ },
+ {
+  "path": "/collection-shapes-for-plaster.html",
+  "static": true
+ },
+ {
+  "path": "/molds.html",
+  "static": true
+ },
+ {
+  "path": "/mold-candy-ornament-mold.html",
+  "static": true
+ },
+ {
+  "path": "/mold-stone-lamp-base-mold.html",
+  "static": true
+ },
+ {
+  "path": "/mold-bunny-egg-holder-mold.html",
+  "static": true
+ },
+ {
+  "path": "/mold-hen-egg-holder-mold.html",
+  "static": true
+ },
+ {
+  "path": "/mold-candy-ornament-mold-3-cavity.html",
+  "static": true
+ },
+ {
+  "path": "/mold-pear-coaster-mold.html",
+  "static": true
+ },
+ {
+  "path": "/mold-apple-coaster-mold.html",
+  "static": true
+ },
+ {
+  "path": "/mold-round-candy-mold.html",
+  "static": true
+ },
+ {
+  "path": "/mold-deep-easter-egg-mold.html",
+  "static": true
+ },
+ {
+  "path": "/mold-round-candy-mold-2-cavity.html",
+  "static": true
+ },
+ {
+  "path": "/mold-classic-candy-mold.html",
+  "static": true
+ },
+ {
+  "path": "/mold-hazelnut-candy-mold.html",
+  "static": true
+ },
+ {
+  "path": "/mold-candy-stick-mold-2-cavity.html",
+  "static": true
+ },
+ {
+  "path": "/mold-crystal-edge-round-mold.html",
+  "static": true
+ },
+ {
+  "path": "/mold-crystal-icicle-mold.html",
+  "static": true
+ },
+ {
+  "path": "/mold-mini-canning-jar-mold.html",
+  "static": true
+ },
+ {
+  "path": "/mold-mini-cylinder-jar-mold.html",
+  "static": true
+ },
+ {
+  "path": "/mold-small-cylinder-jar-mold.html",
+  "static": true
+ },
+ {
+  "path": "/mold-jam-and-honey-jar-mold.html",
+  "static": true
+ },
+ {
+  "path": "/mold-canning-jar-mold-3-cm.html",
+  "static": true
+ },
+ {
+  "path": "/mold-tiny-jar-mold-neck-pour.html",
+  "static": true
+ },
+ {
+  "path": "/mold-tiny-jar-mold-base-pour.html",
+  "static": true
+ },
+ {
+  "path": "/mold-pumpkin-jar-mold.html",
+  "static": true
+ },
+ {
+  "path": "/production.html",
+  "static": true
+ },
+ {
+  "path": "/guide.html",
+  "static": true
+ },
+ {
+  "path": "/faire.html",
+  "static": true
+ },
+ {
+  "path": "/wholesale.html",
+  "static": true
+ },
+ {
+  "path": "/gb.html",
+  "static": true
+ },
+ {
+  "path": "/gb-collections.html",
+  "static": true
+ },
+ {
+  "path": "/gb-collection-christmas-candies.html",
+  "static": true
+ },
+ {
+  "path": "/gb-collection-winter-crystals.html",
+  "static": true
+ },
+ {
+  "path": "/gb-collection-easter.html",
+  "static": true
+ },
+ {
+  "path": "/gb-collection-miniature-jars.html",
+  "static": true
+ },
+ {
+  "path": "/gb-collection-shapes-for-plaster.html",
+  "static": true
+ },
+ {
+  "path": "/gb-molds.html",
+  "static": true
+ },
+ {
+  "path": "/gb-mold-candy-ornament-mold.html",
+  "static": true
+ },
+ {
+  "path": "/gb-mold-stone-lamp-base-mold.html",
+  "static": true
+ },
+ {
+  "path": "/gb-mold-bunny-egg-holder-mold.html",
+  "static": true
+ },
+ {
+  "path": "/gb-mold-hen-egg-holder-mold.html",
+  "static": true
+ },
+ {
+  "path": "/gb-mold-candy-ornament-mold-3-cavity.html",
+  "static": true
+ },
+ {
+  "path": "/gb-mold-pear-coaster-mold.html",
+  "static": true
+ },
+ {
+  "path": "/gb-mold-apple-coaster-mold.html",
+  "static": true
+ },
+ {
+  "path": "/gb-mold-round-candy-mold.html",
+  "static": true
+ },
+ {
+  "path": "/gb-mold-deep-easter-egg-mold.html",
+  "static": true
+ },
+ {
+  "path": "/gb-mold-round-candy-mold-2-cavity.html",
+  "static": true
+ },
+ {
+  "path": "/gb-mold-classic-candy-mold.html",
+  "static": true
+ },
+ {
+  "path": "/gb-mold-hazelnut-candy-mold.html",
+  "static": true
+ },
+ {
+  "path": "/gb-mold-candy-stick-mold-2-cavity.html",
+  "static": true
+ },
+ {
+  "path": "/gb-mold-crystal-edge-round-mold.html",
+  "static": true
+ },
+ {
+  "path": "/gb-mold-crystal-icicle-mold.html",
+  "static": true
+ },
+ {
+  "path": "/gb-mold-mini-canning-jar-mold.html",
+  "static": true
+ },
+ {
+  "path": "/gb-mold-mini-cylinder-jar-mold.html",
+  "static": true
+ },
+ {
+  "path": "/gb-mold-small-cylinder-jar-mold.html",
+  "static": true
+ },
+ {
+  "path": "/gb-mold-jam-and-honey-jar-mold.html",
+  "static": true
+ },
+ {
+  "path": "/gb-mold-canning-jar-mold-3-cm.html",
+  "static": true
+ },
+ {
+  "path": "/gb-mold-tiny-jar-mold-neck-pour.html",
+  "static": true
+ },
+ {
+  "path": "/gb-mold-tiny-jar-mold-base-pour.html",
+  "static": true
+ },
+ {
+  "path": "/gb-mold-pumpkin-jar-mold.html",
+  "static": true
+ },
+ {
+  "path": "/gb-production.html",
+  "static": true
+ },
+ {
+  "path": "/gb-guide.html",
+  "static": true
+ },
+ {
+  "path": "/gb-faire.html",
+  "static": true
+ },
+ {
+  "path": "/gb-wholesale.html",
+  "static": true
+ }
+]
